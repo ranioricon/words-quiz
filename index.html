@@ -638,9 +638,12 @@ const SE={},SH={};
 BANK.syn.forEach((g,i)=>g.forEach(w=>(SE[normEn(w)]=SE[normEn(w)]||[]).push(i)));
 BANK.synHe.forEach((g,i)=>g.forEach(w=>(SH[normHe(w)]=SH[normHe(w)]||[]).push(i)));
 const W=(en,he,grp,lvl)=>({en:String(en).trim(),he:String(he).trim(),grp,lvl,key:normEn(en)+"|"+normHe(he),alts:altsOf(he)});
-// two words clash when they must not appear together as answers: same word, same translation, or synonyms
+// every meaning a bank word has in any category (orange: תפוז and כתום), so another meaning is never offered as a wrong answer
+const EM={};BANK.cats.forEach(c=>c.words.forEach(([en,he])=>{const k=normEn(en);(EM[k]=EM[k]||new Set);altsOf(he).forEach(x=>EM[k].add(x))}));
+// two words clash when they must not appear together as answers: same word, same translation, another meaning of the word, or synonyms
 function clash(a,b){
  if(normEn(a.en)===normEn(b.en)||a.alts.some(x=>b.alts.includes(x)))return true;
+ const ma=EM[normEn(a.en)],mb=EM[normEn(b.en)];if(ma&&b.alts.some(x=>ma.has(x))||mb&&a.alts.some(x=>mb.has(x)))return true;
  const ga=SE[normEn(a.en)],gb=SE[normEn(b.en)];if(ga&&gb&&ga.some(g=>gb.includes(g)))return true;
  const ha=a.alts.flatMap(x=>SH[x]||[]),hb=b.alts.flatMap(x=>SH[x]||[]);return ha.some(g=>hb.includes(g));
 }
@@ -669,7 +672,10 @@ function pool(){
  if(opt.src==="bank")return BANKW.filter(w=>opt.cats.includes(w.grp.slice(2))&&w.lvl===opt.lvl);
  return dedupe(LISTS.filter(l=>opt.lists.includes(l.id)&&playable(l)).flatMap(listW));
 }
-const effLen=()=>{const n=pool().length;return opt.len&&opt.len<n?opt.len:n};
+// words a game may use: in the bank, all levels of the chosen categories (a level with too few words is filled from the nearest level)
+const avail=()=>opt.src==="bank"?BANKW.filter(w=>opt.cats.includes(w.grp.slice(2))).length:pool().length;
+const effLen=()=>opt.len?Math.min(opt.len,avail()):pool().length;
+const NEAR={1:[2,3],2:[1,3],3:[2,1]};
 function selLabel(){
  if(opt.src==="bank"){const n=opt.cats.length,names=n===CATS.length?"כל הקטגוריות":n<=2?opt.cats.map(id=>catById(id).he).join(" + "):n+" קטגוריות";return names+" · "+LVLN[opt.lvl]}
  const ls=LISTS.filter(l=>opt.lists.includes(l.id));return !ls.length?"אין רשימה":ls.length<=2?ls.map(l=>l.name).join(" + "):ls.length+" רשימות";
@@ -761,11 +767,11 @@ function chips(){
   return `<button class="chip" data-list="${l.id}" aria-pressed="${ok&&opt.lists.includes(l.id)}"${ok?"":` disabled title="צריך לפחות 4 מילים"`}><bdi>${esc(l.name)}</bdi><span class="n">${n}</span></button>`}).join("");
  $("mineNote").innerHTML=!LISTS.length?`עדיין אין לכם רשימות. <a href="#manage">ליצור רשימה ב"ניהול מילים"</a>`:
   LISTS.some(l=>!playable(l))?`רשימה עם פחות מ-4 מילים לא זמינה למשחק. <a href="#manage">להוסיף מילים</a>`:`<a href="#manage">לערוך את הרשימות</a>`;
- const p=pool(),pn=p.length,eff=effLen();
- $("lens").innerHTML=LENS.map(n=>{const on=n===0?eff===pn&&pn>0:n===eff,off=n!==0&&n>=pn;
+ const p=pool(),pn=p.length,eff=effLen(),av=avail();
+ $("lens").innerHTML=LENS.map(n=>{const off=n!==0&&n>av,on=n===0?!opt.len||opt.len>av:n===opt.len&&!off;
   return `<button class="chip len" data-len="${n}" aria-pressed="${on}"${off?" disabled":""}>${n===0?`הכול<span class="n">${pn}</span>`:n}</button>`}).join("");
  $("go").disabled=pn<1;
- $("lenNote").textContent=pn?t.willBe(eff,selLabel()):opt.src==="bank"?"בחרו לפחות קטגוריה אחת":"צריך רשימה עם לפחות 4 מילים";
+ $("lenNote").textContent=pn?t.willBe(eff,selLabel())+(eff>pn?" · חלק מהמילים מרמה אחרת":""):opt.src==="bank"?"בחרו לפחות קטגוריה אחת":"צריך רשימה עם לפחות 4 מילים";
  const m=p.filter(mastered).length;
  $("mbar").style.width=(pn?m/pn*100:0)+"%";$("mtext").textContent=t.mastered(m,pn,selLabel());
  $("snd").setAttribute("aria-pressed",opt.sound);
@@ -779,8 +785,10 @@ function renderMarquee(){
 
 // ---- game
 function start(list){
- const p=pool();
- const qs=list||pickWeighted(p,effLen());
+ const p=pool(),n=effLen();
+ let qs=list||pickWeighted(p,Math.min(n,p.length));
+ if(!list&&n>p.length&&opt.src==="bank"){for(const l of NEAR[opt.lvl]){if(qs.length>=n)break;
+  const more=pickWeighted(BANKW.filter(w=>opt.cats.includes(w.grp.slice(2))&&w.lvl===l),n-qs.length);p.push(...more);qs=qs.concat(more)}qs=shuffle(qs)}
  if(!qs.length)return;
  S={qs,i:0,v:0,hist:[],help:{two:3},score:0,streak:0,best:0,miss:[],friend:false,fpick:null,isRetry:!!list,
   pool:p,label:selLabel(),key:selKey(),timed:opt.timer,acc:[],run:null,savedId:null};

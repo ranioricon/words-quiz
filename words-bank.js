@@ -1,149 +1,374 @@
 // English Words Quiz – ready-made word bank for children.
-// Each word: [English (American spelling), simple common Hebrew translation, level 1 easy · 2 medium · 3 hard].
+// Each category lists its words by level: 1 easy (grades 3–4), 2 medium (grades 5–6), 3 hard (middle school).
+// A level is one text of "english=עברית" pairs separated by ";". American spelling, one simple Hebrew translation, no niqqud.
 // Within a category every English word and every Hebrew translation is unique (checked by a test script).
-// syn / synHe: words that mean (nearly) the same thing, so one is never offered as a wrong answer for the other.
-const BANK = {
+// syn / synHe: groups of words that mean (nearly) the same thing; words in one group never appear together as answers.
+const BANK = (() => {
+const cat = (id, he, emoji, ...levels) => ({id, he, emoji, words: levels.flatMap((txt, i) =>
+  txt.split(";").map(p => p.trim()).filter(Boolean).map(p => { const [en, h] = p.split("=").map(x => x.trim()); return [en, h, i + 1]; }))});
+return {
 cats: [
-{id:"food", he:"אוכל", emoji:"🍎", words:[
- ["apple","תפוח",1],["banana","בננה",1],["bread","לחם",1],["milk","חלב",1],["egg","ביצה",1],["water","מים",1],["cake","עוגה",1],
- ["cheese","גבינה",1],["pizza","פיצה",1],["orange","תפוז",1],["juice","מיץ",1],["ice cream","גלידה",1],["chocolate","שוקולד",1],
- ["tomato","עגבנייה",2],["cucumber","מלפפון",2],["carrot","גזר",2],["potato","תפוח אדמה",2],["rice","אורז",2],["soup","מרק",2],
- ["chicken","עוף",2],["salad","סלט",2],["sandwich","כריך",2],["cookie","עוגייה",2],["grapes","ענבים",2],["strawberry","תות",2],["lemon","לימון",2],
- ["onion","בצל",3],["watermelon","אבטיח",3],["pineapple","אננס",3],["sugar","סוכר",3],["salt","מלח",3],["honey","דבש",3],
- ["butter","חמאה",3],["breakfast","ארוחת בוקר",3],["lunch","ארוחת צהריים",3],["dinner","ארוחת ערב",3],["vegetables","ירקות",3],["flour","קמח",3]]},
-{id:"clothes", he:"ביגוד", emoji:"👕", words:[
- ["shirt","חולצה",1],["pants","מכנסיים",1],["dress","שמלה",1],["shoes","נעליים",1],["hat","כובע",1],["socks","גרביים",1],
- ["coat","מעיל",1],["skirt","חצאית",1],["pajamas","פיג'מה",1],["boots","מגפיים",1],["glasses","משקפיים",1],
- ["gloves","כפפות",2],["scarf","צעיף",2],["sweater","סוודר",2],["jeans","ג'ינס",2],["belt","חגורה",2],["sandals","סנדלים",2],
- ["slippers","נעלי בית",2],["swimsuit","בגד ים",2],["shorts","מכנסיים קצרים",2],["jacket","ז'קט",2],["sneakers","נעלי ספורט",2],["bag","תיק",2],
- ["tie","עניבה",3],["sunglasses","משקפי שמש",3],["pocket","כיס",3],["button","כפתור",3],["zipper","רוכסן",3],["ring","טבעת",3],
- ["necklace","שרשרת",3],["earrings","עגילים",3],["uniform","מדים",3],["watch","שעון יד",3],["clothes","בגדים",3]]},
-{id:"animals", he:"בעלי חיים", emoji:"🐶", words:[
- ["dog","כלב",1],["cat","חתול",1],["fish","דג",1],["bird","ציפור",1],["horse","סוס",1],["cow","פרה",1],["sheep","כבשה",1],
- ["lion","אריה",1],["monkey","קוף",1],["elephant","פיל",1],["duck","ברווז",1],["rabbit","ארנב",1],["mouse","עכבר",1],
- ["bear","דוב",2],["tiger","טיגריס",2],["giraffe","ג'ירפה",2],["zebra","זברה",2],["snake","נחש",2],["frog","צפרדע",2],["pig","חזיר",2],
- ["goat","עז",2],["donkey","חמור",2],["turtle","צב",2],["butterfly","פרפר",2],["bee","דבורה",2],["ant","נמלה",2],
- ["spider","עכביש",3],["dolphin","דולפין",3],["whale","לווייתן",3],["shark","כריש",3],["crocodile","תנין",3],["camel","גמל",3],
- ["kangaroo","קנגורו",3],["owl","ינשוף",3],["parrot","תוכי",3],["wolf","זאב",3],["fox","שועל",3],["squirrel","סנאי",3],["penguin","פינגווין",3]]},
-{id:"colors", he:"צבעים", emoji:"🎨", words:[
- ["red","אדום",1],["blue","כחול",1],["green","ירוק",1],["yellow","צהוב",1],["black","שחור",1],["white","לבן",1],
- ["orange","כתום",1],["pink","ורוד",1],["purple","סגול",1],["brown","חום",1],["gray","אפור",1],
- ["light blue","תכלת",2],["golden","זהוב",2],["silver","כסוף",2],["color","צבע",2],["colorful","צבעוני",2],["dark","כהה",2],
- ["light","בהיר",2],["beige","בז'",2],["turquoise","טורקיז",2],["dark blue","כחול כהה",2],
- ["bright","בוהק",3],["pale","חיוור",3],["shiny","מבריק",3],["striped","מפוספס",3],["dotted","מנוקד",3],["transparent","שקוף",3],
- ["cream","קרם",3],["maroon","בורדו",3],["olive green","ירוק זית",3],["light green","ירוק בהיר",3]]},
-{id:"numbers", he:"מספרים", emoji:"🔢", words:[
- ["zero","אפס",1],["one","אחת",1],["two","שתיים",1],["three","שלוש",1],["four","ארבע",1],["five","חמש",1],
- ["six","שש",1],["seven","שבע",1],["eight","שמונה",1],["nine","תשע",1],["ten","עשר",1],
- ["eleven","אחת עשרה",2],["twelve","שתים עשרה",2],["thirteen","שלוש עשרה",2],["fourteen","ארבע עשרה",2],["fifteen","חמש עשרה",2],
- ["sixteen","שש עשרה",2],["seventeen","שבע עשרה",2],["eighteen","שמונה עשרה",2],["nineteen","תשע עשרה",2],["twenty","עשרים",2],
- ["thirty","שלושים",3],["forty","ארבעים",3],["fifty","חמישים",3],["sixty","שישים",3],["seventy","שבעים",3],["eighty","שמונים",3],
- ["ninety","תשעים",3],["one hundred","מאה",3],["one thousand","אלף",3],["first","ראשון",3],["second","שני",3],["third","שלישי",3],
- ["half","חצי",3],["number","מספר",3]]},
-{id:"family", he:"משפחה", emoji:"👨‍👩‍👧", words:[
- ["mother","אמא",1],["father","אבא",1],["brother","אח",1],["sister","אחות",1],["baby","תינוק",1],["grandmother","סבתא",1],
- ["grandfather","סבא",1],["family","משפחה",1],["boy","ילד",1],["girl","ילדה",1],["friend","חבר",1],
- ["son","בן",2],["daughter","בת",2],["parents","הורים",2],["uncle","דוד",2],["aunt","דודה",2],["cousin","בן דוד / בת דודה",2],
- ["twins","תאומים",2],["children","ילדים",2],["man","גבר",2],["woman","אישה",2],["people","אנשים",2],
- ["husband","בעל",3],["grandson","נכד",3],["granddaughter","נכדה",3],["nephew","אחיין",3],["niece","אחיינית",3],["neighbor","שכן",3],
- ["bride","כלה",3],["groom","חתן",3],["birthday","יום הולדת",3],["name","שם",3],["age","גיל",3],["together","ביחד",3]]},
-{id:"body", he:"גוף האדם", emoji:"🖐️", words:[
- ["head","ראש",1],["eye","עין",1],["ear","אוזן",1],["nose","אף",1],["mouth","פה",1],["hand","יד",1],
- ["leg","רגל",1],["hair","שיער",1],["face","פנים",1],["tooth","שן",1],["finger","אצבע",1],["foot","כף רגל",1],
- ["arm","זרוע",2],["back","גב",2],["neck","צוואר",2],["knee","ברך",2],["shoulder","כתף",2],["tongue","לשון",2],
- ["lips","שפתיים",2],["stomach","בטן",2],["heart","לב",2],["body","גוף",2],["toe","אצבע רגל",2],["cheek","לחי",2],
- ["chin","סנטר",3],["elbow","מרפק",3],["eyebrow","גבה",3],["skin","עור",3],["bone","עצם",3],["blood","דם",3],
- ["brain","מוח",3],["thumb","אגודל",3],["nail","ציפורן",3],["chest","חזה",3],["ankle","קרסול",3],["wrist","שורש כף היד",3]]},
-{id:"home", he:"בבית", emoji:"🏠", words:[
- ["house","בית",1],["door","דלת",1],["window","חלון",1],["table","שולחן",1],["chair","כיסא",1],["bed","מיטה",1],["room","חדר",1],
- ["kitchen","מטבח",1],["TV","טלוויזיה",1],["phone","טלפון",1],["cup","כוס",1],["clock","שעון",1],["lamp","מנורה",1],
- ["bathroom","חדר אמבטיה",2],["bedroom","חדר שינה",2],["living room","סלון",2],["sofa","ספה",2],["plate","צלחת",2],["spoon","כף",2],
- ["fork","מזלג",2],["knife","סכין",2],["shower","מקלחת",2],["towel","מגבת",2],["pillow","כרית",2],["blanket","שמיכה",2],["key","מפתח",2],
- ["refrigerator","מקרר",3],["oven","תנור",3],["mirror","מראה",3],["stairs","מדרגות",3],["floor","רצפה",3],["wall","קיר",3],
- ["roof","גג",3],["garden","גינה",3],["carpet","שטיח",3],["closet","ארון",3],["ceiling","תקרה",3],["toilet","שירותים",3],["sink","כיור",3]]},
-{id:"school", he:"בית ספר", emoji:"🎒", words:[
- ["school","בית ספר",1],["teacher","מורה",1],["student","תלמיד",1],["book","ספר",1],["pen","עט",1],["pencil","עיפרון",1],
- ["eraser","מחק",1],["ruler","סרגל",1],["notebook","מחברת",1],["backpack","ילקוט",1],["class","כיתה",1],["paper","נייר",1],
- ["lesson","שיעור",2],["homework","שיעורי בית",2],["test","מבחן",2],["board","לוח",2],["scissors","מספריים",2],["glue","דבק",2],
- ["computer","מחשב",2],["break","הפסקה",2],["question","שאלה",2],["answer","תשובה",2],["word","מילה",2],["letter","אות",2],
- ["principal","מנהל בית הספר",3],["library","ספרייה",3],["map","מפה",3],["sharpener","מחדד",3],["pencil case","קלמר",3],["page","עמוד",3],
- ["story","סיפור",3],["English","אנגלית",3],["math","חשבון",3],["playground","מגרש משחקים",3],["dictionary","מילון",3],["sentence","משפט",3]]},
-{id:"weather", he:"מזג אוויר", emoji:"🌦️", words:[
- ["sun","שמש",1],["rain","גשם",1],["cloud","ענן",1],["wind","רוח",1],["snow","שלג",1],["hot","חם",1],
- ["cold","קר",1],["sky","שמיים",1],["rainbow","קשת בענן",1],["umbrella","מטרייה",1],["summer","קיץ",1],["winter","חורף",1],
- ["weather","מזג אוויר",2],["sunny","שמשי",2],["rainy","גשום",2],["cloudy","מעונן",2],["storm","סערה",2],["warm","חמים",2],
- ["cool","קריר",2],["wet","רטוב",2],["dry","יבש",2],["spring","אביב",2],["autumn","סתיו",2],["ice","קרח",2],
- ["thunder","רעם",3],["lightning","ברק",3],["fog","ערפל",3],["puddle","שלולית",3],["raincoat","מעיל גשם",3],["snowman","איש שלג",3],
- ["hail","ברד",3],["flood","שיטפון",3],["season","עונה",3],["temperature","טמפרטורה",3],["forecast","תחזית",3],["degrees","מעלות",3]]},
-{id:"transport", he:"תחבורה", emoji:"🚌", words:[
- ["car","מכונית",1],["bus","אוטובוס",1],["train","רכבת",1],["airplane","מטוס",1],["bicycle","אופניים",1],["boat","סירה",1],
- ["ship","אונייה",1],["truck","משאית",1],["taxi","מונית",1],["motorcycle","אופנוע",1],["road","כביש",1],["helicopter","מסוק",1],
- ["street","רחוב",2],["traffic light","רמזור",2],["ticket","כרטיס",2],["driver","נהג",2],["wheel","גלגל",2],["station","תחנה",2],
- ["airport","שדה תעופה",2],["subway","רכבת תחתית",2],["scooter","קורקינט",2],["ambulance","אמבולנס",2],["fire truck","כבאית",2],["tractor","טרקטור",2],
- ["rocket","רקטה",3],["bridge","גשר",3],["seat belt","חגורת בטיחות",3],["passenger","נוסע",3],["parking lot","חניון",3],["gas station","תחנת דלק",3],
- ["sidewalk","מדרכה",3],["crosswalk","מעבר חצייה",3],["highway","כביש מהיר",3],["trip","נסיעה",3],["police car","ניידת משטרה",3],["engine","מנוע",3]]},
-{id:"jobs", he:"מקצועות", emoji:"👩‍🚒", words:[
- ["doctor","רופא",1],["nurse","אחות",1],["police officer","שוטר",1],["firefighter","כבאי",1],["farmer","חקלאי",1],["cook","טבח",1],
- ["baker","אופה",1],["pilot","טייס",1],["singer","זמר",1],["dancer","רקדן",1],["dentist","רופא שיניים",1],["vet","וטרינר",1],
- ["artist","אמן",2],["actor","שחקן",2],["writer","סופר",2],["builder","בנאי",2],["waiter","מלצר",2],["mechanic","מכונאי",2],
- ["scientist","מדען",2],["soldier","חייל",2],["judge","שופט",2],["painter","צייר",2],["mail carrier","דוור",2],["cashier","קופאי",2],
- ["engineer","מהנדס",3],["lawyer","עורך דין",3],["programmer","מתכנת",3],["barber","ספר",3],["photographer","צלם",3],["astronaut","אסטרונאוט",3],
- ["carpenter","נגר",3],["plumber","שרברב",3],["gardener","גנן",3],["journalist","עיתונאי",3],["librarian","ספרן",3],["job","עבודה",3]]},
-{id:"nature", he:"טבע", emoji:"🌳", words:[
- ["tree","עץ",1],["flower","פרח",1],["sea","ים",1],["river","נהר",1],["mountain","הר",1],["moon","ירח",1],
- ["star","כוכב",1],["grass","דשא",1],["leaf","עלה",1],["forest","יער",1],["beach","חוף",1],["sand","חול",1],
- ["stone","אבן",2],["lake","אגם",2],["island","אי",2],["desert","מדבר",2],["hill","גבעה",2],["cave","מערה",2],
- ["fire","אש",2],["air","אוויר",2],["plant","צמח",2],["seed","זרע",2],["wave","גל",2],["mud","בוץ",2],
- ["waterfall","מפל",3],["root","שורש",3],["branch","ענף",3],["volcano","הר געש",3],["ocean","אוקיינוס",3],["valley","עמק",3],
- ["field","שדה",3],["nest","קן",3],["sunset","שקיעה",3],["sunrise","זריחה",3],["world","עולם",3],["nature","טבע",3]]},
-{id:"sports", he:"ספורט", emoji:"⚽", words:[
- ["ball","כדור",1],["soccer","כדורגל",1],["basketball","כדורסל",1],["tennis","טניס",1],["swimming","שחייה",1],["running","ריצה",1],
- ["game","משחק",1],["team","קבוצה",1],["player","שחקן",1],["goal","שער",1],["sport","ספורט",1],["pool","בריכה",1],
- ["coach","מאמן",2],["referee","שופט",2],["volleyball","כדורעף",2],["baseball","בייסבול",2],["race","מרוץ",2],["medal","מדליה",2],
- ["prize","פרס",2],["trophy","גביע",2],["score","תוצאה",2],["net","רשת",2],["helmet","קסדה",2],["whistle","משרוקית",2],
- ["stadium","אצטדיון",3],["champion","אלוף",3],["fan","אוהד",3],["gymnastics","התעמלות",3],["skiing","סקי",3],["ice skating","החלקה על קרח",3],
- ["chess","שחמט",3],["karate","קראטה",3],["judo","ג'ודו",3],["court","מגרש",3],["cycling","רכיבה על אופניים",3],["surfing","גלישה",3]]},
-{id:"time", he:"זמן (ימים וחודשים)", emoji:"📅", words:[
- ["day","יום",1],["night","לילה",1],["morning","בוקר",1],["today","היום",1],["tomorrow","מחר",1],["yesterday","אתמול",1],
- ["week","שבוע",1],["month","חודש",1],["year","שנה",1],["Sunday","יום ראשון",1],["Monday","יום שני",1],["Saturday","שבת",1],
- ["Tuesday","יום שלישי",2],["Wednesday","יום רביעי",2],["Thursday","יום חמישי",2],["Friday","יום שישי",2],["evening","ערב",2],["hour","שעה",2],
- ["minute","דקה",2],["weekend","סוף שבוע",2],["January","ינואר",2],["February","פברואר",2],["March","מרץ",2],["April","אפריל",2],
- ["May","מאי",3],["June","יוני",3],["July","יולי",3],["August","אוגוסט",3],["September","ספטמבר",3],["October","אוקטובר",3],
- ["November","נובמבר",3],["December","דצמבר",3],["afternoon","אחר הצהריים",3],["second","שנייה",3],["calendar","לוח שנה",3],["date","תאריך",3]]},
-{id:"verbs", he:"פעלים נפוצים", emoji:"🏃", words:[
- ["eat","לאכול",1],["drink","לשתות",1],["sleep","לישון",1],["run","לרוץ",1],["walk","ללכת",1],["jump","לקפוץ",1],["swim","לשחות",1],
- ["play","לשחק",1],["read","לקרוא",1],["write","לכתוב",1],["sing","לשיר",1],["see","לראות",1],["open","לפתוח",1],["close","לסגור",1],
- ["dance","לרקוד",2],["hear","לשמוע",2],["speak","לדבר",2],["sit","לשבת",2],["stand","לעמוד",2],["come","לבוא",2],["give","לתת",2],
- ["take","לקחת",2],["buy","לקנות",2],["cook","לבשל",2],["wash","לשטוף",2],["help","לעזור",2],["love","לאהוב",2],
- ["want","לרצות",3],["know","לדעת",3],["think","לחשוב",3],["learn","ללמוד",3],["teach","ללמד",3],["draw","לצייר",3],["climb","לטפס",3],
- ["cry","לבכות",3],["laugh","לצחוק",3],["throw","לזרוק",3],["catch","לתפוס",3],["build","לבנות",3],["listen","להקשיב",3]]},
-{id:"adjectives", he:"תארים נפוצים", emoji:"✨", words:[
- ["big","גדול",1],["small","קטן",1],["happy","שמח",1],["sad","עצוב",1],["good","טוב",1],["bad","רע",1],["new","חדש",1],
- ["old","ישן, זקן",1],["tall","גבוה",1],["long","ארוך",1],["fast","מהיר",1],["slow","איטי",1],["beautiful","יפה",1],
- ["short","נמוך, קצר",2],["clean","נקי",2],["dirty","מלוכלך",2],["easy","קל",2],["difficult","קשה",2],["strong","חזק",2],["weak","חלש",2],
- ["full","מלא",2],["empty","ריק",2],["heavy","כבד",2],["soft","רך",2],["hungry","רעב",2],["tired","עייף",2],
- ["young","צעיר",3],["rich","עשיר",3],["poor","עני",3],["loud","רועש",3],["quiet","שקט",3],["funny","מצחיק",3],["angry","כועס",3],
- ["afraid","מפחד",3],["brave","אמיץ",3],["smart","חכם",3],["wide","רחב",3],["narrow","צר",3],["early","מוקדם",3],["late","מאוחר",3]]}
+cat("food", "אוכל", "🍎",
+`apple=תפוח; banana=בננה; bread=לחם; milk=חלב; egg=ביצה; water=מים; cake=עוגה; cheese=גבינה; pizza=פיצה; orange=תפוז;
+ juice=מיץ; ice cream=גלידה; chocolate=שוקולד; tomato=עגבנייה; cucumber=מלפפון; carrot=גזר; potato=תפוח אדמה; rice=אורז;
+ soup=מרק; chicken=עוף; salad=סלט; sandwich=כריך; cookie=עוגייה; grapes=ענבים; strawberry=תות; lemon=לימון; candy=ממתק;
+ tea=תה; fruit=פרי; hamburger=המבורגר`,
+`onion=בצל; watermelon=אבטיח; pineapple=אננס; sugar=סוכר; salt=מלח; honey=דבש; butter=חמאה; breakfast=ארוחת בוקר;
+ lunch=ארוחת צהריים; dinner=ארוחת ערב; vegetables=ירקות; pear=אגס; peach=אפרסק; cherry=דובדבן; plum=שזיף; corn=תירס;
+ peas=אפונה; pepper=פלפל; mushroom=פטרייה; jam=ריבה; yogurt=יוגורט; cereal=דגני בוקר; pasta=פסטה; meat=בשר; coffee=קפה;
+ popcorn=פופקורן; pancake=פנקייק; dessert=קינוח; snack=חטיף; olive=זית`,
+`flour=קמח; garlic=שום; eggplant=חציל; cabbage=כרוב; lettuce=חסה; spinach=תרד; cauliflower=כרובית; broccoli=ברוקולי;
+ zucchini=קישוא; avocado=אבוקדו; pomegranate=רימון; fig=תאנה; apricot=משמש; mango=מנגו; coconut=קוקוס; nuts=אגוזים;
+ almond=שקד; peanut=בוטן; vinegar=חומץ; oil=שמן; sauce=רוטב; spices=תבלינים; recipe=מתכון; meal=ארוחה; steak=סטייק;
+ sausage=נקניקייה; pickle=מלפפון חמוץ; dough=בצק; cinnamon=קינמון; lentils=עדשים; beans=שעועית; chickpeas=גרגרי חומוס`),
+cat("clothes", "ביגוד", "👕",
+`shirt=חולצה; pants=מכנסיים; dress=שמלה; shoes=נעליים; hat=כובע; socks=גרביים; coat=מעיל; skirt=חצאית; pajamas=פיג'מה;
+ boots=מגפיים; glasses=משקפיים; gloves=כפפות; scarf=צעיף; sweater=סוודר; jeans=ג'ינס; belt=חגורה; sandals=סנדלים;
+ slippers=נעלי בית; swimsuit=בגד ים; shorts=מכנסיים קצרים; jacket=ז'קט; sneakers=נעלי ספורט; bag=תיק; T-shirt=חולצת טי;
+ clothes=בגדים; cap=כובע מצחייה; button=כפתור; pocket=כיס; costume=תחפושת; wear=ללבוש`,
+`tie=עניבה; sunglasses=משקפי שמש; zipper=רוכסן; necklace=שרשרת; earrings=עגילים; bracelet=צמיד; uniform=מדים;
+ wristwatch=שעון יד; wallet=ארנק; vest=אפודה; hoodie=קפוצ'ון; nightgown=כותונת לילה; hair clip=סיכת שיער; bathrobe=חלוק רחצה;
+ apron=סינר; sleeve=שרוול; collar=צווארון; hood=ברדס; shoelace=שרוך; high heels=נעלי עקב; suit=חליפה; tights=גרביונים;
+ leggings=טייץ; crown=כתר; jewelry=תכשיטים; fashion=אופנה; laundry=כביסה; hanger=קולב; tracksuit=אימונית; overalls=סרבל`,
+`fabric=בד; cotton=כותנה; wool=צמר; silk=משי; leather=עור; thread=חוט; needle=מחט; sewing machine=מכונת תפירה;
+ pattern=דוגמה; tailor=חייט; outfit=תלבושת; wardrobe=מלתחה; accessories=אביזרים; brooch=סיכה; sweatshirt=סווטשירט;
+ cardigan=קרדיגן; blazer=בלייזר; poncho=פונצ'ו; beanie=כובע גרב; flip-flops=כפכפים; loose=רפוי; tight=צמוד; comfortable=נוח;
+ elegant=אלגנטי; dressing room=תא מדידה; mask=מסכה; embroidery=רקמה; fold=לקפל; try on=למדוד; waterproof=עמיד במים`),
+cat("animals", "בעלי חיים", "🐶",
+`dog=כלב; cat=חתול; fish=דג; bird=ציפור; horse=סוס; cow=פרה; sheep=כבשה; lion=אריה; monkey=קוף; elephant=פיל; duck=ברווז;
+ rabbit=ארנב; mouse=עכבר; bear=דוב; tiger=טיגריס; giraffe=ג'ירפה; zebra=זברה; snake=נחש; frog=צפרדע; pig=חזיר; goat=עז;
+ donkey=חמור; turtle=צב; butterfly=פרפר; bee=דבורה; ant=נמלה; hen=תרנגולת; puppy=גור כלבים; kitten=חתלתול; spider=עכביש`,
+`dolphin=דולפין; whale=לווייתן; shark=כריש; crocodile=תנין; camel=גמל; kangaroo=קנגורו; owl=ינשוף; parrot=תוכי; wolf=זאב;
+ fox=שועל; squirrel=סנאי; penguin=פינגווין; rooster=תרנגול; deer=צבי; hippo=היפופוטם; rhino=קרנף; gorilla=גורילה;
+ panda=פנדה; koala=קואלה; cheetah=ברדלס; leopard=נמר; hedgehog=קיפוד; snail=חילזון; worm=תולעת; ladybug=פרת משה רבנו;
+ mosquito=יתוש; octopus=תמנון; seal=כלב ים; lamb=טלה; goose=אווז`,
+`swan=ברבור; pigeon=יונה; crab=סרטן; jellyfish=מדוזה; flamingo=פלמינגו; peacock=טווס; ostrich=יען; hawk=נץ;
+ woodpecker=נקר; bull=שור; pony=פוני; beaver=בונה; raccoon=דביבון; skunk=בואש; otter=לוטרה; lizard=לטאה; chameleon=זיקית;
+ scorpion=עקרב; beetle=חיפושית; grasshopper=חגב; caterpillar=זחל; seahorse=סוסון ים; shrimp=שרימפס; polar bear=דוב קוטב;
+ reindeer=אייל הצפון; hyena=צבוע; porcupine=דורבן; feather=נוצה; tail=זנב; beak=מקור; lobster=לובסטר; tadpole=ראשן;
+ mole=חפרפרת; llama=לאמה`),
+cat("colors", "צבעים", "🎨",
+`red=אדום; blue=כחול; green=ירוק; yellow=צהוב; black=שחור; white=לבן; orange=כתום; pink=ורוד; purple=סגול; brown=חום;
+ gray=אפור; light blue=תכלת; golden=זהוב; silver=כסוף; color=צבע; colorful=צבעוני; dark=כהה; light=בהיר; dark blue=כחול כהה;
+ light green=ירוק בהיר; dark green=ירוק כהה`,
+`beige=בז'; turquoise=טורקיז; bright=בוהק; pale=חיוור; shiny=מבריק; striped=מפוספס; dotted=מנוקד; transparent=שקוף;
+ cream=קרם; maroon=בורדו; olive green=ירוק זית; lilac=לילך; plain=חד-גוני; checkered=משובץ; spotted=מנומר; neon=ניאון;
+ faded=דהוי; glowing=זוהר; paint=לצבוע; brush=מכחול; crayons=צבעי פנדה; marker=טוש`,
+`mix=לערבב; palette=פלטה; lavender=לבנדר; scarlet=ארגמן; emerald=ירוק אזמרגד; ivory=שנהב; khaki=חאקי; mustard=חרדל;
+ magenta=מג'נטה; copper=נחושת; bronze=ארד; multicolored=רב-גוני; contrast=ניגודיות; vivid=עז; opaque=אטום; matte=מט;
+ sparkly=נוצץ; camouflage=הסוואה; ink=דיו; watercolors=צבעי מים; spectrum=ספקטרום`),
+cat("numbers", "מספרים", "🔢",
+`zero=אפס; one=אחת; two=שתיים; three=שלוש; four=ארבע; five=חמש; six=שש; seven=שבע; eight=שמונה; nine=תשע; ten=עשר;
+ eleven=אחת עשרה; twelve=שתים עשרה; thirteen=שלוש עשרה; fourteen=ארבע עשרה; fifteen=חמש עשרה; sixteen=שש עשרה;
+ seventeen=שבע עשרה; eighteen=שמונה עשרה; nineteen=תשע עשרה; twenty=עשרים; thirty=שלושים; forty=ארבעים; fifty=חמישים;
+ sixty=שישים; seventy=שבעים; eighty=שמונים; ninety=תשעים; one hundred=מאה; number=מספר`,
+`first=ראשון; second=שני; third=שלישי; fourth=רביעי; fifth=חמישי; sixth=שישי; seventh=שביעי; eighth=שמיני; ninth=תשיעי;
+ tenth=עשירי; half=חצי; quarter=רבע; one thousand=אלף; plus=ועוד; minus=פחות; equals=שווה; count=לספור; add=לחבר;
+ many=הרבה; few=מעט; more=יותר; last=אחרון; pair=זוג; dozen=תריסר; twice=פעמיים; once=פעם אחת; double=כפול; even=זוגי;
+ odd=אי-זוגי; twenty-five=עשרים וחמש`,
+`subtract=לחסר; multiply=לכפול; divide=לחלק; million=מיליון; billion=מיליארד; percent=אחוז; digit=ספרה; total=סך הכול;
+ average=ממוצע; fraction=שבר; equation=משוואה; calculate=לחשב; estimate=להעריך; amount=כמות; infinity=אינסוף;
+ negative=שלילי; positive=חיובי; decimal=עשרוני; remainder=שארית; measure=למדוד; approximately=בערך; exactly=בדיוק;
+ maximum=מקסימום; minimum=מינימום; result=תוצאה; times table=לוח הכפל; sum=סכום; difference=הפרש; thirty-three=שלושים ושלוש;
+ seventy-five=שבעים וחמש; ninety-nine=תשעים ותשע`),
+cat("family", "משפחה", "👨‍👩‍👧",
+`mother=אמא; father=אבא; brother=אח; sister=אחות; baby=תינוק; grandmother=סבתא; grandfather=סבא; family=משפחה; boy=ילד;
+ girl=ילדה; friend=חבר; son=בן; daughter=בת; parents=הורים; uncle=דוד; aunt=דודה; children=ילדים; man=גבר; woman=אישה;
+ people=אנשים; name=שם; age=גיל; birthday=יום הולדת; love=אהבה; kiss=נשיקה; hug=חיבוק; twins=תאומים; cousin=בן דוד;
+ together=ביחד; party=מסיבה`,
+`husband=בעל; grandson=נכד; granddaughter=נכדה; grandchildren=נכדים; nephew=אחיין; niece=אחיינית; neighbor=שכן;
+ bride=כלה; groom=חתן; wedding=חתונה; guest=אורח; teenager=מתבגר; adult=מבוגר; babysitter=בייביסיטר;
+ best friend=חבר הכי טוב; relatives=קרובי משפחה; generation=דור; married=נשוי; family tree=עץ משפחה; last name=שם משפחה;
+ nickname=כינוי; visit=ביקור; gift=מתנה; celebrate=לחגוג; share=לחלוק; grow up=לגדול; lady=גברת; pet=חיית מחמד;
+ born=נולד; only child=בן יחיד`,
+`ancestors=אבות קדמונים; descendant=צאצא; sibling=אח או אחות; adopt=לאמץ; heritage=מורשת; tradition=מסורת;
+ household=משק בית; responsibility=אחריות; relationship=קשר; trust=אמון; respect=כבוד; argue=להתווכח; apologize=להתנצל;
+ forgive=לסלוח; support=תמיכה; independent=עצמאי; toddler=פעוט; grandparents=סבא וסבתא; great-grandmother=סבתא רבה;
+ anniversary=יום נישואים; honeymoon=ירח דבש; engaged=מאורס; similar=דומה; childhood=ילדות; memories=זיכרונות;
+ reunion=מפגש משפחתי; chores=מטלות הבית; proud=גאה; elderly=קשישים; caring=אכפתי`),
+cat("body", "גוף האדם", "🖐️",
+`head=ראש; eye=עין; ear=אוזן; nose=אף; mouth=פה; hand=יד; leg=רגל; hair=שיער; face=פנים; tooth=שן; finger=אצבע;
+ foot=כף רגל; arm=זרוע; back=גב; neck=צוואר; knee=ברך; shoulder=כתף; tongue=לשון; lips=שפתיים; stomach=בטן; heart=לב;
+ body=גוף; toe=אצבע רגל; cheek=לחי; chin=סנטר; sick=חולה; pain=כאב; smile=חיוך; skin=עור; bone=עצם`,
+`elbow=מרפק; eyebrow=גבה; blood=דם; brain=מוח; thumb=אגודל; fingernail=ציפורן; chest=חזה; ankle=קרסול; wrist=שורש כף היד;
+ eyelash=ריס; forehead=מצח; throat=גרון; lungs=ריאות; muscle=שריר; heel=עקב; thigh=ירך; beard=זקן; mustache=שפם;
+ healthy=בריא; fever=חום; cough=שיעול; headache=כאב ראש; stomachache=כאב בטן; medicine=תרופה; bandage=תחבושת;
+ breath=נשימה; voice=קול; sweat=זיעה; tears=דמעות; belly button=טבור`,
+`skeleton=שלד; skull=גולגולת; spine=עמוד השדרה; rib=צלע; liver=כבד; kidney=כליה; vein=וריד; nerve=עצב; joint=מפרק;
+ pulse=דופק; digestion=עיכול; senses=חושים; sight=ראייה; hearing=שמיעה; taste=טעם; touch=מגע; organ=איבר; allergy=אלרגיה;
+ injury=פציעה; wound=פצע; bruise=חבורה; scar=צלקת; freckles=נמשים; dimple=גומת חן; nostril=נחיר; gums=חניכיים; jaw=לסת;
+ waist=מותן; posture=יציבה; sneeze=עיטוש`),
+cat("home", "בבית", "🏠",
+`house=בית; door=דלת; window=חלון; table=שולחן; chair=כיסא; bed=מיטה; room=חדר; kitchen=מטבח; TV=טלוויזיה; phone=טלפון;
+ cup=כוס; clock=שעון; lamp=מנורה; bathroom=חדר אמבטיה; bedroom=חדר שינה; living room=סלון; sofa=ספה; plate=צלחת;
+ spoon=כף; fork=מזלג; knife=סכין; shower=מקלחת; towel=מגבת; pillow=כרית; blanket=שמיכה; key=מפתח; floor=רצפה;
+ wall=קיר; garden=גינה; toy=צעצוע`,
+`refrigerator=מקרר; oven=תנור; mirror=מראה; stairs=מדרגות; roof=גג; carpet=שטיח; closet=ארון; ceiling=תקרה;
+ toilet=שירותים; sink=כיור; bathtub=אמבטיה; shelf=מדף; drawer=מגירה; curtain=וילון; armchair=כורסה; desk=שולחן כתיבה;
+ light bulb=נורה; soap=סבון; toothbrush=מברשת שיניים; toothpaste=משחת שיניים; broom=מטאטא; bucket=דלי; trash can=פח אשפה;
+ balcony=מרפסת; yard=חצר; fence=גדר; pot=סיר; pan=מחבת; bowl=קערה; kettle=קומקום`,
+`microwave=מיקרוגל; washing machine=מכונת כביסה; dishwasher=מדיח כלים; vacuum cleaner=שואב אבק; switch=מתג; outlet=שקע;
+ faucet=ברז; basement=מרתף; attic=עליית גג; hallway=מסדרון; doorbell=פעמון; chimney=ארובה; apartment=דירה;
+ furniture=רהיטים; cupboard=ארון מטבח; heater=תנור חימום; air conditioner=מזגן; tablecloth=מפה; napkin=מפית;
+ mattress=מזרן; bed sheet=סדין; lock=מנעול; handle=ידית; decorate=לקשט; tidy=מסודר; messy=מבולגן; dust=אבק; mop=מגב;
+ cutting board=קרש חיתוך; blender=בלנדר`),
+cat("school", "בית ספר", "🎒",
+`school=בית ספר; teacher=מורה; student=תלמיד; book=ספר; pen=עט; pencil=עיפרון; eraser=מחק; ruler=סרגל; notebook=מחברת;
+ backpack=ילקוט; class=כיתה; paper=נייר; lesson=שיעור; homework=שיעורי בית; test=מבחן; board=לוח; scissors=מספריים;
+ glue=דבק; computer=מחשב; break=הפסקה; question=שאלה; answer=תשובה; word=מילה; letter=אות; English=אנגלית; math=חשבון;
+ story=סיפור; page=עמוד; map=מפה; sharpener=מחדד`,
+`principal=מנהל בית הספר; library=ספרייה; pencil case=קלמר; playground=מגרש משחקים; dictionary=מילון; sentence=משפט;
+ science=מדעים; history=היסטוריה; geography=גאוגרפיה; art=אמנות; music=מוזיקה; Hebrew=עברית; quiz=חידון; vacation=חופשה;
+ chalk=גיר; calculator=מחשבון; lunchbox=קופסת אוכל; schedule=מערכת שעות; subject=מקצוע; spelling=איות; grammar=דקדוק;
+ vocabulary=אוצר מילים; explain=להסביר; practice=לתרגל; mistake=טעות; correct=נכון; class trip=טיול שנתי;
+ highlighter=מרקר; folder=תיקייה; stapler=שדכן`,
+`biology=ביולוגיה; chemistry=כימיה; physics=פיזיקה; literature=ספרות; assignment=מטלה; project=פרויקט; presentation=מצגת;
+ report card=תעודה; essay=חיבור; paragraph=פסקה; summary=סיכום; title=כותרת; chapter=פרק; textbook=ספר לימוד;
+ encyclopedia=אנציקלופדיה; laboratory=מעבדה; experiment=ניסוי; research=מחקר; knowledge=ידע; concentrate=להתרכז;
+ memorize=לשנן; discuss=לדון; graduate=לסיים את הלימודים; university=אוניברסיטה; high school=תיכון; kindergarten=גן ילדים;
+ absent=נעדר; counselor=יועץ; semester=סמסטר; lecture=הרצאה`),
+cat("weather", "מזג אוויר", "🌦️",
+`sun=שמש; rain=גשם; cloud=ענן; wind=רוח; snow=שלג; hot=חם; cold=קר; sky=שמיים; rainbow=קשת בענן; umbrella=מטרייה;
+ summer=קיץ; winter=חורף; spring=אביב; autumn=סתיו; weather=מזג אוויר; warm=חמים; cool=קריר; wet=רטוב; dry=יבש;
+ storm=סערה; ice=קרח; sunny=שמשי; rainy=גשום; cloudy=מעונן; season=עונה; snowman=איש שלג; raincoat=מעיל גשם;
+ puddle=שלולית; outside=בחוץ; inside=בפנים`,
+`thunder=רעם; lightning=ברק; fog=ערפל; hail=ברד; flood=שיטפון; temperature=טמפרטורה; forecast=תחזית; degrees=מעלות;
+ snowflake=פתית שלג; breeze=משב רוח; heat wave=גל חום; frost=כפור; drizzle=טפטוף; humid=לח; foggy=ערפילי; stormy=סוער;
+ snowy=מושלג; thermometer=מדחום; drought=בצורת; melt=להימס; shine=לזרוח; blow=לנשוב; thunderstorm=סופת רעמים;
+ sunshine=אור שמש; freezing=קפוא; dew=טל; rain boots=מגפי גשם; clear sky=שמיים בהירים; pleasant=נעים; warm up=להתחמם`,
+`tornado=טורנדו; hurricane=הוריקן; blizzard=סופת שלגים; climate=אקלים; humidity=לחות; precipitation=משקעים;
+ evaporation=התאדות; condensation=התעבות; atmosphere=אטמוספרה; partly cloudy=מעונן חלקית; gloomy=קודר; scorching=לוהט;
+ haze=אובך; sandstorm=סופת חול; earthquake=רעידת אדמה; avalanche=מפולת שלגים; global warming=התחממות כדור הארץ;
+ pollution=זיהום; meteorologist=חזאי; seasonal=עונתי; unpredictable=בלתי צפוי; extreme=קיצוני; shelter=מחסה;
+ warning=אזהרה; visibility=ראות; icicle=נטיף קרח; rainy season=עונת הגשמים; heatstroke=מכת חום; frostbite=כוויית קור;
+ monsoon=מונסון`),
+cat("transport", "תחבורה", "🚌",
+`car=מכונית; bus=אוטובוס; train=רכבת; airplane=מטוס; bicycle=אופניים; boat=סירה; ship=אונייה; truck=משאית; taxi=מונית;
+ motorcycle=אופנוע; road=כביש; helicopter=מסוק; street=רחוב; traffic light=רמזור; ticket=כרטיס; driver=נהג; wheel=גלגל;
+ station=תחנה; airport=שדה תעופה; scooter=קורקינט; ambulance=אמבולנס; fire truck=כבאית; tractor=טרקטור;
+ police car=ניידת משטרה; drive=לנהוג; ride=לרכוב; bus stop=תחנת אוטובוס; trip=נסיעה; seat=מושב; rocket=רקטה`,
+`bridge=גשר; seat belt=חגורת בטיחות; passenger=נוסע; parking lot=חניון; gas station=תחנת דלק; sidewalk=מדרכה;
+ crosswalk=מעבר חצייה; highway=כביש מהיר; subway=רכבת תחתית; engine=מנוע; tire=צמיג; horn=צופר; brake=בלם;
+ sailboat=סירת מפרש; submarine=צוללת; tunnel=מנהרה; traffic jam=פקק; port=נמל; passport=דרכון; suitcase=מזוודה;
+ light rail=רכבת קלה; skateboard=סקייטבורד; roller skates=גלגיליות; hot-air balloon=כדור פורח; spaceship=חללית;
+ steering wheel=הגה; speed=מהירות; direction=כיוון; turn=לפנות; accident=תאונה`,
+`vehicle=רכב; transportation=תחבורה; pedestrian=הולך רגל; intersection=צומת; roundabout=כיכר; traffic sign=תמרור;
+ driver's license=רישיון נהיגה; fuel=דלק; garage=מוסך; destination=יעד; departure=יציאה; arrival=הגעה; delay=עיכוב;
+ platform=רציף; terminal=טרמינל; runway=מסלול המראה; takeoff=המראה; landing=נחיתה; cargo=מטען; ferry=מעבורת; yacht=יאכטה;
+ canoe=קאנו; anchor=עוגן; speed limit=מהירות מותרת; navigation=ניווט; electric car=מכונית חשמלית; carriage=כרכרה;
+ cable car=רכבל; overtake=לעקוף; one-way street=רחוב חד-סטרי`),
+cat("jobs", "מקצועות", "👩‍🚒",
+`doctor=רופא; nurse=אחות; police officer=שוטר; firefighter=כבאי; farmer=חקלאי; cook=טבח; baker=אופה; pilot=טייס;
+ singer=זמר; dancer=רקדן; dentist=רופא שיניים; vet=וטרינר; teacher=מורה; artist=אמן; actor=שחקן; writer=סופר;
+ builder=בנאי; waiter=מלצר; soldier=חייל; painter=צייר; mail carrier=דוור; cashier=קופאי; clown=ליצן; job=עבודה;
+ worker=עובד; office=משרד; boss=בוס; money=כסף; shop=חנות; fisherman=דייג`,
+`engineer=מהנדס; lawyer=עורך דין; programmer=מתכנת; barber=ספר; photographer=צלם; astronaut=אסטרונאוט; carpenter=נגר;
+ plumber=שרברב; gardener=גנן; journalist=עיתונאי; librarian=ספרן; scientist=מדען; mechanic=מכונאי; judge=שופט;
+ salesperson=מוכר; secretary=מזכיר; pharmacist=רוקח; architect=אדריכל; electrician=חשמלאי; musician=מוזיקאי;
+ lifeguard=מציל; guard=שומר; tour guide=מדריך טיולים; flight attendant=דייל; president=נשיא; manager=מנהל;
+ inventor=ממציא; designer=מעצב; salary=משכורת; interview=ראיון`,
+`accountant=רואה חשבון; psychologist=פסיכולוג; surgeon=מנתח; professor=פרופסור; researcher=חוקר; detective=בלש;
+ ambassador=שגריר; mayor=ראש העיר; prime minister=ראש הממשלה; economist=כלכלן; translator=מתרגם; volunteer=מתנדב;
+ employer=מעסיק; career=קריירה; profession=מקצוע; unemployed=מובטל; retired=פנסיונר; colleague=עמית לעבודה;
+ experience=ניסיון; skill=מיומנות; factory=מפעל; business=עסק; customer=לקוח; meeting=פגישה; shift=משמרת;
+ promotion=קידום; entrepreneur=יזם; paramedic=חובש; editor=עורך; producer=מפיק`),
+cat("nature", "טבע", "🌳",
+`tree=עץ; flower=פרח; sea=ים; river=נהר; mountain=הר; moon=ירח; star=כוכב; grass=דשא; leaf=עלה; forest=יער; beach=חוף;
+ sand=חול; stone=אבן; lake=אגם; island=אי; fire=אש; air=אוויר; plant=צמח; wave=גל; mud=בוץ; hill=גבעה; desert=מדבר;
+ cave=מערה; seed=זרע; nature=טבע; world=עולם; park=פארק; root=שורש; branch=ענף; sunset=שקיעה`,
+`waterfall=מפל; volcano=הר געש; ocean=אוקיינוס; valley=עמק; field=שדה; nest=קן; sunrise=זריחה; Earth=כדור הארץ;
+ jungle=ג'ונגל; stream=נחל; cliff=צוק; soil=אדמה; log=בול עץ; bush=שיח; thorn=קוץ; petal=עלה כותרת; space=חלל;
+ planet=כוכב לכת; universe=יקום; smoke=עשן; shell=צדף; hole=חור; path=שביל; oasis=נווה מדבר; meadow=אחו; bloom=לפרוח;
+ wild=פראי; environment=סביבה; recycle=למחזר; cactus=קקטוס`,
+`glacier=קרחון; peninsula=חצי אי; continent=יבשת; equator=קו המשווה; horizon=אופק; galaxy=גלקסיה; comet=שביט;
+ eclipse=ליקוי; coral reef=שונית אלמוגים; ecosystem=מערכת אקולוגית; habitat=בית גידול; erosion=סחף; fossil=מאובן;
+ mineral=מינרל; crystal=גביש; lava=לבה; crater=מכתש; dune=דיונה; tide=גאות; conservation=שמירת הטבע;
+ endangered=בסכנת הכחדה; extinct=נכחד; oxygen=חמצן; gravity=כוח המשיכה; orbit=מסלול; meteor=מטאור; moss=טחב;
+ harvest=קציר; landscape=נוף; summit=פסגה`),
+cat("sports", "ספורט", "⚽",
+`ball=כדור; soccer=כדורגל; basketball=כדורסל; tennis=טניס; swimming=שחייה; running=ריצה; game=משחק; team=קבוצה;
+ player=שחקן; goal=שער; sport=ספורט; pool=בריכה; win=לנצח; lose=להפסיד; race=מרוץ; prize=פרס; medal=מדליה; coach=מאמן;
+ volleyball=כדורעף; baseball=בייסבול; kick=לבעוט; champion=אלוף; winner=מנצח; helmet=קסדה; net=רשת; whistle=משרוקית;
+ karate=קראטה; judo=ג'ודו; gym=חדר כושר; ping-pong=טניס שולחן`,
+`referee=שופט; stadium=אצטדיון; gymnastics=התעמלות; skiing=סקי; ice skating=החלקה על קרח; chess=שחמט; court=מגרש;
+ cycling=רכיבה על אופניים; surfing=גלישה; trophy=גביע; score=תוצאה; hockey=הוקי; golf=גולף; boxing=אגרוף;
+ wrestling=היאבקות; sailing=שיט; diving=צלילה; hiking=טיול רגלי; climbing=טיפוס; marathon=מרתון; Olympics=אולימפיאדה;
+ athlete=ספורטאי; training=אימון; goalkeeper=שוער; half-time=מחצית; point=נקודה; rules=חוקים; penalty=פנדל;
+ tournament=טורניר; racket=מחבט`,
+`league=ליגה; foul=עבירה; captain=קפטן; cheer=לעודד; stretch=להתמתח; opponent=יריב; victory=ניצחון; defeat=הפסד;
+ spectators=צופים; competition=תחרות; championship=אליפות; world record=שיא עולם; strategy=אסטרטגיה;
+ teamwork=עבודת צוות; fitness=כושר גופני; endurance=סיבולת; sprint=ריצה קצרה; javelin=כידון; high jump=קפיצה לגובה;
+ long jump=קפיצה לרוחק; hurdles=משוכות; weightlifting=הרמת משקולות; rowing=חתירה; horse riding=רכיבה על סוסים;
+ badminton=בדמינטון; rugby=רוגבי; snowboarding=סנובורד; trampoline=טרמפולינה; scoreboard=לוח תוצאות;
+ substitute=שחקן מחליף`),
+cat("time", "זמן (ימים וחודשים)", "📅",
+`day=יום; night=לילה; morning=בוקר; today=היום; tomorrow=מחר; yesterday=אתמול; week=שבוע; month=חודש; year=שנה;
+ Sunday=יום ראשון; Monday=יום שני; Tuesday=יום שלישי; Wednesday=יום רביעי; Thursday=יום חמישי; Friday=יום שישי;
+ Saturday=שבת; evening=ערב; hour=שעה; minute=דקה; weekend=סוף שבוע; now=עכשיו; later=אחר כך; time=זמן; noon=צהריים;
+ afternoon=אחר הצהריים; before=לפני; after=אחרי; always=תמיד; never=אף פעם; soon=בקרוב`,
+`January=ינואר; February=פברואר; March=מרץ; April=אפריל; May=מאי; June=יוני; July=יולי; August=אוגוסט;
+ September=ספטמבר; October=אוקטובר; November=נובמבר; December=דצמבר; second=שנייה; calendar=לוח שנה; date=תאריך;
+ holiday=חג; half an hour=חצי שעה; midnight=חצות; daily=יומי; weekly=שבועי; sometimes=לפעמים; usually=בדרך כלל;
+ often=לעיתים קרובות; past=עבר; future=עתיד; next week=בשבוע הבא; last year=בשנה שעברה; moment=רגע;
+ the day after tomorrow=מחרתיים; the day before yesterday=שלשום`,
+`century=מאה; decade=עשור; millennium=מילניום; era=עידן; period=תקופה; deadline=מועד אחרון; appointment=תור;
+ punctual=דייקן; annual=שנתי; temporary=זמני; permanent=קבוע; eventually=בסופו של דבר; meanwhile=בינתיים;
+ recently=לאחרונה; immediately=מיד; rarely=לעיתים רחוקות; previous=קודם; leap year=שנה מעוברת; time zone=אזור זמן;
+ stopwatch=שעון עצר; alarm clock=שעון מעורר; dawn=שחר; dusk=בין ערביים; postpone=לדחות; in advance=מראש; on time=בזמן;
+ duration=משך זמן; ancient=עתיק; modern=מודרני; monthly=חודשי`),
+cat("verbs", "פעלים נפוצים", "🏃",
+`eat=לאכול; drink=לשתות; sleep=לישון; run=לרוץ; walk=ללכת; jump=לקפוץ; swim=לשחות; play=לשחק; read=לקרוא; write=לכתוב;
+ sing=לשיר; see=לראות; open=לפתוח; close=לסגור; dance=לרקוד; hear=לשמוע; speak=לדבר; sit=לשבת; stand=לעמוד; come=לבוא;
+ give=לתת; take=לקחת; buy=לקנות; cook=לבשל; wash=לשטוף; help=לעזור; love=לאהוב; draw=לצייר; laugh=לצחוק; cry=לבכות;
+ want=לרצות`,
+`know=לדעת; think=לחשוב; learn=ללמוד; teach=ללמד; climb=לטפס; throw=לזרוק; catch=לתפוס; build=לבנות; listen=להקשיב;
+ find=למצוא; forget=לשכוח; remember=לזכור; begin=להתחיל; finish=לסיים; carry=לסחוב; push=לדחוף; pull=למשוך;
+ wait=לחכות; ask=לשאול; fly=לעוף; sell=למכור; send=לשלוח; show=להראות; tell=לספר; try=לנסות; use=להשתמש;
+ need=להזדקק; hide=להתחבא; hold=להחזיק; fall=ליפול; meet=לפגוש; bring=להביא; put=לשים; shout=לצעוק`,
+`decide=להחליט; describe=לתאר; compare=להשוות; choose=לבחור; prefer=להעדיף; improve=לשפר; imagine=לדמיין;
+ believe=להאמין; understand=להבין; allow=להרשות; refuse=לסרב; agree=להסכים; complain=להתלונן; lend=להשאיל;
+ protect=להגן; prepare=להכין; invite=להזמין; notice=לשים לב; suggest=להציע; solve=לפתור; receive=לקבל;
+ succeed=להצליח; fail=להיכשל; continue=להמשיך; change=לשנות; collect=לאסוף; breathe=לנשום; promise=להבטיח;
+ guess=לנחש; discover=לגלות`),
+cat("adjectives", "תארים נפוצים", "✨",
+`big=גדול; small=קטן; happy=שמח; sad=עצוב; good=טוב; bad=רע; new=חדש; old=ישן, זקן; tall=גבוה; long=ארוך; fast=מהיר;
+ slow=איטי; beautiful=יפה; short=נמוך, קצר; clean=נקי; dirty=מלוכלך; easy=קל; difficult=קשה; strong=חזק; weak=חלש;
+ full=מלא; empty=ריק; heavy=כבד; soft=רך; hungry=רעב; tired=עייף; nice=נחמד; funny=מצחיק; young=צעיר; cute=חמוד`,
+`rich=עשיר; poor=עני; loud=רועש; quiet=שקט; angry=כועס; afraid=מפחד; brave=אמיץ; smart=חכם; wide=רחב; narrow=צר;
+ early=מוקדם; late=מאוחר; sweet=מתוק; sour=חמוץ; thirsty=צמא; busy=עסוק; bored=משועמם; lazy=עצלן; kind=אדיב;
+ polite=מנומס; careful=זהיר; dangerous=מסוכן; safe=בטוח; famous=מפורסם; special=מיוחד; strange=מוזר; different=שונה;
+ same=זהה; excited=נרגש; surprised=מופתע`,
+`deep=עמוק; thick=עבה; thin=דק; sharp=חד; shallow=רדוד; smooth=חלק; rough=מחוספס; honest=ישר; generous=נדיב;
+ selfish=אנוכי; patient=סבלני; curious=סקרן; jealous=מקנא; embarrassed=נבוך; nervous=לחוץ; confident=בטוח בעצמו;
+ calm=רגוע; serious=רציני; huge=ענק; tiny=זעיר; useful=שימושי; possible=אפשרי; impossible=בלתי אפשרי; necessary=הכרחי;
+ important=חשוב; delicious=טעים; awful=נורא; wonderful=נפלא; fresh=טרי; crowded=צפוף`)
 ],
-// English words that are close enough in meaning that one must not be a wrong answer for the other
+// English words close enough in meaning (or a whole and its part) that one must not be a wrong answer for the other
 syn: [
- ["hot","warm"],["cold","cool"],["boat","ship"],["road","street","highway"],["sea","ocean","lake"],["mountain","hill"],["stone","rock"],
- ["artist","painter"],["hear","listen"],["see","look","watch"],["speak","talk","say","tell"],["start","begin"],["finish","end"],
- ["big","large","huge"],["small","little","tiny"],["happy","glad"],["beautiful","pretty"],["smart","clever"],["difficult","hard"],
- ["fast","quick"],["afraid","scared"],["angry","mad"],["shoes","sneakers","slippers","boots","sandals"],["glasses","sunglasses"],
- ["pants","jeans","shorts"],["coat","jacket","raincoat"],["hat","cap"],["cook","chef"],["doctor","dentist","vet"],["cup","mug"],
- ["bathroom","toilet","shower"],["sofa","couch"],["train","subway"],["truck","fire truck"],["car","police car","taxi"],["running","race"],
- ["prize","trophy","medal"],["finger","thumb","toe"],["foot","leg"],["hand","arm","wrist"],["mouth","lips"],["world","earth"],
- ["test","exam"],["bicycle","bike","cycling"],["airplane","plane"],["mother","mom"],["father","dad"],["children","kids","boy"],["children","girl"],
- ["evening","night"],["afternoon","evening"],["dark","dark blue"],["light","light blue","light green"],["light blue","turquoise"],
- ["bright","shiny"],["gold","golden"],["cream","beige"],["street","sidewalk"],["court","stadium","playground"],["teacher","principal"],
- ["sun","sunny"],["rain","rainy"],["cloud","cloudy"],["day","today"],["hair","eyebrow"],["stomach","body"]
+ // food
+ ["candy","snack"],["candy","chocolate"],["cake","dessert"],["cookie","dessert"],["cake","cookie"],["meal","breakfast"],["meal","lunch"],["meal","dinner"],
+ ["nuts","almond"],["nuts","peanut"],["cucumber","pickle"],["chicken","hen"],["pepper","spices"],["meat","steak","sausage","hamburger"],["meat","chicken"],
+ ["salad","lettuce"],["vegetables","salad"],["flour","dough"],["lentils","beans","chickpeas"],["oil","butter"],["candy","dessert"],
+ // clothes
+ ["shoes","sneakers","slippers","boots","sandals","high heels","flip-flops"],["pants","jeans","shorts","leggings","overalls"],["tights","leggings"],["socks","tights"],
+ ["coat","jacket","raincoat","blazer"],["jacket","cardigan"],["sweater","sweatshirt","hoodie","cardigan"],["hat","cap","beanie"],["hat","hood"],["shirt","T-shirt"],
+ ["glasses","sunglasses"],["clothes","outfit"],["outfit","costume"],["costume","mask"],["jewelry","necklace"],["jewelry","earrings"],["jewelry","bracelet"],["jewelry","brooch"],
+ ["brooch","hair clip"],["bag","wallet"],["bag","backpack"],["nightgown","pajamas"],["pajamas","bathrobe"],["fabric","cotton"],["fabric","wool"],["fabric","silk"],["fabric","leather"],
+ ["wardrobe","closet"],["suit","tracksuit"],["tight","tights"],["wear","try on"],["tailor","sewing machine"],["thread","needle"],["wristwatch","clock"],
+ // animals
+ ["dog","puppy"],["cat","kitten"],["sheep","lamb"],["cow","bull"],["horse","pony"],["bear","polar bear","panda"],["deer","reindeer"],["frog","tadpole"],
+ ["butterfly","caterpillar"],["crab","lobster","shrimp"],["lizard","chameleon"],["crocodile","lizard"],["leopard","cheetah"],["hen","rooster"],["bird","feather"],["bird","beak"],
+ ["mouse","mole"],["pigeon","dove"],["goose","duck"],["seal","dog"],["seahorse","horse"],["camel","llama"],
+ // colors
+ ["colorful","multicolored"],["shiny","sparkly"],["bright","glowing","neon","vivid"],["pale","light","faded"],["cream","beige","ivory"],["red","scarlet"],["maroon","scarlet"],
+ ["purple","lilac","lavender"],["purple","magenta"],["pink","magenta"],["green","olive green","emerald","dark green","light green"],["blue","light blue","dark blue","turquoise"],
+ ["yellow","golden","mustard"],["brown","khaki","copper","bronze"],["gray","silver"],["golden","bronze"],["dark","dark blue","dark green"],["light","light blue","light green"],
+ ["color","paint","crayons","watercolors"],["paint","brush"],["crayons","marker"],["plain","matte"],["mix","palette"],["spotted","dotted"],["transparent","opaque"],
+ // numbers
+ ["plus","add"],["minus","subtract"],["total","sum","result","amount"],["double","twice"],["double","multiply"],["multiply","times table"],["approximately","estimate"],
+ ["one","once"],["one","first"],["two","pair","both","twice","second"],["twelve","dozen"],["half","quarter"],["half","two"],["count","number","calculate"],["number","digit"],
+ ["many","more","maximum"],["few","minimum"],["minus","negative"],["plus","positive"],["fraction","decimal","half","quarter"],["divide","fraction"],["measure","estimate"],
+ ["equals","equation"],["difference","subtract"],["three","third"],["four","fourth","quarter"],["five","fifth"],["six","sixth"],["seven","seventh"],["eight","eighth"],
+ ["nine","ninth"],["ten","tenth"],["last","minimum"],["one hundred","percent"],
+ // family
+ ["son","boy"],["daughter","girl"],["children","boy"],["children","girl"],["children","kids"],["friend","best friend"],["man","husband"],["woman","lady"],
+ ["grandson","grandchildren"],["granddaughter","grandchildren"],["baby","toddler"],["relatives","family"],["last name","name","nickname"],["sibling","brother","sister","twins"],
+ ["grandparents","grandmother","grandfather"],["great-grandmother","grandmother"],["teenager","children"],["adult","man","woman"],["elderly","grandparents"],["love","kiss","hug"],
+ ["birthday","party","celebrate"],["wedding","married","bride","groom","engaged"],["anniversary","married"],["ancestors","generation"],["descendant","grandchildren"],
+ ["respect","trust"],["support","caring"],["argue","apologize"],["apologize","forgive"],["family tree","ancestors"],["guest","visit"],["childhood","memories"],["household","chores"],
+ ["mother","grandmother"],["father","grandfather"],["babysitter","toddler"],["only child","sibling"],["parents","mother","father"],["born","baby"],["uncle","cousin"],["aunt","cousin"],
+ // body
+ ["mouth","lips"],["hand","arm","wrist","thumb","finger","fingernail"],["leg","foot","thigh","toe","heel","ankle","knee"],["finger","toe","thumb"],["face","cheek","chin","forehead","jaw","dimple"],
+ ["eye","eyebrow","eyelash","sight"],["ear","hearing"],["nose","nostril","breath","sneeze"],["tongue","taste"],["tooth","gums","jaw"],["stomach","body","stomachache","digestion","belly button","waist"],
+ ["head","headache","brain","skull","forehead"],["pain","headache","stomachache","injury","wound","bruise"],["sick","fever","cough","sneeze","medicine","allergy"],["heart","pulse","chest"],
+ ["bone","skeleton","skull","rib","spine","joint"],["blood","vein","heart"],["hair","eyebrow","eyelash","beard","mustache"],["beard","mustache","chin"],["wound","injury","scar","bandage"],
+ ["smile","dimple","lips"],["chest","lungs","breath","rib"],["skin","freckles","scar"],["senses","sight","hearing","taste","touch"],["body","organ"],["healthy","sick"],
+ ["shoulder","arm","neck","back","spine"],["throat","neck","voice"],["sweat","fever"],["tears","eye"],["muscle","arm"],["kidney","liver","organ"],["nerve","brain"],
+ // home
+ ["bathroom","toilet","shower","bathtub","sink"],["closet","cupboard","drawer","shelf"],["oven","heater","microwave"],["sofa","armchair","couch"],["table","desk"],["table","tablecloth"],
+ ["bed","mattress","bed sheet","blanket","pillow"],["house","apartment","home"],["room","bedroom","living room","bathroom","kitchen"],["yard","garden","balcony"],["lamp","light bulb","switch"],
+ ["switch","outlet"],["broom","mop","vacuum cleaner","dust"],["door","doorbell","lock","handle","key"],["pot","pan","kettle","bowl"],["cup","bowl","plate"],["floor","carpet"],
+ ["wall","ceiling","roof"],["roof","attic","chimney"],["stairs","basement","attic"],["soap","toothpaste"],["toothbrush","toothpaste"],["sink","faucet"],["fork","knife","spoon"],
+ ["napkin","towel","tablecloth"],["kitchen","refrigerator","oven"],["window","curtain"],["tidy","messy"],["trash can","bucket"],["washing machine","dishwasher"],["blender","microwave"],
+ ["sofa","living room"],["fence","yard"],["hallway","room"],
+ // school
+ ["test","quiz"],["class","lesson"],["book","notebook","textbook","dictionary","encyclopedia"],["paper","page"],["word","vocabulary","spelling"],["word","letter","sentence"],
+ ["sentence","paragraph"],["story","literature"],["math","calculator"],["teacher","principal","counselor"],["science","biology","chemistry","physics"],
+ ["school","high school","kindergarten","university"],["assignment","homework","project"],["pen","pencil","highlighter","chalk"],["eraser","sharpener"],["board","chalk"],
+ ["essay","summary","report card"],["title","chapter"],["experiment","laboratory","research"],["learn","practice","memorize"],["mistake","correct"],["break","vacation"],
+ ["history","geography"],["map","geography"],["art","music"],["English","Hebrew","grammar"],["library","book"],["playground","break"],["schedule","semester"],["lecture","lesson"],
+ ["folder","notebook"],["stapler","glue"],["backpack","pencil case","lunchbox"],["student","graduate"],["explain","discuss"],["knowledge","research"],["question","answer","quiz"],
+ ["class trip","vacation"],["concentrate","memorize"],["presentation","project"],
+ // weather
+ ["hot","warm","scorching","heat wave","heatstroke","sunny"],["cold","cool","freezing","frost","frostbite"],["sun","sunny","sunshine","shine"],["rain","rainy","drizzle","rainy season","precipitation","puddle"],
+ ["cloud","cloudy","partly cloudy","gloomy","fog"],["wind","breeze","blow","stormy"],["storm","stormy","thunderstorm","hurricane","tornado","blizzard","sandstorm","monsoon"],
+ ["snow","snowy","snowflake","blizzard","snowman","avalanche"],["fog","foggy","haze"],["thunder","thunderstorm","lightning"],["ice","frost","icicle","freezing"],
+ ["temperature","degrees","thermometer"],["forecast","meteorologist","warning"],["wet","humid","humidity","rain"],["dry","drought"],["weather","climate","forecast"],
+ ["season","seasonal","rainy season","summer","winter","spring","autumn"],["clear sky","sunny"],["pleasant","warm"],["warm up","melt"],["raincoat","umbrella","rain boots"],
+ ["evaporation","condensation"],["haze","pollution"],["sky","atmosphere","clear sky"],["outside","shelter"],["flood","rain"],["hail","ice"],["dew","wet"],["visibility","fog"],
+ ["global warming","climate"],["extreme","scorching"],["unpredictable","weather"],
+ // transport
+ ["boat","ship","sailboat","ferry","yacht","canoe","submarine"],["road","street","highway","one-way street"],["street","sidewalk","crosswalk"],["car","taxi","police car","electric car","vehicle"],
+ ["train","subway","light rail"],["truck","fire truck","tractor"],["bicycle","bike","cycling"],["station","bus stop","platform","terminal"],["airport","terminal","runway"],["traffic light","traffic sign","speed limit"],
+ ["speed","speed limit"],["fuel","gas station"],["garage","parking lot"],["departure","takeoff"],["arrival","landing","destination"],["rocket","spaceship"],["wheel","tire","steering wheel"],
+ ["direction","navigation","turn"],["intersection","roundabout"],["crosswalk","pedestrian"],["driver","drive"],["ride","drive"],["trip","journey"],["port","ferry","anchor"],
+ ["suitcase","cargo"],["ticket","passport"],["accident","ambulance"],["car","seat"],["horn","brake"],["engine","fuel"],["skateboard","scooter","roller skates"],["airplane","helicopter"],
+ ["hot-air balloon","airplane"],["cable car","light rail"],["carriage","horse"],["seat belt","seat"],["delay","traffic jam"],["transportation","vehicle"],["overtake","turn"],["tunnel","bridge"],
+ ["driver's license","driver"],["passenger","driver"],
+ // jobs
+ ["doctor","dentist","vet","surgeon","nurse","paramedic"],["nurse","paramedic"],["artist","painter","designer"],["writer","journalist","editor"],["singer","musician"],["cook","baker"],
+ ["police officer","detective","guard"],["scientist","researcher","professor"],["job","profession","career","work"],["worker","employer","boss"],["boss","manager","employer"],
+ ["shop","business","factory","office"],["salesperson","cashier","customer"],["lifeguard","guard"],["president","prime minister","mayor","ambassador"],["money","salary"],
+ ["teacher","professor"],["builder","carpenter","architect","engineer"],["electrician","plumber","mechanic"],["programmer","engineer"],["gardener","farmer"],["actor","dancer","singer"],
+ ["pilot","flight attendant","astronaut"],["translator","editor"],["meeting","interview"],["experience","skill"],["promotion","salary"],["retired","unemployed"],["colleague","worker"],
+ ["volunteer","worker"],["photographer","producer"],["inventor","scientist","entrepreneur"],["secretary","manager"],["fisherman","farmer"],["clown","actor"],["librarian","writer"],
+ ["judge","lawyer"],["tour guide","flight attendant"],["shift","job"],["soldier","guard"],["barber","designer"],["pharmacist","doctor"],["accountant","economist"],["psychologist","doctor"],
+ // nature
+ ["sea","ocean","lake","wave","tide"],["river","stream","waterfall"],["mountain","hill","volcano","summit","cliff"],["stone","rock","mineral","crystal","fossil"],["world","Earth","planet","universe"],
+ ["star","planet","comet","meteor","galaxy"],["space","universe","galaxy"],["beach","sand","shell","dune"],["forest","jungle","tree"],["tree","bush","log","branch","root","leaf"],
+ ["flower","petal","bloom","plant"],["plant","seed","root","moss","cactus"],["fire","smoke","lava","volcano"],["field","meadow","grass","harvest"],["nature","environment","landscape","habitat","ecosystem"],
+ ["desert","oasis","dune","cactus"],["hole","cave","crater"],["endangered","extinct"],["air","oxygen"],["soil","mud","sand"],["sunset","sunrise","horizon"],["moon","eclipse","orbit"],
+ ["glacier","icicle"],["island","peninsula","continent"],["valley","cliff"],["path","park"],["coral reef","shell"],["wild","jungle"],["recycle","conservation","environment"],
+ ["gravity","orbit"],["erosion","soil"],["nest","bird"],["thorn","cactus"],["equator","horizon"],
+ // sports
+ ["win","winner","victory","champion","championship"],["lose","defeat"],["prize","trophy","medal"],["running","race","marathon","sprint"],["game","competition","tournament","championship","league"],
+ ["sport","fitness","training","gym"],["coach","training","captain"],["player","athlete","substitute","captain","goalkeeper"],["score","point","scoreboard","goal"],["court","stadium","gym"],
+ ["swimming","diving","pool","surfing"],["skiing","snowboarding","ice skating"],["tennis","ping-pong","badminton","racket"],["foul","penalty"],["referee","whistle","rules"],
+ ["cheer","spectators"],["opponent","team"],["fitness","endurance"],["high jump","long jump","hurdles"],["sailing","rowing","surfing"],["cycling","horse riding"],["soccer","goalkeeper","penalty"],
+ ["ball","soccer","basketball","volleyball","baseball"],["boxing","wrestling","karate","judo"],["climbing","hiking"],["kick","soccer"],["helmet","cycling"],["net","volleyball","tennis"],
+ ["Olympics","championship","medal"],["world record","champion"],["teamwork","team"],["stretch","gymnastics","fitness"],["half-time","game"],["strategy","coach"],["weightlifting","gym"],
+ ["javelin","sprint"],["trampoline","gymnastics"],["rugby","soccer"],["hockey","ice skating"],["golf","racket"],["chess","game"],["stretch","fitness"],
+ // time
+ ["day","today","daily"],["night","evening","midnight","dusk"],["morning","dawn","sunrise"],["noon","afternoon","lunch"],["week","weekend","weekly","next week"],["month","monthly"],
+ ["year","annual","last year","leap year"],["hour","half an hour","minute"],["minute","second","moment"],["now","immediately","today"],["later","soon","eventually","after"],
+ ["before","previous","past","yesterday"],["often","usually","always","daily"],["rarely","never","sometimes"],["time","period","era","duration"],["calendar","date"],
+ ["deadline","appointment"],["on time","punctual"],["century","decade","millennium","era"],["ancient","past","old"],["modern","new","future"],["tomorrow","future","soon"],
+ ["temporary","moment"],["permanent","always"],["stopwatch","alarm clock","clock","time"],["holiday","weekend","vacation"],["postpone","later","delay"],["in advance","before","early"],
+ ["meanwhile","now"],["recently","yesterday","last year"],["time zone","hour"],
+ // verbs
+ ["hear","listen"],["see","look","watch","notice"],["speak","talk","say","tell"],["start","begin"],["finish","end"],["learn","study","teach"],["know","understand","remember"],
+ ["think","believe","imagine","guess","decide"],["want","need","prefer","love","like"],["give","lend","bring","send"],["take","receive","catch","hold","collect"],["carry","hold","bring"],
+ ["find","discover","notice"],["choose","decide","prefer"],["agree","allow"],["cook","prepare"],["change","improve"],["wash","clean"],["show","describe","explain"],
+ ["help","protect","support"],["try","fail","succeed"],["continue","finish"],["shout","cry","speak"],["laugh","smile"],["run","walk","come"],["fly","jump","fall"],
+ ["sit","stand"],["eat","drink","cook"],["sleep","rest"],["open","close"],["push","pull","throw"],["throw","catch"],["climb","jump"],["dance","sing","play"],
+ ["read","write","draw"],["ask","suggest","invite"],["meet","invite"],["forget","remember"],["promise","agree"],["complain","refuse"],["buy","sell"],["breathe","sleep"],
+ ["hide","find"],["put","use"],["solve","guess"],["compare","describe"],["wait","continue"],
+ // adjectives
+ ["big","huge","large","tall"],["small","tiny","little","short"],["happy","excited"],["beautiful","cute","nice","wonderful","pretty"],["good","nice","kind","wonderful"],["bad","awful"],
+ ["difficult","hard","impossible"],["quiet","calm"],["afraid","nervous","scared"],["angry","mad","jealous"],["strange","different","special","surprised"],["safe","careful","confident"],
+ ["thin","narrow"],["thick","wide","heavy"],["kind","generous","polite","nice"],["funny","silly"],["delicious","sweet","good"],["important","necessary","special"],
+ ["fresh","new"],["clean","tidy"],["smart","clever"],["fast","quick","early"],["slow","late","lazy"],["tired","bored","lazy"],["deep","long"],["shallow","short"],["smooth","soft"],
+ ["rough","sharp"],["honest","good"],["selfish","jealous"],["patient","calm"],["curious","surprised","excited"],["embarrassed","nervous"],["serious","important"],
+ ["useful","necessary","important"],["possible","easy"],["crowded","full","busy","loud"],["empty","quiet"],["rich","famous"],["poor","weak"],["strong","brave"],["young","new"],
+ ["old","ancient"],["dangerous","afraid"],["same","similar"],["hungry","thirsty"],["sour","sweet"]
 ],
 // Hebrew translations that mean (nearly) the same thing, used also for the player's own word lists
 synHe: [
  ["גדול","ענק"],["קטן","זעיר","קטנטן"],["שמח","עליז","מאושר"],["יפה","נאה"],["מהיר","זריז"],["חכם","נבון","פיקח"],["חם","חמים"],
  ["קר","קריר"],["ים","אוקיינוס"],["הר","גבעה"],["כביש","רחוב","דרך"],["סירה","אונייה","ספינה"],["אמן","צייר"],["לשמוע","להקשיב"],
- ["לראות","להסתכל","לצפות"],["לדבר","לומר","להגיד"],["לסיים","לגמור"],["מפחד","מפוחד","פוחד"],["כועס","רוגז"],
- ["אבן","סלע"],["ילד","ילדים"],["ילדה","ילדים"],["עצוב","עצב"],["קשה","מסובך"],["קל","פשוט"],["מכונית","רכב"],["אופניים","רכיבה על אופניים"]
+ ["לראות","להסתכל","לצפות"],["לדבר","לומר","להגיד","לספר"],["לסיים","לגמור"],["מפחד","מפוחד","פוחד"],["כועס","רוגז"],
+ ["אבן","סלע"],["ילד","ילדים"],["ילדה","ילדים"],["עצוב","עצב"],["קשה","מסובך"],["קל","פשוט"],["מכונית","רכב"],["אופניים","רכיבה על אופניים"],
+ ["מבחן","בחינה"],["שיעור","כיתה"],["ניצחון","לנצח"],["להפסיד","הפסד"],["אוכל","מזון"],["חבר","ידיד"],["אמא","אם"],["אבא","אב"]
 ]
 };
+})();
