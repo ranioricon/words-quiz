@@ -1,5 +1,5 @@
 // English Words Quiz – offline support. Bump V when you upload a new version.
-const V = "words-v1";
+const V = "words-v2";
 const CORE = ["./", "./index.html", "./words-bank.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const CDN = /^fonts\.(googleapis|gstatic)\.com$/;
 

@@ -416,9 +416,13 @@ body.wide .strip-wrap{display:none}
 .ib svg{width:18px;height:18px}
 .dup{display:inline-block;margin-inline-start:8px;padding:0 8px;border-radius:999px;background:var(--badbg);color:var(--bad);font-size:12px;font-weight:700;direction:rtl}
 .mnote2{color:var(--mute);font-size:14px;margin:6px 0 0}
-.lockc{max-width:360px;margin:20px auto 0;text-align:center}
-.pin{display:block;width:200px;margin:10px auto;text-align:center;font-size:30px;letter-spacing:12px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--tile);color:var(--ink);font-family:Rubik,sans-serif}
-.pin.shake{animation:shake .4s;border-color:var(--bad)}
+.gate{max-width:380px;margin:20px auto 0;text-align:center}
+.gate h2{font:400 24px/1.2 "Secular One",Rubik,sans-serif;margin:0}
+.gq{margin:14px 0 4px;font:800 44px/1 Rubik,sans-serif;direction:ltr;color:var(--ink)}
+.gate form{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px}
+.gin{width:120px;text-align:center;font:800 28px Rubik,sans-serif;padding:6px;border-radius:14px;border:2px solid var(--line);background:var(--tile);color:var(--ink)}
+.gin.shake{animation:shake .4s;border-color:var(--bad)}
+.gin:disabled{opacity:.5}
 .ta{width:100%;min-height:180px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--tile);color:var(--ink);font:15px/1.5 Rubik,sans-serif;resize:vertical}
 .wide-m{max-width:560px;text-align:start}
 .wide-m h3{text-align:center}
@@ -529,11 +533,12 @@ body.wide .strip-wrap{display:none}
  </section>
  <section data-v="learn"><div id="regs"></div></section>
  <section data-v="manage"><div class="mpanel">
-  <div class="lockc hide" id="mLock">
-   <h2 style="font:400 24px 'Secular One',Rubik,sans-serif;margin:0">🔒 הדף נעול</h2>
-   <p class="mnote2">כדי לשנות את המילים, הקלידו את הקוד בן 4 הספרות.</p>
-   <input class="pin" id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="קוד נעילה">
-   <p class="mmsg bad" id="pinMsg"></p>
+  <div class="gate hide" id="gate">
+   <h2>👨‍👩‍👧 שער הורים</h2>
+   <p class="mnote2">הדף הזה מיועד להורים. כדי להיכנס, פתרו את התרגיל:</p>
+   <div class="gq" id="gateQ" aria-live="polite"></div>
+   <form id="gateF"><input class="gin" id="gateIn" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="התשובה לתרגיל"><button class="btn sm" type="submit" id="gateGo">כניסה</button></form>
+   <p class="mmsg bad" id="gateMsg" aria-live="polite"></p>
   </div>
   <div id="mBody">
    <div class="mbox">
@@ -559,12 +564,6 @@ body.wide .strip-wrap{display:none}
     <h2>העברה בין מכשירים</h2>
     <p class="mnote2" style="margin-top:0">מייצאים רשימה לקובץ או לטקסט, ומייבאים אותה במכשיר השני.</p>
     <div class="mtools"><button class="btn sm alt" id="mImport">⬆️ ייבוא רשימה</button></div>
-   </div>
-   <div class="mbox">
-    <h2>🔒 נעילה בקוד</h2>
-    <p class="mnote2" id="lockTxt" style="margin-top:0"></p>
-    <form class="mrow" id="lockF" style="margin-top:8px"><input class="inp" id="lockIn" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4 ספרות" aria-label="קוד חדש בן 4 ספרות" autocomplete="new-password" style="flex:0 1 160px"><button class="btn sm" type="submit" id="lockSet"></button><button class="btn sm red hide" type="button" id="lockOff">להסיר את הקוד</button></form>
-    <p class="mmsg" id="lockMsg"></p>
    </div>
   </div>
  </div></section>
@@ -739,7 +738,6 @@ function show(s){
  if(S)clearTimeout(S.t);
  if(SS)SS.cancel();
  document.querySelectorAll(".flyer").forEach(e=>e.remove());
- if(s!=="manage")MG.unlocked=false;
  document.body.dataset.s=s;window.scrollTo({top:0});
  if(s==="manage"){if(location.hash!=="#manage")history.pushState(null,"","#manage")}
  else if(location.hash)history.replaceState(null,"",location.pathname+location.search);
@@ -1176,8 +1174,34 @@ function renderLearn(){
  box.innerHTML=html||(bank||LISTS.length?`<p class="empty">לא נמצאה מילה כזו</p>`:`<p class="empty">עדיין אין לכם רשימות. <a class="alink" href="#manage">ליצור רשימה ב"ניהול מילים"</a></p>`);
 }
 
-// ---- manage my word lists (stored on this device only), with an optional 4-digit lock
-const MG={cur:null,unlocked:false,edit:-1,undo:null};
+// ---- manage my word lists (stored on this device only), behind a parents' gate
+const MG={cur:null,edit:-1,undo:null};
+localStorage.removeItem(P+"lock"); // the old 4-digit lock is gone; the word lists are kept
+// parents' gate: a multiplication of two numbers from 6 to 12. A right answer opens the page while this tab is open
+// (sessionStorage); after 3 wrong answers there is a 30-second wait (kept across reloads of the tab)
+const GS={get:k=>{try{return sessionStorage.getItem(P+"gate-"+k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(P+"gate-"+k,v)}catch(e){}}};
+let gateAB=null,gateT=0;
+const gateOpen=()=>GS.get("open")==="1";
+const rnd=()=>6+Math.floor(Math.random()*7);
+function newGate(){let a,b;do{a=rnd();b=rnd()}while(gateAB&&a*b===gateAB[0]*gateAB[1]);gateAB=[a,b];$("gateQ").textContent=a+" × "+b+" = ?";$("gateIn").value=""}
+function drawGate(){
+ clearTimeout(gateT);const wait=Math.ceil(((+GS.get("until")||0)-Date.now())/1000),blocked=wait>0;
+ $("gateIn").disabled=$("gateGo").disabled=blocked;
+ if(blocked){$("gateMsg").textContent=`3 טעויות. אפשר לנסות שוב בעוד ${wait} שניות.`;gateT=setTimeout(drawGate,1000);return}
+ if(GS.get("until")){GS.set("until","");GS.set("fails","0");$("gateMsg").textContent="";newGate()}
+ if(!gateAB)newGate();
+ if(screen()==="manage")setTimeout(()=>$("gateIn").focus(),50);
+}
+$("gateIn").addEventListener("input",()=>{$("gateIn").value=$("gateIn").value.replace(/\D/g,"")});
+$("gateF").addEventListener("submit",e=>{
+ e.preventDefault();if($("gateIn").disabled||!$("gateIn").value)return;
+ if(+$("gateIn").value===gateAB[0]*gateAB[1]){GS.set("open","1");GS.set("fails","0");$("gateMsg").textContent="";renderManage();return}
+ const f=(+GS.get("fails")||0)+1;GS.set("fails",String(f));
+ const g=$("gateIn");g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake");
+ newGate();
+ if(f>=3){GS.set("until",String(Date.now()+30000));drawGate()}
+ else $("gateMsg").textContent=f===1?"לא נכון. הנה תרגיל אחר. נשארו עוד 2 ניסיונות.":"לא נכון. הנה תרגיל אחר. נשאר עוד ניסיון אחד.";
+});
 const curList=()=>listById(MG.cur);
 const hasHe=s=>/[֐-׿]/.test(s),hasEn=s=>/[A-Za-z]/.test(s);
 // one pair per line: Excel columns (tab), "word = translation", "word - translation", "word, translation" or "word; translation"
@@ -1205,9 +1229,9 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function uniqueName(n){n=(n||"").trim()||"רשימה חדשה";let k=n,i=2;while(LISTS.some(l=>l.name===k))k=n+" ("+i+++")";return k}
 function mmsg(txt,cls,undo){const m=$("mMsg");m.className="mmsg "+(cls||"");m.textContent=txt;if(undo){const b=document.createElement("button");b.textContent="ביטול";b.onclick=undo;m.appendChild(b)}}
 function renderManage(){
- const code=store.get("lock"),locked=!!code&&!MG.unlocked;
- $("mLock").classList.toggle("hide",!locked);$("mBody").classList.toggle("hide",locked);
- if(locked){$("pinIn").value="";$("pinMsg").textContent="";setTimeout(()=>$("pinIn").focus(),50);return}
+ const locked=!gateOpen();
+ $("gate").classList.toggle("hide",!locked);$("mBody").classList.toggle("hide",locked);
+ if(locked){drawGate();return}
  if(!curList())MG.cur=LISTS[0]?LISTS[0].id:null;
  $("mLists").innerHTML=LISTS.map(l=>`<button class="chip" data-ml="${l.id}" aria-pressed="${l.id===MG.cur}"><bdi>${esc(l.name)}</bdi><span class="n">${l.words.length}</span></button>`).join("")+
   `<button class="chip" id="mNew">➕ רשימה חדשה</button>`;
@@ -1226,8 +1250,6 @@ function renderManage(){
    `<tr data-r="${i}"><td class="c-en" lang="en">${esc(p[0])}${cnt[normEn(p[0])]>1?'<span class="dup">כפולה</span>':""}</td><td class="c-he">${esc(p[1])}</td><td class="c-act"><button class="ib" data-act="say" title="להשמיע" aria-label="להשמיע">${SAYSVG}</button><button class="ib" data-act="edit" title="עריכה" aria-label="עריכה">✏️</button><button class="ib" data-act="del" title="מחיקה" aria-label="מחיקה">🗑</button></td></tr>`).join("")||
    `<tr><td class="mnote2">${l.words.length?"לא נמצאה מילה כזו":"הרשימה ריקה. מוסיפים מילה למעלה, או מדביקים כמה מילים מאקסל."}</td></tr>`;
  }
- const lc=!!code;$("lockTxt").textContent=lc?"הדף נעול בקוד. בכל כניסה לדף צריך להקליד אותו. אפשר להחליף את הקוד או להסיר אותו.":"כדי שילדים לא ישנו את המילים, אפשר לנעול את הדף בקוד של 4 ספרות. חשוב לזכור את הקוד.";
- $("lockSet").textContent=lc?"להחליף קוד":"לנעול בקוד";$("lockOff").classList.toggle("hide",!lc);
 }
 function addWord(en,he,l){
  const k=normEn(en);if(l.words.some(p=>normEn(p[0])===k))return false;
@@ -1300,15 +1322,6 @@ $("impFile").addEventListener("change",async()=>{const f=$("impFile").files[0];i
 $("impGo").onclick=()=>{const r=parseText($("impTa").value),l={id:newId(),name:uniqueName($("impName").value||r.name),words:[]};
  r.pairs.forEach(p=>addWord(p.en,p.he,l));if(!l.words.length)return;
  LISTS.push(l);saveLists();MG.cur=l.id;closeM("impM");mmsg(`הרשימה "${l.name}" יובאה, עם ${l.words.length} מילים.`,"ok");renderManage()};
-// lock
-$("pinIn").addEventListener("input",()=>{const v=$("pinIn").value.replace(/\D/g,"");$("pinIn").value=v;if(v.length<4)return;
- if(v===store.get("lock")){MG.unlocked=true;renderManage()}else{const p=$("pinIn");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake");p.value="";$("pinMsg").textContent="הקוד לא נכון. נסו שוב."}});
-$("lockIn").addEventListener("input",()=>{$("lockIn").value=$("lockIn").value.replace(/\D/g,"")});
-$("lockF").addEventListener("submit",e=>{e.preventDefault();const v=$("lockIn").value;const m=$("lockMsg");
- if(!/^\d{4}$/.test(v)){m.className="mmsg bad";m.textContent="הקוד צריך להיות בדיוק 4 ספרות.";return}
- store.set("lock",v);MG.unlocked=true;$("lockIn").value="";m.className="mmsg ok";m.textContent="הקוד נשמר. מעכשיו צריך להקליד אותו בכל כניסה לדף.";renderManage()});
-$("lockOff").onclick=()=>{if(!confirm("להסיר את קוד הנעילה?"))return;localStorage.removeItem(P+"lock");const m=$("lockMsg");m.className="mmsg ok";m.textContent="הקוד הוסר. הדף לא נעול.";renderManage()};
-
 // ---- clicks
 document.addEventListener("click",e=>{
  const T=e.target,q=s=>T.closest(s);
