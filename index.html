@@ -423,6 +423,17 @@ body.wide .strip-wrap{display:none}
 .mtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .mmsg{min-height:22px;margin:8px 0 0;font-weight:700;font-size:15px}.mmsg.ok{color:var(--ok)}.mmsg.bad{color:var(--bad)}
 .mmsg button{border:0;background:none;color:var(--link);font-weight:800;text-decoration:underline;padding:0 6px}
+.scard{max-width:760px}
+.scvw{display:flex;justify-content:center;margin:0 0 10px}#scCv{touch-action:none;border-radius:8px;cursor:crosshair;max-width:100%}
+.sbar{height:14px;border-radius:8px;background:var(--soft);border:2px solid var(--line);overflow:hidden}.sbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.srev{display:flex;gap:12px;align-items:flex-start;text-align:start}.srev img{width:150px;flex:none;border-radius:8px;border:2px solid var(--line);cursor:zoom-in;position:sticky;top:0}
+.srev img.big{width:min(420px,50%);cursor:zoom-out}.sbody{flex:1;min-width:0}
+.srow{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:6px;align-items:center;padding:5px 6px;border-radius:10px;margin-bottom:4px}
+.srow .inp{min-width:0;width:100%}.srow .ib{margin:0}.srow.warn{background:rgba(255,196,0,.22)}.srow.off .inp{opacity:.5}
+.srow .snote{grid-column:2/-1;font-size:13px;color:var(--mute);min-height:0}.srow .snote:empty{display:none}.srow.warn .snote{color:var(--ink);font-weight:700}
+.sck{width:20px;height:20px;accent-color:var(--ok)}
+.starget{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;text-align:start}.starget label{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:700}.starget .inp{flex:1 1 160px}
+@media (max-width:600px){.srev{flex-direction:column}.srev img,.srev img.big{width:100%;max-height:200px;object-fit:contain;position:static}.srev img.big{max-height:none}}
 .wtable{width:100%;border-collapse:collapse;margin-top:10px}
 .wtable td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:middle}
 .wtable tr:nth-child(odd) td{background:var(--soft)}
@@ -566,6 +577,7 @@ body.wide .strip-wrap{display:none}
    <div class="mbox">
     <h2>הרשימות שלי</h2>
     <div class="chips" id="mLists" style="justify-content:flex-start"></div>
+    <div class="mtools"><button class="btn sm alt" id="mScan">📷 צילום דף עבודה</button></div>
    </div>
    <div class="mbox hide" id="mList">
     <div class="mrow"><label for="mName" style="font-weight:700">שם הרשימה:</label><input class="inp" id="mName" maxlength="40"><span class="mnote2" id="mCount"></span></div>
@@ -619,6 +631,39 @@ body.wide .strip-wrap{display:none}
  <div class="mrow mlangs" style="margin-top:8px"><label>שפת המילה: <select class="lsel" id="impQl"></select></label><label>שפת התרגום: <select class="lsel" id="impAl"></select></label></div>
  <p class="mmsg" id="impInfo"></p>
  <div class="row"><button class="btn" id="impGo" disabled>ייבוא</button><button class="btn alt" data-close>ביטול</button></div>
+</div></div>
+<div class="modal hide" id="scanM" role="dialog" aria-modal="true" aria-labelledby="scanT"><div class="mcard wide-m scard"><button class="x" data-close aria-label="סגירה">×</button>
+ <h3 id="scanT">📷 צילום דף עבודה</h3>
+ <div id="scPick">
+  <p>מצלמים דף עבודה עם מילים ותרגום, והמשחק מזהה את המילים. לפני השמירה בודקים ומתקנים.</p>
+  <div class="mrow mlangs"><label>שפת המילה: <select class="lsel" id="scQl"></select></label><label>שפת התרגום: <select class="lsel" id="scAl"></select></label></div>
+  <div class="row"><button class="btn" id="scCamBtn">📷 צילום</button><button class="btn alt" id="scFileBtn">🖼️ תמונה מהגלריה או מהמחשב</button></div>
+  <input type="file" id="scCam" accept="image/*" capture="environment" class="hide"><input type="file" id="scFile" accept="image/*" class="hide">
+  <p class="mmsg bad" id="scPickMsg" aria-live="polite"></p>
+  <p class="mnote2">🔒 התמונה מעובדת במכשיר בלבד, ולא נשלחת לשום מקום.</p>
+  <p class="mnote2">טיפים: אור טוב, הדף ישר ומלא את התמונה, בלי צל על המילים. בפעם הראשונה צריך אינטרנט כדי לטעון את כלי הזיהוי.</p>
+ </div>
+ <div id="scCrop" class="hide">
+  <p>מסמנים את האזור עם המילים: גוררים פינה כדי לשנות, או מציירים מסגרת חדשה.</p>
+  <div class="scvw"><canvas id="scCv" aria-label="התמונה, עם מסגרת לבחירת האזור"></canvas></div>
+  <div class="row"><button class="btn sm alt" id="scTurn">↻ סיבוב</button><button class="btn sm alt" id="scAll">כל התמונה</button><button class="btn sm alt" id="scAgain">תמונה אחרת</button></div>
+  <div class="row"><button class="btn" id="scGo">🔍 לזהות את המילים</button></div>
+ </div>
+ <div id="scWork" class="hide">
+  <div id="scProg"><p id="scStatus" aria-live="polite"></p><div class="sbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="התקדמות הזיהוי"><i id="scBar"></i></div></div>
+  <div id="scFail" class="hide"><p class="mmsg bad" id="scFailT" aria-live="polite"></p><div class="row"><button class="btn" id="scRetry">לנסות שוב</button><button class="btn alt" id="scBack">חזרה</button></div></div>
+ </div>
+ <div id="scRev" class="hide">
+  <p id="scSum"></p>
+  <div class="srev"><img id="scThumb" alt="התמונה שצולמה" title="לחיצה מגדילה"><div class="sbody"><div id="scRows"></div><button class="btn sm alt" id="scAdd">➕ שורה</button></div></div>
+  <div class="starget">
+   <label id="scOldL"><input type="radio" name="scT" id="scOld"> להוסיף לרשימה: <select class="lsel" id="scList"></select></label>
+   <label><input type="radio" name="scT" id="scNew"> רשימה חדשה: <input class="inp" id="scName" maxlength="40" aria-label="שם הרשימה החדשה"></label>
+   <span class="mnote2" id="scLangs"></span>
+  </div>
+  <p class="mmsg" id="scInfo"></p>
+  <div class="row"><button class="btn" id="scSave" disabled>להוסיף</button><button class="btn alt" id="scBack2">צילום אחר</button></div>
+ </div>
 </div></div>
 <aside class="rail" id="railL" aria-label="מילים שנענו"></aside><aside class="rail" id="railR" aria-label="מילים שנענו"></aside>
 <div class="toast hide" id="toast" role="status"><p id="toastT"></p><button id="toastX" aria-label="סגירה">×</button></div>
@@ -1422,6 +1467,281 @@ $("mPlay").onclick=()=>{const l=curList();if(!l||!playable(l))return;opt.src="mi
 // paste from Excel
 const openM=id=>{$(id).classList.remove("hide")},closeM=id=>{$(id).classList.add("hide")};
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]"))m.classList.add("hide")}));
+// ---- scanning a worksheet (📷): a photo → crop → reading the words on the device (Tesseract.js, loaded only here) → pairs to check → a list
+const TV="5.1.1",TJS="https://cdn.jsdelivr.net/npm/tesseract.js@"+TV+"/dist/",TCORE="https://cdn.jsdelivr.net/npm/tesseract.js-core@"+TV;
+const OCRL={en:"eng",he:"heb",ar:"ara",fr:"fra",es:"spa"};
+const SCN={base:null,rot:null,turn:0,crop:null,rows:[],ql:"en",al:"he",thumb:"",drag:null};
+function loadTess(){
+ if(window.Tesseract)return Promise.resolve();
+ return loadTess.p||(loadTess.p=new Promise((res,rej)=>{const s=document.createElement("script");s.src=TJS+"tesseract.min.js";s.crossOrigin="anonymous";
+  s.onload=res;s.onerror=()=>{loadTess.p=null;s.remove();rej(new Error("tesseract"))};document.head.appendChild(s)}));
+}
+const canvasOf=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,w);c.height=Math.max(1,h);return c};
+function grayOf(cv){const w=cv.width,h=cv.height,d=cv.getContext("2d",{willReadFrequently:true}).getImageData(0,0,w,h).data,g=new Uint8ClampedArray(w*h);
+ for(let i=0,j=0;j<g.length;i+=4,j++)g[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;return g}
+// the angle of the text lines: the one that makes the rows of ink sharpest (-8° to 8°)
+function skewOf(cv){
+ const f=Math.min(1,700/cv.width),w=Math.round(cv.width*f),h=Math.round(cv.height*f),s=canvasOf(w,h);s.getContext("2d").drawImage(cv,0,0,w,h);
+ // ink: darker than its neighborhood (so a dark table or a shadow around the page is not ink)
+ const g=grayOf(s),I=new Float64Array((w+1)*(h+1)),r=Math.max(4,Math.round(w/30)),pts=[];
+ for(let y=0;y<h;y++){let row=0;for(let x=0;x<w;x++){row+=g[y*w+x];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+row}}
+ for(let y=0;y<h;y++){const y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1);
+  const m=(I[y1*(w+1)+x1]-I[y0*(w+1)+x1]-I[y1*(w+1)+x0]+I[y0*(w+1)+x0])/((x1-x0)*(y1-y0));if(g[y*w+x]<m*.75)pts.push(x,y)}}
+ let best=0,bs=-1;
+ for(let a=-8;a<=8.001;a+=.25){const t=Math.tan(a*Math.PI/180),bins=new Float64Array(3*h+w);let sc=0;
+  for(let i=0;i<pts.length;i+=2)bins[Math.round(pts[i+1]-pts[i]*t+h+w*.15)]++;
+  for(const c of bins)sc+=c*c;if(sc>bs){bs=sc;best=a}}
+ return best;
+}
+// the chosen area, about 2000px wide, gray, straightened, then black on white (an adaptive threshold that copes with shadows),
+// without table lines
+function prepImage(src,crop){
+ const k=Math.min(2,Math.max(.25,2000/crop.w)),W=Math.round(crop.w*k),H=Math.round(crop.h*k),c1=canvasOf(W,H),x1=c1.getContext("2d");
+ x1.fillStyle="#fff";x1.fillRect(0,0,W,H);x1.drawImage(src,crop.x,crop.y,crop.w,crop.h,0,0,W,H);
+ const a=skewOf(c1),c2=canvasOf(W,H),x2=c2.getContext("2d");
+ x2.fillStyle="#fff";x2.fillRect(0,0,W,H);x2.translate(W/2,H/2);x2.rotate(-a*Math.PI/180);x2.drawImage(c1,-W/2,-H/2);
+ const g=grayOf(c2),n=W*H,I=new Float64Array((W+1)*(H+1));
+ for(let y=0;y<H;y++){let row=0;for(let x=0;x<W;x++){row+=g[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+row}}
+ const s=Math.max(8,Math.round(W/16))>>1,b=new Uint8Array(n);
+ for(let y=0;y<H;y++){const y0=Math.max(0,y-s),y1=Math.min(H,y+s+1);for(let x=0;x<W;x++){const x0=Math.max(0,x-s),xx=Math.min(W,x+s+1);
+  const sum=I[y1*(W+1)+xx]-I[y0*(W+1)+xx]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0];b[y*W+x]=g[y*W+x]*(xx-x0)*(y1-y0)<sum*.85?1:0}}
+ // table lines: long straight runs of ink (a 1px tilt allowed) are not letters; vertical first, while they are whole
+ const LH=Math.round(W*.07),LV=Math.round(Math.max(H*.05,W*.04)),lines=new Uint8Array(n);
+ const runs=(len,cross,at,mark,L)=>{for(let c=0;c<cross;c++){let st=-1;for(let i=0;i<=len;i++){const on=i<len&&(at(c,i)||(c>0&&at(c-1,i))||(c<cross-1&&at(c+1,i)));
+  if(on&&st<0)st=i;else if(!on&&st>=0){if(i-st>L)for(let j=st;j<i;j++)mark(c,j);st=-1}}}};
+ runs(H,W,(x,y)=>b[y*W+x]===1,(x,y)=>{lines[y*W+x]=1},LV);
+ runs(W,H,(y,x)=>b[y*W+x]===1,(y,x)=>{lines[y*W+x]=1},LH);
+ for(let i=0;i<n;i++)if(lines[i])b[i]=0;
+ return {bin:b,W,H,angle:a};
+}
+const binCanvas=(p,keep)=>{const {bin,W,H}=p,c=canvasOf(W,H),x=c.getContext("2d"),im=x.createImageData(W,H);
+ for(let i=0;i<W*H;i++){const v=bin[i]&&(!keep||keep(i))?0:255;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}x.putImageData(im,0,0);return c};
+// Hebrew is read better without niqqud: ink marks much smaller than a letter (dots, small dashes) are left out
+function noMarks(p){
+ const {bin,W,H}=p,lab=new Int32Array(W*H),comps=[],st=[];let id=0;
+ for(let i=0;i<W*H;i++){if(!bin[i]||lab[i])continue;id++;let x0=W,x1=0,y0=H,y1=0,a=0;st.push(i);lab[i]=id;
+  while(st.length){const j=st.pop(),x=j%W,y=(j-x)/W;a++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+   if(x>0&&bin[j-1]&&!lab[j-1]){lab[j-1]=id;st.push(j-1)}if(x<W-1&&bin[j+1]&&!lab[j+1]){lab[j+1]=id;st.push(j+1)}
+   if(y>0&&bin[j-W]&&!lab[j-W]){lab[j-W]=id;st.push(j-W)}if(y<H-1&&bin[j+W]&&!lab[j+W]){lab[j+W]=id;st.push(j+W)}}
+  comps.push({h:y1-y0+1,w:x1-x0+1,a})}
+ const hs=comps.filter(c=>c.a>12).map(c=>c.h).sort((a,b)=>a-b),LH=hs[Math.floor(hs.length*.7)]||20,drop=new Uint8Array(id+1);
+ comps.forEach((c,k)=>{if(c.h<LH*.3&&c.w<LH*.8)drop[k+1]=1});
+ return binCanvas(p,i=>!drop[lab[i]]);
+}
+// the letters of a script
+const SCX={he:/[\u05D0-\u05EA]/,ar:/[\u0621-\u064A]/,lat:/[A-Za-z\u00C0-\u024F]/};
+// one word read from the page: no niqqud or tashkeel, no numbering or punctuation around it
+const cleanW=t=>String(t||"").replace(/[\u0591-\u05C7\u064B-\u065F\u0670\u0640]/g,"").replace(/[\u200E\u200F\u202A-\u202E]/g,"")
+ .replace(/^[^\p{L}¿¡]+|[^\p{L}?!.'’]+$/gu,"").replace(/\.+$/,"");
+const SEPW=/^[-–—=:|•·]+$/;
+function wordsOf(data,l){
+ const s=scrOf(l);
+ return (data.words||[]).map(w=>{const raw=String(w.text||"").trim(),b=w.bbox;
+  return {t:cleanW(raw),sep:SEPW.test(raw),end:/[-–—=:]$/.test(raw),c:w.confidence,x0:b.x0,y0:b.y0,x1:b.x1,y1:b.y1,s}})
+  .filter(w=>w.sep||(w.t&&!/\d/.test(w.t)&&SCX[s].test(w.t)&&(s==="lat"?!/[\u0590-\u06FF]/.test(w.t):!SCX.lat.test(w.t))));
+}
+const ovl=(a,b)=>{const w=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),h=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);
+ return w>0&&h>0?w*h/Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0)):0};
+// from the words of the passes to rows of (word, translation). When the two languages use different letters, each side is read
+// in its own pass; a known word (in the ready-made bank) is trusted more than noise read in the other script
+function pairsOf(passQ,passA,ql,al,known){
+ const kn=known||(()=>false),two=scrOf(ql)!==scrOf(al);
+ const mark=(w,side,l)=>{const k=!w.sep&&kn(l,w.t);return {...w,side,k,c:Math.min(100,w.c+(k?35:0))}};
+ let ws=[...passQ.map(w=>mark(w,two?"q":null,ql)),...(two?passA:[]).map(w=>mark(w,"a",al))];
+ const seps=ws.filter(w=>w.sep);ws=ws.filter(w=>!w.sep);
+ if(two){
+  // the same spot read by both passes: its column decides (words and translations keep their places on a worksheet),
+  // and when that is not clear, the more confident reading
+  const clash=w=>ws.filter(o=>o.side!==w.side&&ovl(w,o)>.3),cx=w=>(w.x0+w.x1)/2;
+  const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[a.length>>1]:null};
+  // the columns: from words found in the bank when there are enough of them (a title line is not a column), else from clear words
+  const kq=ws.filter(w=>w.k&&w.side==="q"),ka=ws.filter(w=>w.k&&w.side==="a"),free=ws.filter(w=>w.c>=60&&!clash(w).length);
+  const mq=med((kq.length>=3?kq:free.filter(w=>w.side==="q")).map(cx)),ma=med((ka.length>=3?ka:free.filter(w=>w.side==="a")).map(cx));
+  // a word from the bank beats a reading that is not a word
+  const wins=(w,o)=>{if(w.k!==o.k)return w.k;if(mq!=null&&ma!=null&&Math.abs(mq-ma)>(w.y1-w.y0)*2){const dw=Math.abs(cx(w)-(w.side==="q"?mq:ma)),dov=Math.abs(cx(w)-(w.side==="q"?ma:mq));
+   if(dw<dov*.5)return true;if(dov<dw*.5)return false}return w.c>o.c||(w.c===o.c&&w.side==="q")};
+  ws=ws.filter(w=>clash(w).every(o=>wins(w,o)));
+ }
+ // a letter alone is noise, except English a and I
+ ws=ws.filter(w=>w.c>=25&&(w.t.length>1||w.s==="lat"&&/^[aI]$/.test(w.t)&&w.c>=70));
+ if(!ws.length)return [];
+ const hs=ws.map(w=>w.y1-w.y0).sort((a,b)=>a-b),mh=hs[hs.length>>1];
+ // rows: words whose middles are at about the same height
+ const all=[...ws,...(two?[]:seps)].sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1)),rows=[];
+ for(const w of all){const m=(w.y0+w.y1)/2,r=rows.find(r=>Math.abs(r.m-m)<mh*.6);if(r){r.ws.push(w);if(!w.sep)r.m=(r.m*(r.n)+m)/(++r.n)}else rows.push({m,n:1,ws:[w]})}
+ rows.sort((a,b)=>a.m-b.m);
+ const out=[],rtl=l=>scrOf(l)!=="lat";
+ const txt=(s,l)=>(rtl(l)?[...s.ws].reverse():s.ws).map(w=>w.t).join(" "),conf=s=>Math.min(...s.ws.map(w=>w.c));
+ for(const r of rows){
+  // segments: a change of side, a separator (– = :) or a wide gap starts a new one
+  const segs=[];let cut=false;
+  for(const w of r.ws.sort((a,b)=>a.x0-b.x0)){if(w.sep){cut=true;continue}const s=segs[segs.length-1];
+   if(s&&!cut&&s.side===w.side&&w.x0-s.x1<mh*2.2){s.ws.push(w);s.x1=Math.max(s.x1,w.x1)}else segs.push({side:w.side,ws:[w],x0:w.x0,x1:w.x1});cut=!!w.end}
+  if(!two){for(let i=0;i<segs.length;i+=2){const a=segs[i],b=segs[i+1];out.push({w:txt(a,ql),t:b?txt(b,al):"",c:Math.min(conf(a),b?conf(b):100)})}continue}
+  const Q=segs.filter(s=>s.side==="q"),A=segs.filter(s=>s.side==="a"),used=new Set,score=s=>s.ws.reduce((t,w)=>t+w.t.length*w.c,0);
+  // more translations than words in a row: keep the strongest
+  if(A.length>Q.length&&Q.length){A.sort((a,b)=>score(b)-score(a));A.length=Q.length}
+  for(const q of Q){let best=null,bd=1e9;for(const a of A){if(used.has(a))continue;const d=Math.abs((a.x0+a.x1)/2-(q.x0+q.x1)/2);if(d<bd){bd=d;best=a}}
+   if(best)used.add(best);out.push({w:txt(q,ql),t:best?txt(best,al):"",c:Math.min(conf(q),best?conf(best):100)})}
+  A.filter(a=>!used.has(a)).forEach(a=>out.push({w:"",t:txt(a,al),c:conf(a)}));
+ }
+ return out;
+}
+const HDRW=/^(words?|english|french|spanish|arabic|hebrew|vocabulary|translation|word list|מילה|מילים|אנגלית|עברית|צרפתית|ספרדית|ערבית|תרגום|פירוש|#)$/i;
+// ---- the scan window
+const scanStep=s=>["scPick","scCrop","scWork","scRev"].forEach(id=>$(id).classList.toggle("hide",id!==s));
+$("mScan").onclick=()=>{const l=curList();SCN.ql=l?l.ql:opt.ql;SCN.al=l?l.al:opt.al;
+ $("scQl").innerHTML=langOpts(SCN.ql);$("scAl").innerHTML=langOpts(SCN.al);$("scPickMsg").textContent="";scanStep("scPick");openM("scanM")};
+["scQl","scAl"].forEach((id,k)=>$(id).addEventListener("change",()=>{const me=$(id).value,o=k?"ql":"al",mine=k?"al":"ql";
+ if(SCN[o]===me)SCN[o]=SCN[mine];SCN[mine]=me;$("scQl").innerHTML=langOpts(SCN.ql);$("scAl").innerHTML=langOpts(SCN.al)}));
+$("scCamBtn").onclick=()=>$("scCam").click();$("scFileBtn").onclick=()=>$("scFile").click();
+["scCam","scFile"].forEach(id=>$(id).addEventListener("change",()=>{const f=$(id).files[0];$(id).value="";if(f)loadPhoto(f)}));
+async function loadPhoto(f){
+ const url=URL.createObjectURL(f),img=new Image();img.src=url;
+ try{await img.decode()}catch(e){URL.revokeObjectURL(url);$("scPickMsg").textContent="לא הצלחנו לפתוח את התמונה. נסו תמונה אחרת.";return}
+ // a phone photo is large: up to 3000px is enough
+ const k=Math.min(1,3000/Math.max(img.naturalWidth,img.naturalHeight)),b=canvasOf(Math.round(img.naturalWidth*k),Math.round(img.naturalHeight*k));
+ b.getContext("2d").drawImage(img,0,0,b.width,b.height);URL.revokeObjectURL(url);
+ SCN.base=b;SCN.turn=0;turnPhoto(0);scanStep("scCrop");drawCrop();
+}
+function turnPhoto(d){
+ SCN.turn=(SCN.turn+d)%360;const b=SCN.base,t=SCN.turn,w=t%180?b.height:b.width,h=t%180?b.width:b.height,c=canvasOf(w,h),x=c.getContext("2d");
+ x.translate(w/2,h/2);x.rotate(t*Math.PI/180);x.drawImage(b,-b.width/2,-b.height/2);SCN.rot=c;SCN.crop={x:0,y:0,w,h};
+}
+// the crop: the photo fitted to the window; drag a corner to resize, inside to move, outside to draw a new area
+function drawCrop(){
+ const cv=$("scCv"),R=SCN.rot;if(!R)return;
+ const maxW=Math.max(200,cv.parentElement.clientWidth),maxH=Math.max(220,innerHeight*.55),s=Math.min(maxW/R.width,maxH/R.height),dpr=devicePixelRatio||1;
+ const w=Math.round(R.width*s),h=Math.round(R.height*s);cv.style.width=w+"px";cv.style.height=h+"px";cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);SCN.s=s;
+ const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.drawImage(R,0,0,w,h);
+ const c=SCN.crop,cx=c.x*s,cy=c.y*s,cw=c.w*s,ch=c.h*s;
+ x.fillStyle="rgba(5,10,40,.55)";x.fillRect(0,0,w,cy);x.fillRect(0,cy+ch,w,h-cy-ch);x.fillRect(0,cy,cx,ch);x.fillRect(cx+cw,cy,w-cx-cw,ch);
+ x.strokeStyle="#ffc400";x.lineWidth=3;x.strokeRect(cx,cy,cw,ch);x.fillStyle="#ffc400";
+ [[cx,cy],[cx+cw,cy],[cx,cy+ch],[cx+cw,cy+ch]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,9,0,7);x.fill()});
+}
+const cropPt=e=>{const r=$("scCv").getBoundingClientRect();return [(e.clientX-r.left)/SCN.s,(e.clientY-r.top)/SCN.s]};
+$("scCv").addEventListener("pointerdown",e=>{
+ const [px,py]=cropPt(e),c=SCN.crop,near=24/SCN.s;e.preventDefault();$("scCv").setPointerCapture(e.pointerId);
+ const corners=[[c.x,c.y],[c.x+c.w,c.y],[c.x,c.y+c.h],[c.x+c.w,c.y+c.h]],k=corners.findIndex(([a,b])=>Math.abs(a-px)<near&&Math.abs(b-py)<near);
+ if(k>=0){const [ax,ay]=corners[3-k];SCN.drag={m:"r",ax,ay}}
+ // inside the frame moves it, unless the frame is the whole photo (then a drag draws a new one)
+ else if(px>c.x&&px<c.x+c.w&&py>c.y&&py<c.y+c.h&&(c.w<SCN.rot.width*.98||c.h<SCN.rot.height*.98))SCN.drag={m:"m",dx:px-c.x,dy:py-c.y};
+ else SCN.drag={m:"r",ax:px,ay:py};
+});
+$("scCv").addEventListener("pointermove",e=>{
+ const d=SCN.drag;if(!d)return;const R=SCN.rot,[px0,py0]=cropPt(e),px=Math.max(0,Math.min(R.width,px0)),py=Math.max(0,Math.min(R.height,py0)),c=SCN.crop;
+ if(d.m==="m"){c.x=Math.max(0,Math.min(R.width-c.w,px0-d.dx));c.y=Math.max(0,Math.min(R.height-c.h,py0-d.dy))}
+ else{const min=30/SCN.s;c.x=Math.min(d.ax,px);c.y=Math.min(d.ay,py);c.w=Math.max(min,Math.abs(px-d.ax));c.h=Math.max(min,Math.abs(py-d.ay));
+  c.x=Math.min(c.x,R.width-c.w);c.y=Math.min(c.y,R.height-c.h)}
+ drawCrop();
+});
+["pointerup","pointercancel"].forEach(ev=>$("scCv").addEventListener(ev,()=>{SCN.drag=null}));
+addEventListener("resize",()=>{if(!$("scanM").classList.contains("hide")&&!$("scCrop").classList.contains("hide"))drawCrop()});
+$("scTurn").onclick=()=>{turnPhoto(90);drawCrop()};
+$("scAll").onclick=()=>{const R=SCN.rot;SCN.crop={x:0,y:0,w:R.width,h:R.height};drawCrop()};
+$("scAgain").onclick=()=>scanStep("scPick");
+$("scBack").onclick=()=>{scanStep("scCrop");drawCrop()};$("scBack2").onclick=()=>scanStep("scPick");
+$("scRetry").onclick=()=>runOcr();
+$("scGo").onclick=()=>runOcr();
+function scanProg(p,txt){$("scBar").style.width=Math.round(p*100)+"%";$("scBar").parentElement.setAttribute("aria-valuenow",Math.round(p*100));if(txt!=null)$("scStatus").textContent=txt}
+async function runOcr(){
+ const {ql,al}=SCN,c=SCN.crop,R=SCN.rot;if(!R)return;
+ scanStep("scWork");$("scFail").classList.add("hide");$("scProg").classList.remove("hide");scanProg(0,"מכינים את התמונה…");
+ // the small picture next to the table
+ const tk=Math.min(1,700/Math.max(c.w,c.h)),th=canvasOf(Math.round(c.w*tk),Math.round(c.h*tk));th.getContext("2d").drawImage(R,c.x,c.y,c.w,c.h,0,0,th.width,th.height);
+ SCN.thumb=th.toDataURL("image/jpeg",.8);
+ await new Promise(r=>setTimeout(r,40));
+ const pr=prepImage(R,c),plain=binCanvas(pr);
+ const pass=l=>({l,img:l==="he"?noMarks(pr):plain});
+ const two=scrOf(ql)!==scrOf(al),passes=two?[pass(ql),pass(al)]:[{l:ql,lang:OCRL[ql]+"+"+OCRL[al],img:plain}];
+ let worker=null,res=[],k=0;
+ const log=m=>{const f={"loading tesseract core":.05,"initializing tesseract":.1,"initialized tesseract":.12,"loading language traineddata":.15,"loaded language traineddata":.35,"initializing api":.38,"initialized api":.4}[m.status];
+  const p=m.status==="recognizing text"?.4+.6*(m.progress||0):m.status==="loading language traineddata"?.15+.2*(m.progress||0):f;if(p==null)return;
+  scanProg((k+p)/passes.length,m.status==="recognizing text"?`מזהים את המילים ב${LANGS[passes[k].l].n}… ${Math.round((m.progress||0)*100)}%`:"טוענים את כלי הזיהוי… (בפעם הראשונה זה לוקח קצת זמן)")};
+ try{
+  await Promise.all([loadTess(),ensureLangs([ql,al]).catch(()=>{})]);
+  for(k=0;k<passes.length;k++){const p=passes[k],lang=p.lang||OCRL[p.l];
+   if(!worker)worker=await Tesseract.createWorker(lang,1,{workerPath:TJS+"worker.min.js",corePath:TCORE,logger:log,errorHandler:()=>{}});
+   else await worker.reinitialize(lang,1);
+   await worker.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1"});
+   res.push((await worker.recognize(p.img)).data)}
+ }catch(e){
+  $("scProg").classList.add("hide");$("scFail").classList.remove("hide");
+  $("scFailT").textContent=navigator.onLine?"לא הצלחנו לטעון את כלי הזיהוי. בדקו את החיבור לאינטרנט ונסו שוב.":"אין חיבור לאינטרנט. בפעם הראשונה צריך אינטרנט כדי לטעון את כלי הזיהוי. אחרי זה הוא עובד גם בלי אינטרנט.";
+  if(worker)worker.terminate().catch(()=>{});return;
+ }
+ worker.terminate().catch(()=>{});scanProg(1,"מסדרים את המילים…");
+ // words already in the ready-made bank are trusted more, and fill a missing side as a suggestion
+ const KS={};[ql,al].forEach(l=>{KS[l]=new Map;CON.forEach(cn=>{if(cn.t[l])altsOf(l,cn.t[l]).forEach(x=>{if(!KS[l].has(x))KS[l].set(x,cn)})})});
+ const known=(l,t)=>KS[l].has(norm(l,t));
+ const raw=pairsOf(wordsOf(res[0],ql),two?wordsOf(res[1],al):[],ql,al,known);
+ SCN.rows=raw.filter(r=>!(HDRW.test(r.w)&&(!r.t||HDRW.test(r.t)))).map(r=>{const o={w:r.w,t:r.t,c:Math.round(r.c),sug:""};
+  if(o.w&&!o.t){const cn=KS[ql].get(norm(ql,o.w));if(cn&&cn.t[al]){o.t=cn.t[al];o.sug="t"}}
+  else if(o.t&&!o.w){const cn=KS[al].get(norm(al,o.t));if(cn&&cn.t[ql]){o.w=cn.t[ql];o.sug="w"}}
+  // a header ("English", "עברית") even when half of it was misread: shown, but not checked
+  o.on=!!(o.w&&o.t)&&!HDRW.test(r.w)&&!HDRW.test(r.t);return o});
+ scanTarget();renderScan();scanStep("scRev");
+}
+// where the words go: a list in the same two languages, or a new list
+function scanTarget(){
+ const ls=LISTS.filter(l=>l.ql===SCN.ql&&l.al===SCN.al),cur=curList();
+ $("scList").innerHTML=ls.map(l=>`<option value="${l.id}"${cur&&cur.id===l.id?" selected":""}>${esc(l.name)} (${l.words.length})</option>`).join("");
+ $("scOldL").classList.toggle("hide",!ls.length);
+ $("scOld").checked=!!ls.length&&!!cur&&ls.includes(cur);$("scNew").checked=!$("scOld").checked;
+ $("scName").value=uniqueName("דף עבודה "+new Date().toLocaleDateString("he-IL"));
+ $("scLangs").textContent=pairName(SCN.ql,SCN.al);
+}
+const scanList=()=>$("scOld").checked?listById($("scList").value):null;
+function rowNotes(r,i,seen){
+ const {ql,al}=SCN,l=scanList(),k=r.w?norm(ql,r.w):"",out=[];let warn=false;
+ if(r.sug){out.push("💡 הצעה מהמאגר");warn=true}
+ if(!r.w){out.push("חסרה מילה");warn=true}else if(!okWord(r.w,ql,al)){out.push("המילה צריכה להיות ב"+LANGS[ql].n);warn=true}
+ if(!r.t){out.push("חסר תרגום");warn=true}
+ if(r.c<70&&!r.sug&&r.w&&r.t){out.push("⚠️ כדאי לבדוק");warn=true}
+ if(k&&l&&l.words.some(p=>norm(ql,p[0])===k))out.push("כבר ברשימה");
+ else if(k&&seen){if(seen.has(k))out.push("כפולה");seen.add(k)}
+ return {txt:out.join(" · "),warn};
+}
+function renderScan(){
+ const {ql,al}=SCN,seen=new Set;
+ $("scThumb").src=SCN.thumb;
+ $("scRows").innerHTML=SCN.rows.map((r,i)=>{const n=rowNotes(r,i,seen);return `<div class="srow${n.warn?" warn":""}${r.on?"":" off"}" data-i="${i}">
+  <input type="checkbox" class="sck"${r.on?" checked":""} aria-label="לכלול את השורה">
+  <input class="inp" data-f="w" value="${esc(r.w)}" ${LA(ql)} placeholder="המילה ב${LANGS[ql].n}" aria-label="המילה">
+  <input class="inp" data-f="t" value="${esc(r.t)}" ${LA(al)} placeholder="התרגום ב${LANGS[al].n}" aria-label="התרגום">
+  <button class="ib" data-sdel title="מחיקת השורה" aria-label="מחיקת השורה">🗑</button><span class="snote">${n.txt}</span></div>`}).join("")||
+  `<p class="mnote2">לא זוהו מילים. אפשר לנסות שוב עם תמונה חדה יותר, או להוסיף שורות כאן.</p>`;
+ scanInfo();
+}
+function scanInfo(){
+ const {ql,al}=SCN,l=scanList(),seen=new Set(l?l.words.map(p=>norm(ql,p[0])):[]);let fresh=0,dup=0;
+ SCN.rows.forEach(r=>{if(!r.on||!r.w||!r.t||!okWord(r.w,ql,al))return;const k=norm(ql,r.w);if(seen.has(k))dup++;else{seen.add(k);fresh++}});
+ const n=SCN.rows.length,warn=$("scRows").querySelectorAll(".srow.warn").length;
+ $("scSum").textContent=n?`זוהו ${n} שורות`+(warn?`, ו-${warn} מהן מסומנות בצהוב: כדאי לבדוק אותן מול התמונה.`:". בדקו אותן מול התמונה."):"";
+ $("scInfo").textContent=(fresh?`${fresh} מילים חדשות`:"אין מילים חדשות להוספה")+(dup?` · ${dup} כבר ברשימה (ידלגו עליהן)`:"");
+ $("scInfo").className="mmsg "+(fresh?"ok":"");
+ $("scSave").disabled=!fresh||($("scNew").checked&&!$("scName").value.trim());$("scSave").textContent=fresh?`להוסיף ${fresh} מילים`:"להוסיף";
+}
+$("scRows").addEventListener("input",e=>{
+ const el=e.target,row=el.closest(".srow");if(!row||!el.dataset.f)return;const r=SCN.rows[+row.dataset.i];
+ r[el.dataset.f]=el.value.trim().replace(/\s+/g," ");if(r.sug===el.dataset.f)r.sug="";r.c=100;
+ if(r.w&&r.t&&!r.on){r.on=true;row.querySelector(".sck").checked=true;row.classList.remove("off")}
+ const seen=new Set;SCN.rows.forEach((x,i)=>{const n=rowNotes(x,i,seen),rr=$("scRows").children[i];if(rr&&rr.classList.contains("srow")){rr.classList.toggle("warn",n.warn);rr.querySelector(".snote").textContent=n.txt}});
+ scanInfo();
+});
+$("scRows").addEventListener("change",e=>{if(!e.target.classList.contains("sck"))return;const row=e.target.closest(".srow"),r=SCN.rows[+row.dataset.i];r.on=e.target.checked;row.classList.toggle("off",!r.on);scanInfo()});
+$("scRows").addEventListener("click",e=>{const b=e.target.closest("[data-sdel]");if(!b)return;SCN.rows.splice(+b.closest(".srow").dataset.i,1);renderScan()});
+$("scAdd").onclick=()=>{SCN.rows.push({w:"",t:"",c:100,sug:"",on:false});renderScan();const rs=$("scRows").querySelectorAll(".srow");rs[rs.length-1].querySelector("input.inp").focus()};
+["scOld","scNew","scList"].forEach(id=>$(id).addEventListener("change",renderScan));
+$("scName").addEventListener("input",()=>{$("scNew").checked=true;scanInfo()});
+$("scThumb").onclick=()=>$("scThumb").classList.toggle("big");
+$("scSave").onclick=()=>{
+ const {ql,al}=SCN;let l=scanList();
+ if(!l){l={id:newId(),name:uniqueName($("scName").value),ql,al,words:[]};LISTS.push(l)}
+ let n=0;SCN.rows.forEach(r=>{if(r.on&&r.w&&r.t&&okWord(r.w,ql,al)&&addWord(r.w,r.t,l))n++});
+ if(!saveLists())return mmsg("לא הצלחנו לשמור. ייתכן שהזיכרון של הדפדפן מלא.","bad");
+ MG.cur=l.id;closeM("scanM");mmsg(`נוספו ${n} מילים לרשימה "${l.name}".`,"ok");renderManage();
+};
 function pastePreview(){
  const l=curList();if(!l)return;const r=parseText($("pasteTa").value,l.ql,l.al),seen=new Set(l.words.map(p=>norm(l.ql,p[0])));let fresh=0,dup=0;
  r.pairs.forEach(p=>{const k=norm(l.ql,p.w);if(seen.has(k))dup++;else{seen.add(k);fresh++}});

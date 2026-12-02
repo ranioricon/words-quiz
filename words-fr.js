@@ -49,7 +49,7 @@ phrases: `hello=salut; hi=coucou; good morning=bonjour; good evening=bonsoir; go
  what's the homework?=quels sont les devoirs ?; thank you for your help=merci pour votre aide;
  I need help=j'ai besoin d'aide; long time no see=ça fait longtemps; what do you recommend?=qu'est-ce que vous conseillez ?;
  it's my turn=c'est mon tour;
- I'm excited=je suis tout excité; I'm scared=j'ai peur; I'm angry=je suis fâché; don't worry=ne t'inquiète pas;
+ I'm excited=j'ai trop hâte !; I'm scared=j'ai peur; I'm angry=je suis fâché; don't worry=ne t'inquiète pas;
  you're right=tu as raison; it's very beautiful=c'est très beau; you're funny=tu es drôle; you can do it=tu peux le faire;
  what a nice day=quelle belle journée; it's raining=il pleut; I'm late=je suis en retard;
  I don't feel well=je ne me sens pas bien; I have a headache=j'ai mal à la tête; help!=au secours !;

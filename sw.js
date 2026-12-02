@@ -1,7 +1,10 @@
 // Words Quiz – offline support. Bump V when you upload a new version.
-const V = "words-v9";
+const V = "words-v10";
 const CORE = ["./", "./index.html", "./words-bank.js", "./words-ar.js", "./words-fr.js", "./words-es.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const CDN = /^fonts\.(googleapis|gstatic)\.com$/;
+// the worksheet scanner (Tesseract.js and its language files, from jsDelivr): kept in its own cache, which a new version does not
+// delete, so it is downloaded once (about 10MB) and then works offline. The pinned version is in the URL.
+const OCR = "wordquiz-ocr-1", OCRU = /^https:\/\/cdn\.jsdelivr\.net\/npm\/(tesseract\.js(-core)?@|@tesseract\.js-data\/)/;
 
 self.addEventListener("install", e => {
   // fresh copies from the server, not from the browser's HTTP cache
@@ -10,7 +13,7 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== V).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== V && k !== OCR).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
@@ -23,6 +26,9 @@ self.addEventListener("fetch", e => {
     // (cache: "no-cache" revalidates instead of trusting the browser's HTTP cache); the saved copy only when offline
     e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(keep).catch(() =>
       caches.match(req, { ignoreSearch: true }).then(m => m || caches.match("./index.html"))));
+  } else if (OCRU.test(req.url)) {
+    e.respondWith(caches.open(OCR).then(c => c.match(req.url).then(m => m || fetch(req.url, { mode: "cors", credentials: "omit" }).then(res => {
+      if (res.ok) c.put(req.url, res.clone()); return res; }))));
   } else if (CDN.test(url.hostname)) {
     // fonts: cached after the first online visit
     e.respondWith(caches.match(req).then(m => m || fetch(req).then(keep)));
