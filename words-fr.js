@@ -15,7 +15,15 @@ food: `apple=la pomme; banana=la banane; bread=le pain; milk=le lait; egg=l'œuf
  fig=la figue; apricot=l'abricot; mango=la mangue; coconut=la noix de coco; nuts=les noix; almond=l'amande; peanut=la cacahuète;
  vinegar=le vinaigre; oil=l'huile; sauce=la sauce; spices=les épices; recipe=la recette; meal=le repas; steak=le steak;
  sausage=la saucisse; pickle=le cornichon; dough=la pâte; cinnamon=la cannelle; lentils=les lentilles; beans=les haricots;
- chickpeas=les pois chiches`,
+ chickpeas=les pois chiches;
+ french fries=les frites; chips=les chips; hot dog=le hot-dog; lemonade=la limonade; toast=le pain grillé; melon=le melon; kiwi=le kiwi; pita=le pain pita;
+ falafel=le falafel; omelet=l'omelette; hot chocolate=le chocolat chaud; soda=le soda; lollipop=la sucette; gum=le chewing-gum; popsicle=l'esquimau; donut=le beignet;
+ cupcake=le cupcake; food=la nourriture; spaghetti=les spaghettis; ketchup=le ketchup; peanut butter=le beurre de cacahuète; noodles=les nouilles; waffle=la gaufre; tangerine=la mandarine;
+ sushi=les sushis; blueberry=la myrtille; raspberry=la framboise; pumpkin=la citrouille; cream=la crème fraîche; tuna=le thon; salmon=le saumon; pie=la tarte;
+ cracker=le cracker; grapefruit=le pamplemousse; vanilla=la vanille; parsley=le persil; mint=la menthe; milkshake=le milk-shake; meatballs=les boulettes; shawarma=le chawarma;
+ sweet potato=la patate douce; beet=la betterave; radish=le radis; celery=le céleri; lime=le citron vert; stew=le ragoût; ginger=le gingembre; cumin=le cumin;
+ sesame=le sésame; tahini=le tahini; sunflower seeds=les graines de tournesol; oatmeal=les flocons d'avoine; leek=le poireau; artichoke=l'artichaut; ingredients=les ingrédients; vegetarian=végétarien;
+ fry=frire; boil=faire bouillir`,
 clothes: `shirt=la chemise; pants=le pantalon; dress=la robe; shoes=les chaussures; hat=le chapeau; socks=les chaussettes; coat=le manteau;
  skirt=la jupe; pajamas=le pyjama; boots=les bottes; glasses=les lunettes; gloves=les gants; scarf=l'écharpe; sweater=le pull;
  jeans=le jean; belt=la ceinture; sandals=les sandales; slippers=les chaussons; swimsuit=le maillot de bain; shorts=le short;
@@ -30,7 +38,15 @@ clothes: `shirt=la chemise; pants=le pantalon; dress=la robe; shoes=les chaussur
  outfit=la tenue; wardrobe=l'armoire; accessories=les accessoires; brooch=la broche; sweatshirt=le sweat-shirt; cardigan=le cardigan;
  blazer=le blazer; poncho=le poncho; beanie=le bonnet; flip-flops=les tongs; loose=ample; tight=serré; comfortable=confortable;
  elegant=élégant; dressing room=la cabine d'essayage; mask=le masque; embroidery=la broderie; fold=plier; try on=essayer;
- waterproof=imperméable`,
+ waterproof=imperméable;
+ underwear=les sous-vêtements; tank top=le débardeur; mittens=les moufles; diaper=la couche; ribbon=le ruban; bow tie=le nœud papillon; handbag=le sac à main; sweatpants=le pantalon de jogging;
+ get dressed=s'habiller; take off=enlever; comb=le peigne; hair tie=l'élastique à cheveux; cape=la cape; bib=le bavoir; sun hat=le chapeau de soleil; hairbrush=la brosse à cheveux;
+ tutu=le tutu; headband=le serre-tête; change clothes=se changer; earmuffs=le cache-oreilles; wedding dress=la robe de mariée; bikini=le bikini; wig=la perruque; button up=boutonner;
+ sew=coudre; knot=le nœud; handkerchief=le mouchoir; size=la taille; short sleeves=les manches courtes; fleece=la polaire; label=l'étiquette; sale=les soldes;
+ shopping=le shopping; stain=la tache; dryer=le sèche-linge; clothespin=la pince à linge; down jacket=la doudoune; swimming cap=le bonnet de bain; goggles=les lunettes de natation; price=le prix;
+ turtleneck=le col roulé; keffiyeh=le keffieh; galabiya=la djellaba; belt buckle=la boucle de ceinture; knit=tricoter; fit=aller bien; lace=la dentelle; velvet=le velours;
+ linen=le lin; denim=le denim; sequins=les paillettes; hem=l'ourlet; seam=la couture; safety pin=l'épingle de nourrice; measuring tape=le mètre ruban; second-hand=d'occasion;
+ wrinkled=froissé; sleeveless=sans manches; casual=décontracté; stylish=à la mode`,
 animals: `dog=le chien; cat=le chat; fish=le poisson; bird=l'oiseau; horse=le cheval; cow=la vache; sheep=le mouton; lion=le lion;
  monkey=le singe; elephant=l'éléphant; duck=le canard; rabbit=le lapin; mouse=la souris; bear=l'ours; tiger=le tigre; giraffe=la girafe;
  zebra=le zèbre; snake=le serpent; frog=la grenouille; pig=le cochon; goat=la chèvre; donkey=l'âne; turtle=la tortue;
@@ -44,7 +60,14 @@ animals: `dog=le chien; cat=le chat; fish=le poisson; bird=l'oiseau; horse=le ch
  bull=le taureau; pony=le poney; beaver=le castor; raccoon=le raton laveur; skunk=la mouffette; otter=la loutre; lizard=le lézard;
  chameleon=le caméléon; scorpion=le scorpion; beetle=le scarabée; grasshopper=la sauterelle; caterpillar=la chenille;
  seahorse=l'hippocampe; shrimp=la crevette; polar bear=l'ours blanc; reindeer=le renne; hyena=la hyène; porcupine=le porc-épic;
- feather=la plume; tail=la queue; beak=le bec; lobster=le homard; tadpole=le têtard; mole=la taupe; llama=le lama`,
+ feather=la plume; tail=la queue; beak=le bec; lobster=le homard; tadpole=le têtard; mole=la taupe; llama=le lama;
+ fur=la fourrure; chick=le poussin; starfish=l'étoile de mer; dinosaur=le dinosaure; eagle=l'aigle; crow=le corbeau; hamster=le hamster; goldfish=le poisson rouge;
+ zoo=le zoo; animal=l'animal; wing=l'aile; bug=l'insecte; cage=la cage; paw=la patte; duckling=le caneton; pet store=l'animalerie;
+ farm=la ferme; guinea pig=le cochon d'Inde; rat=le rat; fish tank=l'aquarium; cub=le lionceau; lioness=la lionne; sparrow=le moineau; seagull=la mouette;
+ stork=la cigogne; wasp=la guêpe; cockroach=le cafard; claw=la griffe; spider web=la toile d'araignée; walrus=le morse; feed=nourrir; bite=mordre;
+ crawl=ramper; toad=le crapaud; beehive=la ruche; doghouse=la niche; hunt=chasser; roar=rugir; chimpanzee=le chimpanzé; jaguar=le jaguar;
+ mammal=le mammifère; reptile=le reptile; amphibian=l'amphibien; predator=le prédateur; prey=la proie; herd=le troupeau; fin=la nageoire; mane=la crinière;
+ hoof=le sabot; cocoon=le cocon; dragonfly=la libellule; firefly=la luciole; wild boar=le sanglier; buffalo=le buffle; squid=le calmar; migrate=migrer`,
 colors: `red=rouge; blue=bleu; green=vert; yellow=jaune; black=noir; white=blanc; orange=orange; pink=rose; purple=violet; brown=marron;
  gray=gris; light blue=bleu clair; golden=doré; silver=argenté; color=la couleur; colorful=coloré; dark=foncé; light=clair;
  dark blue=bleu foncé; light green=vert clair; dark green=vert foncé; beige=beige; turquoise=turquoise; bright=vif; pale=pâle;
@@ -53,7 +76,10 @@ colors: `red=rouge; blue=bleu; green=vert; yellow=jaune; black=noir; white=blanc
  brush=le pinceau; crayons=les crayons de cire; marker=le feutre; mix=mélanger; palette=la palette; lavender=lavande;
  scarlet=écarlate; emerald=émeraude; ivory=ivoire; khaki=kaki; mustard=moutarde; magenta=magenta; copper=le cuivre; bronze=le bronze;
  multicolored=multicolore; contrast=le contraste; vivid=éclatant; opaque=opaque; matte=mat; sparkly=scintillant;
- camouflage=le camouflage; ink=l'encre; watercolors=l'aquarelle; spectrum=le spectre`,
+ camouflage=le camouflage; ink=l'encre; watercolors=l'aquarelle; spectrum=le spectre;
+ dark red=rouge foncé; light brown=marron clair; dark brown=marron foncé; light pink=rose clair; dark gray=gris foncé; light gray=gris clair; black and white=noir et blanc; coral=corail;
+ mint green=vert menthe; lime green=vert citron; dark purple=violet foncé; light purple=violet clair; sky blue=bleu ciel; colorless=incolore; indigo=indigo; amber=ambré;
+ cyan=cyan; metallic=métallisé; pastel=pastel; rust=rouille`,
 numbers: `zero=zéro; one=un; two=deux; three=trois; four=quatre; five=cinq; six=six; seven=sept; eight=huit; nine=neuf; ten=dix; eleven=onze;
  twelve=douze; thirteen=treize; fourteen=quatorze; fifteen=quinze; sixteen=seize; seventeen=dix-sept; eighteen=dix-huit;
  nineteen=dix-neuf; twenty=vingt; thirty=trente; forty=quarante; fifty=cinquante; sixty=soixante; seventy=soixante-dix;
@@ -66,7 +92,15 @@ numbers: `zero=zéro; one=un; two=deux; three=trois; four=quatre; five=cinq; six
  calculate=calculer; estimate=estimer; amount=la quantité; infinity=l'infini; negative=négatif; positive=positif; decimal=décimal;
  remainder=le reste; measure=mesurer; approximately=environ; exactly=exactement; maximum=le maximum; minimum=le minimum;
  result=le résultat; times table=la table de multiplication; sum=la somme; difference=la différence; thirty-three=trente-trois;
- seventy-five=soixante-quinze; ninety-nine=quatre-vingt-dix-neuf`,
+ seventy-five=soixante-quinze; ninety-nine=quatre-vingt-dix-neuf;
+ twenty-one=vingt et un; twenty-two=vingt-deux; twenty-three=vingt-trois; twenty-four=vingt-quatre; thirty-five=trente-cinq; forty-four=quarante-quatre; forty-eight=quarante-huit; fifty-five=cinquante-cinq;
+ sixty-three=soixante-trois; sixty-six=soixante-six; seventy-seven=soixante-dix-sept; eighty-eight=quatre-vingt-huit; ninety-five=quatre-vingt-quinze; two hundred=deux cents; five hundred=cinq cents; how many=combien;
+ all=tout; nothing=rien; next=suivant; both=tous les deux; three hundred=trois cents; two thousand=deux mille; ten thousand=dix mille; one hundred thousand=cent mille;
+ one third=un tiers; three quarters=trois quarts; greater than=plus grand que; less than=plus petit que; addition=l'addition; subtraction=la soustraction; multiplication=la multiplication; division=la division;
+ triple=le triple; kilogram=le kilogramme; meter=le mètre; centimeter=le centimètre; kilometer=le kilomètre; liter=le litre; gram=le gramme; weight=le poids;
+ ratio=le rapport; probability=la probabilité; statistics=les statistiques; graph=le graphique; angle=l'angle; square root=la racine carrée; prime number=le nombre premier; multiple=le multiple;
+ divisible=divisible; round off=arrondir; variable=la variable; formula=la formule; solution=la solution; area=l'aire; perimeter=le périmètre; diameter=le diamètre;
+ countless=innombrable; unit=l'unité; tens=les dizaines; trillion=le billion`,
 family: `mother=la mère; father=le père; brother=le frère; sister=la sœur; baby=le bébé; grandmother=la grand-mère; grandfather=le grand-père;
  family=la famille; boy=le garçon; girl=la fillette; friend=l'ami; son=le fils; daughter=la fille; parents=les parents; uncle=l'oncle;
  aunt=la tante; children=les enfants; man=l'homme; woman=la femme; people=les gens; name=le nom; age=l'âge; birthday=l'anniversaire;
@@ -82,7 +116,15 @@ family: `mother=la mère; father=le père; brother=le frère; sister=la sœur; b
  toddler=le tout-petit; grandparents=les grands-parents; great-grandmother=l'arrière-grand-mère;
  anniversary=l'anniversaire de mariage; honeymoon=la lune de miel; engaged=fiancé; similar=semblable; childhood=l'enfance;
  memories=les souvenirs; reunion=la réunion de famille; chores=les tâches ménagères; proud=fier; elderly=les personnes âgées;
- caring=attentionné`,
+ caring=attentionné;
+ king=le roi; queen=la reine; prince=le prince; princess=la princesse; good morning=bonjour; good night=bonne nuit; hello=salut; goodbye=au revoir;
+ thank you=merci; please=s'il te plaît; sorry=pardon; candles=les bougies; balloon=le ballon; picnic=le pique-nique; surprise=la surprise; happy birthday=joyeux anniversaire;
+ photo=la photo; everyone=tout le monde; alone=tout seul; invitation=l'invitation; friendship=l'amitié; fight=la dispute; hobby=le passe-temps; manners=les bonnes manières;
+ secret=le secret; joke=la blague; advice=le conseil; permission=la permission; pocket money=l'argent de poche; stranger=l'inconnu; classmate=le camarade de classe; wish=le vœu;
+ congratulations=félicitations; welcome=bienvenue; good luck=bonne chance; pregnant=enceinte; baby carriage=la poussette; crib=le berceau; pacifier=la tétine; lullaby=la berceuse;
+ stepmother=la belle-mère; stepfather=le beau-père; brother-in-law=le beau-frère; orphan=l'orphelin; widow=la veuve; loyalty=la loyauté; empathy=l'empathie; jealousy=la jalousie;
+ upbringing=l'éducation; community=la communauté; neighborhood=le quartier; conflict=le conflit; compromise=le compromis; gratitude=la gratitude; privacy=l'intimité; patience=la patience;
+ adolescence=l'adolescence; old age=la vieillesse; personality=la personnalité; ceremony=la cérémonie`,
 body: `head=la tête; eye=l'œil; ear=l'oreille; nose=le nez; mouth=la bouche; hand=la main; leg=la jambe; hair=les cheveux; face=le visage;
  tooth=la dent; finger=le doigt; foot=le pied; arm=le bras; back=le dos; neck=le cou; knee=le genou; shoulder=l'épaule;
  tongue=la langue; lips=les lèvres; stomach=le ventre; heart=le cœur; body=le corps; toe=l'orteil; cheek=la joue; chin=le menton;
@@ -95,7 +137,15 @@ body: `head=la tête; eye=l'œil; ear=l'oreille; nose=le nez; mouth=la bouche; h
  kidney=le rein; vein=la veine; nerve=le nerf; joint=l'articulation; pulse=le pouls; digestion=la digestion; senses=les sens;
  sight=la vue; hearing=l'ouïe; taste=le goût; touch=le toucher; organ=l'organe; allergy=l'allergie; injury=la blessure;
  wound=la plaie; bruise=le bleu; scar=la cicatrice; freckles=les taches de rousseur; dimple=la fossette; nostril=la narine;
- gums=les gencives; jaw=la mâchoire; waist=la taille; posture=la posture; sneeze=l'éternuement`,
+ gums=les gencives; jaw=la mâchoire; waist=la taille; posture=la posture; sneeze=l'éternuement;
+ hurt=faire mal; brush teeth=se brosser les dents; hospital=l'hôpital; nap=la sieste; yawn=bâiller; blink=cligner des yeux; clap=applaudir; runny nose=le nez qui coule;
+ toothache=le mal de dents; tickle=chatouiller; wake up=se réveiller; feel=se sentir; smell=sentir; haircut=la coupe de cheveux; baby tooth=la dent de lait; right hand=la main droite;
+ left hand=la main gauche; sleepy=somnolent; grow=grandir; shiver=frissonner; sore throat=le mal de gorge; pinky=l'auriculaire; fist=le poing; vaccine=le vaccin;
+ hiccups=le hoquet; snore=ronfler; scratch=l'égratignure; eyelid=la paupière; armpit=l'aisselle; bald=chauve; blond=blond; curly=frisé;
+ wrinkles=les rides; dizzy=le vertige; vomit=vomir; germs=les microbes; first aid=les premiers secours; crutches=les béquilles; cast=le plâtre; itch=gratter;
+ intestines=les intestins; cell=la cellule; immune system=le système immunitaire; blood pressure=la tension artérielle; artery=l'artère; eardrum=le tympan; collarbone=la clavicule; diagnosis=le diagnostic;
+ symptom=le symptôme; infection=l'infection; virus=le virus; surgery=l'opération; recovery=la guérison; disability=le handicap; hygiene=l'hygiène; nutrition=la nutrition;
+ fracture=la fracture; bleed=saigner; stethoscope=le stéthoscope; X-ray=la radiographie`,
 home: `house=la maison; door=la porte; window=la fenêtre; table=la table; chair=la chaise; bed=le lit; room=la pièce; kitchen=la cuisine;
  TV=la télévision; phone=le téléphone; cup=la tasse; clock=l'horloge; lamp=la lampe; bathroom=la salle de bain; bedroom=la chambre;
  living room=le salon; sofa=le canapé; plate=l'assiette; spoon=la cuillère; fork=la fourchette; knife=le couteau; shower=la douche;
@@ -109,7 +159,15 @@ home: `house=la maison; door=la porte; window=la fenêtre; table=la table; chair
  basement=la cave; attic=le grenier; hallway=le couloir; doorbell=la sonnette; chimney=la cheminée; apartment=l'appartement;
  furniture=les meubles; cupboard=le placard; heater=le radiateur; air conditioner=le climatiseur; tablecloth=la nappe;
  napkin=la serviette de table; mattress=le matelas; bed sheet=le drap; lock=la serrure; handle=la poignée; decorate=décorer;
- tidy=rangé; messy=en désordre; dust=la poussière; mop=la serpillière; cutting board=la planche à découper; blender=le mixeur`,
+ tidy=rangé; messy=en désordre; dust=la poussière; mop=la serpillière; cutting board=la planche à découper; blender=le mixeur;
+ radio=la radio; remote control=la télécommande; bunk bed=les lits superposés; teddy bear=le nounours; doll=la poupée; puzzle=le puzzle; toilet paper=le papier toilette; tissue=le mouchoir en papier;
+ bottle=la bouteille; jar=le bocal; box=la boîte; sponge=l'éponge; elevator=l'ascenseur; gate=le portail; mailbox=la boîte aux lettres; plant pot=le pot de fleurs;
+ vase=le vase; laptop=l'ordinateur portable; shampoo=le shampoing; hairdryer=le sèche-cheveux; ladder=l'échelle; ironing board=la planche à repasser; toaster=le grille-pain; lid=le couvercle;
+ tray=le plateau; pantry=le garde-manger; garden hose=le tuyau d'arrosage; lawn=la pelouse; smoke detector=le détecteur de fumée; battery=la pile; flashlight=la lampe de poche; matches=les allumettes;
+ recycling bin=la poubelle de recyclage; dishes=la vaisselle; ladle=la louche; cleaning=le ménage; laundry basket=le panier à linge; freezer=le congélateur; corner=le coin; upstairs=en haut;
+ renovation=la rénovation; landlord=le propriétaire; rent=le loyer; plumbing=la plomberie; electricity=l'électricité; furnished=meublé; spacious=spacieux; storage room=le débarras;
+ household appliances=l'électroménager; doorstep=le seuil; windowsill=le rebord de fenêtre; chandelier=le lustre; wallpaper=le papier peint; tiles=le carrelage; pipe=le tuyau; leak=la fuite;
+ address=l'adresse; interior design=la décoration intérieure; maintenance=l'entretien; intercom=l'interphone`,
 school: `school=l'école; teacher=le professeur; student=l'élève; book=le livre; pen=le stylo; pencil=le crayon; eraser=la gomme;
  ruler=la règle; notebook=le cahier; backpack=le cartable; class=la classe; paper=le papier; lesson=la leçon; homework=les devoirs;
  test=le contrôle; board=le tableau; scissors=les ciseaux; glue=la colle; computer=l'ordinateur; break=la récréation;
@@ -125,7 +183,15 @@ school: `school=l'école; teacher=le professeur; student=l'élève; book=le livr
  title=le titre; chapter=le chapitre; textbook=le manuel; encyclopedia=l'encyclopédie; laboratory=le laboratoire;
  experiment=l'expérience; research=la recherche; knowledge=le savoir; concentrate=se concentrer; memorize=mémoriser;
  discuss=discuter; graduate=obtenir son diplôme; university=l'université; high school=le lycée; kindergarten=la maternelle;
- absent=absent; counselor=le conseiller; semester=le semestre; lecture=la conférence`,
+ absent=absent; counselor=le conseiller; semester=le semestre; lecture=la conférence;
+ bell=la sonnerie; alphabet=l'alphabet; colored pencils=les crayons de couleur; drawing=le dessin; sticker=l'autocollant; tape=le ruban adhésif; worksheet=la fiche d'exercices; raise your hand=lever la main;
+ school bus=le car scolaire; globe=le globe terrestre; spell=épeler; school year=l'année scolaire; teachers' room=la salle des professeurs; copy=copier; color in=colorier; cut out=découper;
+ line=la ligne; exercise=l'exercice; Arabic=l'arabe; French=le français; Spanish=l'espagnol; computer science=l'informatique; projector=le projecteur; printer=l'imprimante;
+ handwriting=l'écriture; punctuation=la ponctuation; comma=la virgule; question mark=le point d'interrogation; capital letter=la majuscule; translate=traduire; pronounce=prononcer; underline=souligner;
+ homeroom teacher=le professeur principal; attendance=la présence; excellent=excellent; atlas=l'atlas; poem=le poème; riddle=la devinette; reading=la lecture; group work=le travail de groupe;
+ curriculum=le programme scolaire; scholarship=la bourse d'études; campus=le campus; tuition=les frais de scolarité; evaluate=évaluer; analyze=analyser; hypothesis=l'hypothèse; conclusion=la conclusion;
+ theory=la théorie; philosophy=la philosophie; economics=l'économie; civics=l'éducation civique; matriculation exams=le baccalauréat; educational=éducatif; academic=académique; diligent=travailleur;
+ boarding school=l'internat; instructions=les consignes; astronomy=l'astronomie; psychology=la psychologie`,
 weather: `sun=le soleil; rain=la pluie; cloud=le nuage; wind=le vent; snow=la neige; hot=chaud; cold=froid; sky=le ciel; rainbow=l'arc-en-ciel;
  umbrella=le parapluie; summer=l'été; winter=l'hiver; spring=le printemps; autumn=l'automne; weather=la météo; warm=tiède;
  cool=frais; wet=mouillé; dry=sec; storm=la tempête; ice=la glace; sunny=ensoleillé; rainy=pluvieux; cloudy=nuageux;
@@ -140,7 +206,15 @@ weather: `sun=le soleil; rain=la pluie; cloud=le nuage; wind=le vent; snow=la ne
  gloomy=sombre; scorching=brûlant; haze=la brume; sandstorm=la tempête de sable; earthquake=le tremblement de terre;
  avalanche=l'avalanche; global warming=le réchauffement climatique; pollution=la pollution; meteorologist=le météorologue;
  seasonal=saisonnier; unpredictable=imprévisible; extreme=extrême; shelter=l'abri; warning=l'alerte; visibility=la visibilité;
- icicle=le glaçon; rainy season=la saison des pluies; heatstroke=le coup de chaleur; frostbite=la gelure; monsoon=la mousson`,
+ icicle=la stalactite de glace; rainy season=la saison des pluies; heatstroke=le coup de chaleur; frostbite=la gelure; monsoon=la mousson;
+ sunscreen=la crème solaire; raindrop=la goutte de pluie; kite=le cerf-volant; snowball=la boule de neige; sled=la luge; freeze=geler; shade=l'ombre; sunburn=le coup de soleil;
+ warm clothes=les vêtements chauds; ice cube=le glaçon; rainy day=le jour de pluie; hot day=la journée chaude; slippery=glissant; muddy=boueux; splash=éclabousser; summer vacation=les grandes vacances;
+ beach umbrella=le parasol; cold drink=la boisson fraîche; hot drink=la boisson chaude; sandcastle=le château de sable; lightning rod=le paratonnerre; downpour=l'averse; mild=doux; Celsius=Celsius;
+ soaked=trempé; cold wave=la vague de froid; snowplow=le chasse-neige; igloo=l'igloo; wind direction=la direction du vent; rainwater=l'eau de pluie; weather vane=la girouette; windmill=le moulin à vent;
+ solar energy=l'énergie solaire; wildfire=le feu de forêt; thaw=le dégel; sun rays=les rayons du soleil; heating=le chauffage; weather conditions=les conditions météo; dry heat=la chaleur sèche; first rain=la première pluie;
+ barometer=le baromètre; air pressure=la pression atmosphérique; cold front=le front froid; climate change=le changement climatique; greenhouse effect=l'effet de serre; ozone layer=la couche d'ozone; UV rays=les rayons UV; tropical=tropical;
+ arctic=arctique; arid=aride; satellite image=l'image satellite; meteorology=la météorologie; flash flood=la crue soudaine; dehydration=la déshydratation; carbon dioxide=le dioxyde de carbone; natural disaster=la catastrophe naturelle;
+ evacuation=l'évacuation; water cycle=le cycle de l'eau; mirage=le mirage; aurora=l'aurore boréale`,
 transport: `car=la voiture; bus=le bus; train=le train; airplane=l'avion; bicycle=le vélo; boat=le bateau; ship=le navire; truck=le camion;
  taxi=le taxi; motorcycle=la moto; road=la route; helicopter=l'hélicoptère; street=la rue; traffic light=le feu rouge;
  ticket=le billet; driver=le conducteur; wheel=la roue; station=la gare; airport=l'aéroport; scooter=la trottinette;
@@ -157,7 +231,15 @@ transport: `car=la voiture; bus=le bus; train=le train; airplane=l'avion; bicycl
  arrival=l'arrivée; delay=le retard; platform=le quai; terminal=le terminal; runway=la piste; takeoff=le décollage;
  landing=l'atterrissage; cargo=la cargaison; ferry=le ferry; yacht=le yacht; canoe=le canoë; anchor=l'ancre;
  speed limit=la limitation de vitesse; navigation=la navigation; electric car=la voiture électrique; carriage=la calèche;
- cable car=le téléphérique; overtake=doubler; one-way street=la rue à sens unique`,
+ cable car=le téléphérique; overtake=doubler; one-way street=la rue à sens unique;
+ van=la camionnette; jeep=la jeep; car seat=le siège auto; bus driver=le chauffeur de bus; traffic=la circulation; tow truck=la dépanneuse; garbage truck=le camion poubelle; minibus=le minibus;
+ stop=s'arrêter; turn left=tourner à gauche; turn right=tourner à droite; back seat=le siège arrière; bike path=la piste cyclable; pedal=la pédale; car wash=le lavage auto; train tracks=les rails;
+ speed bump=le dos-d'âne; double-decker bus=le bus à impériale; headlights=les feux avant; go by foot=aller à pied; boarding pass=la carte d'embarquement; flight=le vol; crew=l'équipage; customs=la douane;
+ security check=le contrôle de sécurité; rowboat=la barque; life jacket=le gilet de sauvetage; pier=la jetée; lighthouse=le phare; windshield=le pare-brise; license plate=la plaque d'immatriculation; flat tire=le pneu crevé;
+ commute=le trajet quotidien; rush hour=l'heure de pointe; electric scooter=la trottinette électrique; route=le parcours; timetable=l'horaire; conductor=le contrôleur; wagon=le wagon; locomotive=la locomotive;
+ infrastructure=l'infrastructure; public transportation=les transports en commun; toll road=l'autoroute à péage; lane=la voie; detour=la déviation; collision=la collision; turbulence=les turbulences; altitude=l'altitude;
+ jet lag=le décalage horaire; layover=l'escale; itinerary=l'itinéraire; freight train=le train de marchandises; high-speed train=le TGV; aviation=l'aviation; acceleration=l'accélération; pothole=le nid-de-poule;
+ traffic ticket=la contravention; insurance=l'assurance; driving lesson=la leçon de conduite; autopilot=le pilote automatique`,
 jobs: `doctor=le médecin; nurse=l'infirmière; police officer=le policier; firefighter=le pompier; farmer=l'agriculteur; cook=le cuisinier;
  baker=le boulanger; pilot=le pilote; singer=le chanteur; dancer=le danseur; dentist=le dentiste; vet=le vétérinaire;
  teacher=le professeur; artist=l'artiste; actor=l'acteur; writer=l'écrivain; builder=le maçon; waiter=le serveur; soldier=le soldat;
@@ -174,7 +256,15 @@ jobs: `doctor=le médecin; nurse=l'infirmière; police officer=le policier; fire
  translator=le traducteur; volunteer=le bénévole; employer=l'employeur; career=la carrière; profession=le métier;
  unemployed=au chômage; retired=retraité; colleague=le collègue; experience=l'expérience; skill=la compétence; factory=l'usine;
  business=l'entreprise; customer=le client; meeting=la réunion; shift=le service; promotion=la promotion;
- entrepreneur=l'entrepreneur; paramedic=l'ambulancier; editor=le rédacteur; producer=le producteur`,
+ entrepreneur=l'entrepreneur; paramedic=l'ambulancier; editor=le rédacteur; producer=le producteur;
+ chef=le chef cuisinier; zookeeper=le gardien de zoo; magician=le magicien; ice cream seller=le marchand de glaces; work=travailler; cleaner=l'agent de nettoyage; police station=le commissariat; fire station=la caserne de pompiers;
+ tools=les outils; hammer=le marteau; screwdriver=le tournevis; butcher=le boucher; grocer=le marchand de légumes; cowboy=le cow-boy; shepherd=le berger; robot=le robot;
+ sailor=le marin; taxi driver=le chauffeur de taxi; clinic=la clinique; bank=la banque; receptionist=le réceptionniste; model=le mannequin; poet=le poète; composer=le compositeur;
+ illustrator=l'illustrateur; social worker=l'assistant social; kindergarten teacher=la maîtresse de maternelle; miner=le mineur; beekeeper=l'apiculteur; delivery person=le livreur; news anchor=le présentateur; chemist=le chimiste;
+ biologist=le biologiste; archaeologist=l'archéologue; work hours=les heures de travail; earn=gagner; hire=embaucher; workshop=l'atelier; travel agent=l'agent de voyages; florist=le fleuriste;
+ real estate agent=l'agent immobilier; diplomat=le diplomate; minister=le ministre; consultant=le consultant; investor=l'investisseur; startup=la start-up; pediatrician=le pédiatre; physiotherapist=le kinésithérapeute;
+ freelancer=le travailleur indépendant; strike=la grève; resign=démissionner; pension=la pension de retraite; qualifications=les qualifications; resume=le CV; contract=le contrat; negotiate=négocier;
+ workplace=le lieu de travail; industry=l'industrie; headquarters=le siège social; overtime=les heures supplémentaires`,
 nature: `tree=l'arbre; flower=la fleur; sea=la mer; river=la rivière; mountain=la montagne; moon=la lune; star=l'étoile; grass=l'herbe;
  leaf=la feuille; forest=la forêt; beach=la plage; sand=le sable; stone=la pierre; lake=le lac; island=l'île; fire=le feu; air=l'air;
  plant=la plante; wave=la vague; mud=la boue; hill=la colline; desert=le désert; cave=la grotte; seed=la graine; nature=la nature;
@@ -188,7 +278,15 @@ nature: `tree=l'arbre; flower=la fleur; sea=la mer; river=la rivière; mountain=
  habitat=l'habitat; erosion=l'érosion; fossil=le fossile; mineral=le minéral; crystal=le cristal; lava=la lave; crater=le cratère;
  dune=la dune; tide=la marée; conservation=la protection de la nature; endangered=menacé; extinct=disparu; oxygen=l'oxygène;
  gravity=la gravité; orbit=l'orbite; meteor=le météore; moss=la mousse; harvest=la récolte; landscape=le paysage;
- summit=le sommet`,
+ summit=le sommet;
+ rose=la rose; sunflower=le tournesol; tulip=la tulipe; palm tree=le palmier; pine tree=le pin; pond=l'étang; rock=le rocher; stick=le bâton;
+ full moon=la pleine lune; shooting star=l'étoile filante; campfire=le feu de camp; tent=la tente; camping=le camping; pinecone=la pomme de pin; daisy=la marguerite; plant a tree=planter un arbre;
+ water the plants=arroser les plantes; pick flowers=cueillir des fleurs; anthill=la fourmilière; pebble=le caillou; north=le nord; south=le sud; east=l'est; west=l'ouest;
+ oak tree=le chêne; canyon=le canyon; swamp=le marais; coast=la côte; bay=la baie; riverbank=la rive; North Pole=le pôle Nord; vine=la vigne;
+ olive tree=l'olivier; wheat=le blé; weed=la mauvaise herbe; natural=naturel; solar system=le système solaire; Mars=Mars; telescope=le télescope; satellite=le satellite;
+ constellation=la constellation; photosynthesis=la photosynthèse; pollen=le pollen; nectar=le nectar; biodiversity=la biodiversité; renewable energy=l'énergie renouvelable; deforestation=la déforestation; nature reserve=la réserve naturelle;
+ species=les espèces; fertile=fertile; irrigation=l'irrigation; evolution=l'évolution; hemisphere=l'hémisphère; latitude=la latitude; archipelago=l'archipel; black hole=le trou noir;
+ asteroid=l'astéroïde; food chain=la chaîne alimentaire; sustainable=durable; wildlife=la faune`,
 sports: `ball=le ballon; soccer=le football; basketball=le basket; tennis=le tennis; swimming=la natation; running=la course à pied;
  game=le jeu; team=l'équipe; player=le joueur; goal=le but; sport=le sport; pool=la piscine; win=gagner; lose=perdre; race=la course;
  prize=le prix; medal=la médaille; coach=l'entraîneur; volleyball=le volley; baseball=le baseball; kick=donner un coup de pied;
@@ -204,7 +302,15 @@ sports: `ball=le ballon; soccer=le football; basketball=le basket; tennis=le ten
  teamwork=le travail d'équipe; fitness=la forme physique; endurance=l'endurance; sprint=le sprint; javelin=le javelot;
  high jump=le saut en hauteur; long jump=le saut en longueur; hurdles=les haies; weightlifting=l'haltérophilie;
  rowing=l'aviron; horse riding=l'équitation; badminton=le badminton; rugby=le rugby; snowboarding=le snowboard;
- trampoline=le trampoline; scoreboard=le tableau d'affichage; substitute=le remplaçant`,
+ trampoline=le trampoline; scoreboard=le tableau d'affichage; substitute=le remplaçant;
+ jump rope=la corde à sauter; hide and seek=cache-cache; tag=le chat; swing=la balançoire; slide=le toboggan; sandbox=le bac à sable; bowling=le bowling; dodgeball=la balle aux prisonniers;
+ marbles=les billes; frisbee=le frisbee; fans=les supporters; ballet=la danse classique; yoga=le yoga; push-ups=les pompes; sit-ups=les abdominaux; sports day=la journée sportive;
+ first place=la première place; second place=la deuxième place; jogging=le jogging; bounce=faire rebondir; fencing=l'escrime; archery=le tir à l'arc; pole vault=le saut à la perche; handball=le handball;
+ kayak=le kayak; relay race=la course de relais; warm-up=l'échauffement; offside=le hors-jeu; free kick=le coup franc; dribble=dribbler; pass=faire une passe; score a goal=marquer un but;
+ tie game=le match nul; final=la finale; semifinal=la demi-finale; lap=le tour de piste; finish line=la ligne d'arrivée; bench=le banc; martial arts=les arts martiaux; sportswear=les vêtements de sport;
+ sportsmanship=l'esprit sportif; doping=le dopage; disqualify=disqualifier; qualify=se qualifier; agility=l'agilité; flexibility=la souplesse; coordination=la coordination; tactics=la tactique;
+ amateur=amateur; professional=professionnel; sponsor=le sponsor; transfer=le transfert; ranking=le classement; personal record=le record personnel; extra time=les prolongations; Paralympics=les Jeux paralympiques;
+ arena=l'arène; fitness trainer=l'entraîneur sportif; dumbbell=l'haltère; treadmill=le tapis de course`,
 time: `day=le jour; night=la nuit; morning=le matin; today=aujourd'hui; tomorrow=demain; yesterday=hier; week=la semaine; month=le mois;
  year=l'année; Sunday=dimanche; Monday=lundi; Tuesday=mardi; Wednesday=mercredi; Thursday=jeudi; Friday=vendredi; Saturday=samedi;
  evening=le soir; hour=l'heure; minute=la minute; weekend=le week-end; now=maintenant; later=plus tard; time=le temps; noon=midi;
@@ -219,7 +325,15 @@ time: `day=le jour; night=la nuit; morning=le matin; today=aujourd'hui; tomorrow
  eventually=finalement; meanwhile=pendant ce temps; recently=récemment; immediately=immédiatement; rarely=rarement;
  previous=précédent; leap year=l'année bissextile; time zone=le fuseau horaire; stopwatch=le chronomètre;
  alarm clock=le réveil; dawn=l'aube; dusk=le crépuscule; postpone=reporter; in advance=à l'avance; on time=à l'heure;
- duration=la durée; ancient=ancien; modern=moderne; monthly=mensuel`,
+ duration=la durée; ancient=ancien; modern=moderne; monthly=mensuel;
+ this week=cette semaine; next year=l'année prochaine; last week=la semaine dernière; tonight=ce soir; this morning=ce matin; every day=tous les jours; all day=toute la journée; quarter of an hour=un quart d'heure;
+ lunchtime=l'heure du déjeuner; bedtime=l'heure du coucher; one o'clock=une heure; what time is it=quelle heure est-il; last day=le dernier jour; New Year=le Nouvel An; until=jusqu'à; again=encore;
+ then=puis; hurry=se dépêcher; day off=le jour de congé; school day=le jour d'école; half past=et demie; quarter past=et quart; quarter to=moins le quart; since=depuis;
+ during=pendant; already=déjà; a long time=longtemps; hourglass=le sablier; sundial=le cadran solaire; nowadays=de nos jours; the next day=le lendemain; weekday=le jour de semaine;
+ date of birth=la date de naissance; how long=combien de temps; forever=pour toujours; at first=au début; tomorrow morning=demain matin; early morning=tôt le matin; late at night=tard le soir; in a while=dans un moment;
+ chronological=chronologique; simultaneously=simultanément; occasionally=de temps en temps; timeline=la frise chronologique; eternity=l'éternité; sooner or later=tôt ou tard; outdated=démodé; up to date=à jour;
+ prehistoric=préhistorique; Middle Ages=le Moyen Âge; contemporary=contemporain; routine=la routine; procrastinate=procrastiner; overdue=en retard; expire=expirer; time management=la gestion du temps;
+ daylight saving time=l'heure d'été; lifetime=toute la vie; interval=l'intervalle; countdown=le compte à rebours`,
 verbs: `eat=manger; drink=boire; sleep=dormir; run=courir; walk=marcher; jump=sauter; swim=nager; play=jouer; read=lire; write=écrire;
  sing=chanter; see=voir; open=ouvrir; close=fermer; dance=danser; hear=entendre; speak=parler; sit=s'asseoir; stand=être debout;
  come=venir; give=donner; take=prendre; buy=acheter; cook=cuisiner; wash=laver; help=aider; love=aimer; draw=dessiner;
@@ -232,7 +346,15 @@ verbs: `eat=manger; drink=boire; sleep=dormir; run=courir; walk=marcher; jump=sa
  allow=permettre; refuse=refuser; agree=être d'accord; complain=se plaindre; lend=prêter; protect=protéger; prepare=préparer;
  invite=inviter; notice=remarquer; suggest=proposer; solve=résoudre; receive=recevoir; succeed=réussir; fail=échouer;
  continue=continuer; change=changer; collect=ramasser; breathe=respirer; promise=promettre; guess=deviner;
- discover=découvrir`,
+ discover=découvrir;
+ look=regarder; say=dire; do=faire; cut=couper; clean up=nettoyer; hit=frapper; look for=chercher; come back=revenir;
+ go out=sortir; enter=entrer; turn on=allumer; turn off=éteindre; call=appeler; smile=sourire; whisper=chuchoter; fix=réparer;
+ lie down=s'allonger; get up=se lever; travel=voyager; move=bouger; pour=verser; borrow=emprunter; spend=dépenser; save=économiser;
+ pay=payer; check=vérifier; follow=suivre; lead=mener; arrive=arriver; leave=partir; happen=se passer; become=devenir;
+ worry=s'inquiéter; obey=obéir; rest=se reposer; shake=secouer; bake=cuire au four; join=rejoindre; explore=explorer; recognize=reconnaître;
+ achieve=atteindre; require=exiger; influence=influencer; persuade=persuader; encourage=encourager; criticize=critiquer; admit=admettre; deny=nier;
+ reveal=révéler; predict=prédire; establish=fonder; manage=gérer; develop=développer; respond=répondre; hesitate=hésiter; struggle=lutter;
+ adapt=s'adapter; insist=insister; avoid=éviter; pretend=faire semblant`,
 adjectives: `big=grand; small=petit; happy=heureux; sad=triste; good=bon; bad=mauvais; new=nouveau; old=vieux; tall=haut; long=long;
  fast=rapide; slow=lent; beautiful=beau; short=court; clean=propre; dirty=sale; easy=facile; difficult=difficile; strong=fort;
  weak=faible; full=plein; empty=vide; heavy=lourd; soft=doux; hungry=affamé; tired=fatigué; nice=sympa; funny=drôle; young=jeune;
@@ -244,7 +366,15 @@ adjectives: `big=grand; small=petit; happy=heureux; sad=triste; good=bon; bad=ma
  generous=généreux; selfish=égoïste; patient=patient; curious=curieux; jealous=jaloux; embarrassed=gêné; nervous=nerveux;
  confident=sûr de soi; calm=calme; serious=sérieux; huge=énorme; tiny=minuscule; useful=utile; possible=possible;
  impossible=impossible; necessary=nécessaire; important=important; delicious=délicieux; awful=affreux; wonderful=merveilleux;
- fresh=frais; crowded=bondé`
+ fresh=frais; crowded=bondé;
+ ugly=laid; round=rond; closed=fermé; broken=cassé; lucky=chanceux; silly=bête; best=le meilleur; real=vrai;
+ ready=prêt; alive=vivant; naughty=coquin; favorite=préféré; awake=réveillé; lost=perdu; fun=amusant; sticky=collant;
+ scary=effrayant; spicy=épicé; salty=salé; crazy=fou; bitter=amer; exciting=passionnant; simple=simple; complicated=compliqué;
+ popular=populaire; friendly=amical; shy=timide; worried=inquiet; disappointed=déçu; grateful=reconnaissant; fair=juste; unfair=injuste;
+ rude=impoli; cheap=bon marché; expensive=cher; flat=plat; hidden=caché; rare=rare; common=courant; clumsy=maladroit;
+ ambitious=ambitieux; responsible=responsable; reliable=fiable; creative=créatif; flexible=flexible; stubborn=têtu; modest=modeste; arrogant=arrogant;
+ sensitive=sensible; mature=mûr; obvious=évident; efficient=efficace; essential=essentiel; enormous=gigantesque; fragile=fragile; valuable=précieux;
+ optimistic=optimiste; pessimistic=pessimiste; mysterious=mystérieux; unique=unique`
 };
 BANK.near.fr = [
  ["les pâtes","la pâte"],["la noix de coco","les noix"],["la paire","pair"],["l'anniversaire","l'anniversaire de mariage"],
@@ -252,5 +382,6 @@ BANK.near.fr = [
  ["le professeur","le professeur d'université"],["la chemise","la chemise de nuit"],["les lunettes","les lunettes de soleil"],
  ["le sweat à capuche","la capuche","le sweat-shirt"],["la fille","la fillette"],["le jeune marié","la jeune mariée","marié"],
  ["le nom","le nom de famille"],["la tempête","la tempête de sable"],["la saison","la saison des pluies"],["la voiture","la voiture électrique","la voiture de police"],
- ["plus","davantage"],["doux","sucré"],["le chef","le cuisinier"]
+ ["plus","davantage"],["doux","sucré"],["le chef","le cuisinier"],
+ ["sentir","se sentir"],["le professeur","le professeur principal"],["bon","bon marché"]
 ];

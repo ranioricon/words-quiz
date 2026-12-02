@@ -15,7 +15,15 @@ food: `apple=la manzana; banana=el plátano; bread=el pan; milk=la leche; egg=el
  avocado=el aguacate; pomegranate=la granada; fig=el higo; apricot=el albaricoque; mango=el mango; coconut=el coco; nuts=las nueces;
  almond=la almendra; peanut=el cacahuete; vinegar=el vinagre; oil=el aceite; sauce=la salsa; spices=las especias; recipe=la receta;
  meal=la comida; steak=el filete; sausage=la salchicha; pickle=el pepinillo; dough=la masa; cinnamon=la canela; lentils=las lentejas;
- beans=las judías; chickpeas=los garbanzos`,
+ beans=las judías; chickpeas=los garbanzos;
+ french fries=las patatas fritas; chips=las patatas chips; hot dog=el perrito caliente; lemonade=la limonada; toast=la tostada; melon=el melón; kiwi=el kiwi; pita=el pan de pita;
+ falafel=el falafel; omelet=la tortilla; hot chocolate=el chocolate caliente; soda=el refresco; lollipop=la piruleta; gum=el chicle; popsicle=el polo; donut=el dónut;
+ cupcake=la magdalena; food=los alimentos; spaghetti=los espaguetis; ketchup=el kétchup; peanut butter=la mantequilla de cacahuete; noodles=los fideos; waffle=el gofre; tangerine=la mandarina;
+ sushi=el sushi; blueberry=el arándano; raspberry=la frambuesa; pumpkin=la calabaza; cream=la nata; tuna=el atún; salmon=el salmón; pie=la tarta;
+ cracker=la galleta salada; grapefruit=el pomelo; vanilla=la vainilla; parsley=el perejil; mint=la menta; milkshake=el batido; meatballs=las albóndigas; shawarma=el shawarma;
+ sweet potato=el boniato; beet=la remolacha; radish=el rábano; celery=el apio; lime=la lima; stew=el guiso; ginger=el jengibre; cumin=el comino;
+ sesame=el sésamo; tahini=la tahina; sunflower seeds=las pipas; oatmeal=la avena; leek=el puerro; artichoke=la alcachofa; ingredients=los ingredientes; vegetarian=vegetariano;
+ fry=freír; boil=hervir`,
 clothes: `shirt=la camisa; pants=los pantalones; dress=el vestido; shoes=los zapatos; hat=el sombrero; socks=los calcetines; coat=el abrigo;
  skirt=la falda; pajamas=el pijama; boots=las botas; glasses=las gafas; gloves=los guantes; scarf=la bufanda; sweater=el jersey;
  jeans=los vaqueros; belt=el cinturón; sandals=las sandalias; slippers=las pantuflas; swimsuit=el bañador; shorts=los pantalones cortos;
@@ -30,7 +38,15 @@ clothes: `shirt=la camisa; pants=los pantalones; dress=el vestido; shoes=los zap
  pattern=el estampado; tailor=el sastre; outfit=el conjunto; wardrobe=el armario ropero; accessories=los accesorios; brooch=el broche;
  sweatshirt=la sudadera; cardigan=la chaqueta de punto; blazer=la americana; poncho=el poncho; beanie=el gorro; flip-flops=las chanclas;
  loose=suelto; tight=ajustado; comfortable=cómodo; elegant=elegante; dressing room=el probador; mask=la máscara; embroidery=el bordado;
- fold=doblar; try on=probarse; waterproof=impermeable`,
+ fold=doblar; try on=probarse; waterproof=impermeable;
+ underwear=la ropa interior; tank top=la camiseta de tirantes; mittens=las manoplas; diaper=el pañal; ribbon=la cinta; bow tie=la pajarita; handbag=el bolso de mano; sweatpants=el pantalón de chándal;
+ get dressed=vestirse; take off=quitarse; comb=el peine; hair tie=la goma del pelo; cape=la capa; bib=el babero; sun hat=el sombrero de sol; hairbrush=el cepillo del pelo;
+ tutu=el tutú; headband=la diadema; change clothes=cambiarse de ropa; earmuffs=las orejeras; wedding dress=el vestido de novia; bikini=el biquini; wig=la peluca; button up=abrochar;
+ sew=coser; knot=el nudo; handkerchief=el pañuelo; size=la talla; short sleeves=las mangas cortas; fleece=el forro polar; label=la etiqueta; sale=las rebajas;
+ shopping=las compras; stain=la mancha; dryer=la secadora; clothespin=la pinza de la ropa; down jacket=el plumífero; swimming cap=el gorro de baño; goggles=las gafas de natación; price=el precio;
+ turtleneck=el jersey de cuello alto; keffiyeh=la kufiya; galabiya=la chilaba; belt buckle=la hebilla; knit=tejer; fit=quedar bien; lace=el encaje; velvet=el terciopelo;
+ linen=el lino; denim=la tela vaquera; sequins=las lentejuelas; hem=el dobladillo; seam=la costura; safety pin=el imperdible; measuring tape=la cinta métrica; second-hand=de segunda mano;
+ wrinkled=arrugado; sleeveless=sin mangas; casual=informal; stylish=a la moda`,
 animals: `dog=el perro; cat=el gato; fish=el pez; bird=el pájaro; horse=el caballo; cow=la vaca; sheep=la oveja; lion=el león; monkey=el mono;
  elephant=el elefante; duck=el pato; rabbit=el conejo; mouse=el ratón; bear=el oso; tiger=el tigre; giraffe=la jirafa; zebra=la cebra;
  snake=la serpiente; frog=la rana; pig=el cerdo; goat=la cabra; donkey=el burro; turtle=la tortuga; butterfly=la mariposa; bee=la abeja;
@@ -44,7 +60,14 @@ animals: `dog=el perro; cat=el gato; fish=el pez; bird=el pájaro; horse=el caba
  raccoon=el mapache; skunk=la mofeta; otter=la nutria; lizard=el lagarto; chameleon=el camaleón; scorpion=el escorpión;
  beetle=el escarabajo; grasshopper=el saltamontes; caterpillar=la oruga; seahorse=el caballito de mar; shrimp=la gamba;
  polar bear=el oso polar; reindeer=el reno; hyena=la hiena; porcupine=el puercoespín; feather=la pluma; tail=la cola; beak=el pico;
- lobster=la langosta; tadpole=el renacuajo; mole=el topo; llama=la llama`,
+ lobster=la langosta; tadpole=el renacuajo; mole=el topo; llama=la llama;
+ fur=el pelaje; chick=el pollito; starfish=la estrella de mar; dinosaur=el dinosaurio; eagle=el águila; crow=el cuervo; hamster=el hámster; goldfish=el pez de colores;
+ zoo=el zoológico; animal=el animal; wing=el ala; bug=el insecto; cage=la jaula; paw=la pata; duckling=el patito; pet store=la tienda de animales;
+ farm=la granja; guinea pig=el conejillo de Indias; rat=la rata; fish tank=el acuario; cub=el cachorro de león; lioness=la leona; sparrow=el gorrión; seagull=la gaviota;
+ stork=la cigüeña; wasp=la avispa; cockroach=la cucaracha; claw=la garra; spider web=la telaraña; walrus=la morsa; feed=dar de comer; bite=morder;
+ crawl=arrastrarse; toad=el sapo; beehive=la colmena; doghouse=la caseta del perro; hunt=cazar; roar=rugir; chimpanzee=el chimpancé; jaguar=el jaguar;
+ mammal=el mamífero; reptile=el reptil; amphibian=el anfibio; predator=el depredador; prey=la presa; herd=el rebaño; fin=la aleta; mane=la melena;
+ hoof=la pezuña; cocoon=el capullo; dragonfly=la libélula; firefly=la luciérnaga; wild boar=el jabalí; buffalo=el búfalo; squid=el calamar; migrate=migrar`,
 colors: `red=rojo; blue=azul; green=verde; yellow=amarillo; black=negro; white=blanco; orange=naranja; pink=rosa; purple=morado; brown=marrón;
  gray=gris; light blue=azul claro; golden=dorado; silver=plateado; color=el color; colorful=colorido; dark=oscuro; light=claro;
  dark blue=azul oscuro; light green=verde claro; dark green=verde oscuro; beige=beis; turquoise=turquesa; bright=vivo; pale=pálido;
@@ -53,7 +76,10 @@ colors: `red=rojo; blue=azul; green=verde; yellow=amarillo; black=negro; white=b
  brush=el pincel; crayons=las ceras; marker=el rotulador; mix=mezclar; palette=la paleta; lavender=lavanda; scarlet=escarlata;
  emerald=esmeralda; ivory=marfil; khaki=caqui; mustard=mostaza; magenta=magenta; copper=el cobre; bronze=el bronce;
  multicolored=multicolor; contrast=el contraste; vivid=intenso; opaque=opaco; matte=mate; sparkly=reluciente;
- camouflage=el camuflaje; ink=la tinta; watercolors=las acuarelas; spectrum=el espectro`,
+ camouflage=el camuflaje; ink=la tinta; watercolors=las acuarelas; spectrum=el espectro;
+ dark red=rojo oscuro; light brown=marrón claro; dark brown=marrón oscuro; light pink=rosa claro; dark gray=gris oscuro; light gray=gris claro; black and white=blanco y negro; coral=coral;
+ mint green=verde menta; lime green=verde lima; dark purple=morado oscuro; light purple=morado claro; sky blue=azul cielo; colorless=incoloro; indigo=índigo; amber=ámbar;
+ cyan=cian; metallic=metalizado; pastel=pastel; rust=óxido`,
 numbers: `zero=cero; one=uno; two=dos; three=tres; four=cuatro; five=cinco; six=seis; seven=siete; eight=ocho; nine=nueve; ten=diez;
  eleven=once; twelve=doce; thirteen=trece; fourteen=catorce; fifteen=quince; sixteen=dieciséis; seventeen=diecisiete;
  eighteen=dieciocho; nineteen=diecinueve; twenty=veinte; thirty=treinta; forty=cuarenta; fifty=cincuenta; sixty=sesenta;
@@ -66,7 +92,15 @@ numbers: `zero=cero; one=uno; two=dos; three=tres; four=cuatro; five=cinco; six=
  equation=la ecuación; calculate=calcular; estimate=estimar; amount=la cantidad; infinity=el infinito; negative=negativo;
  positive=positivo; decimal=decimal; remainder=el resto; measure=medir; approximately=aproximadamente; exactly=exactamente;
  maximum=el máximo; minimum=el mínimo; result=el resultado; times table=la tabla de multiplicar; sum=la suma; difference=la diferencia;
- thirty-three=treinta y tres; seventy-five=setenta y cinco; ninety-nine=noventa y nueve`,
+ thirty-three=treinta y tres; seventy-five=setenta y cinco; ninety-nine=noventa y nueve;
+ twenty-one=veintiuno; twenty-two=veintidós; twenty-three=veintitrés; twenty-four=veinticuatro; thirty-five=treinta y cinco; forty-four=cuarenta y cuatro; forty-eight=cuarenta y ocho; fifty-five=cincuenta y cinco;
+ sixty-three=sesenta y tres; sixty-six=sesenta y seis; seventy-seven=setenta y siete; eighty-eight=ochenta y ocho; ninety-five=noventa y cinco; two hundred=doscientos; five hundred=quinientos; how many=cuántos;
+ all=todo; nothing=nada; next=siguiente; both=ambos; three hundred=trescientos; two thousand=dos mil; ten thousand=diez mil; one hundred thousand=cien mil;
+ one third=un tercio; three quarters=tres cuartos; greater than=mayor que; less than=menor que; addition=la adición; subtraction=la resta; multiplication=la multiplicación; division=la división;
+ triple=el triple; kilogram=el kilogramo; meter=el metro; centimeter=el centímetro; kilometer=el kilómetro; liter=el litro; gram=el gramo; weight=el peso;
+ ratio=la proporción; probability=la probabilidad; statistics=la estadística; graph=el gráfico; angle=el ángulo; square root=la raíz cuadrada; prime number=el número primo; multiple=el múltiplo;
+ divisible=divisible; round off=redondear; variable=la variable; formula=la fórmula; solution=la solución; area=el área; perimeter=el perímetro; diameter=el diámetro;
+ countless=incontable; unit=la unidad; tens=las decenas; trillion=el billón`,
 family: `mother=la madre; father=el padre; brother=el hermano; sister=la hermana; baby=el bebé; grandmother=la abuela; grandfather=el abuelo;
  family=la familia; boy=el niño; girl=la niña; friend=el amigo; son=el hijo; daughter=la hija; parents=los padres; uncle=el tío;
  aunt=la tía; children=los niños; man=el hombre; woman=la mujer; people=la gente; name=el nombre; age=la edad;
@@ -81,7 +115,15 @@ family: `mother=la madre; father=el padre; brother=el hermano; sister=la hermana
  respect=el respeto; argue=discutir; apologize=pedir perdón; forgive=perdonar; support=el apoyo; independent=independiente;
  toddler=el niño pequeño; grandparents=los abuelos; great-grandmother=la bisabuela; anniversary=el aniversario;
  honeymoon=la luna de miel; engaged=prometido; similar=parecido; childhood=la infancia; memories=los recuerdos;
- reunion=la reunión familiar; chores=las tareas domésticas; proud=orgulloso; elderly=los ancianos; caring=cariñoso`,
+ reunion=la reunión familiar; chores=las tareas domésticas; proud=orgulloso; elderly=los ancianos; caring=cariñoso;
+ king=el rey; queen=la reina; prince=el príncipe; princess=la princesa; good morning=buenos días; good night=buenas noches; hello=hola; goodbye=adiós;
+ thank you=gracias; please=por favor; sorry=perdón; candles=las velas; balloon=el globo; picnic=el picnic; surprise=la sorpresa; happy birthday=feliz cumpleaños;
+ photo=la foto; everyone=todo el mundo; alone=solo; invitation=la invitación; friendship=la amistad; fight=la pelea; hobby=el pasatiempo; manners=los modales;
+ secret=el secreto; joke=el chiste; advice=el consejo; permission=el permiso; pocket money=la paga; stranger=el desconocido; classmate=el compañero de clase; wish=el deseo;
+ congratulations=enhorabuena; welcome=bienvenido; good luck=buena suerte; pregnant=embarazada; baby carriage=el carrito de bebé; crib=la cuna; pacifier=el chupete; lullaby=la nana;
+ stepmother=la madrastra; stepfather=el padrastro; brother-in-law=el cuñado; orphan=el huérfano; widow=la viuda; loyalty=la lealtad; empathy=la empatía; jealousy=los celos;
+ upbringing=la crianza; community=la comunidad; neighborhood=el barrio; conflict=el conflicto; compromise=el acuerdo; gratitude=la gratitud; privacy=la privacidad; patience=la paciencia;
+ adolescence=la adolescencia; old age=la vejez; personality=la personalidad; ceremony=la ceremonia`,
 body: `head=la cabeza; eye=el ojo; ear=la oreja; nose=la nariz; mouth=la boca; hand=la mano; leg=la pierna; hair=el pelo; face=la cara;
  tooth=el diente; finger=el dedo; foot=el pie; arm=el brazo; back=la espalda; neck=el cuello; knee=la rodilla; shoulder=el hombro;
  tongue=la lengua; lips=los labios; stomach=la barriga; heart=el corazón; body=el cuerpo; toe=el dedo del pie; cheek=la mejilla;
@@ -94,7 +136,15 @@ body: `head=la cabeza; eye=el ojo; ear=la oreja; nose=la nariz; mouth=la boca; h
  liver=el hígado; kidney=el riñón; vein=la vena; nerve=el nervio; joint=la articulación; pulse=el pulso; digestion=la digestión;
  senses=los sentidos; sight=la vista; hearing=el oído; taste=el gusto; touch=el tacto; organ=el órgano; allergy=la alergia;
  injury=la lesión; wound=la herida; bruise=el moratón; scar=la cicatriz; freckles=las pecas; dimple=el hoyuelo; nostril=la fosa nasal;
- gums=las encías; jaw=la mandíbula; waist=la cintura; posture=la postura; sneeze=el estornudo`,
+ gums=las encías; jaw=la mandíbula; waist=la cintura; posture=la postura; sneeze=el estornudo;
+ hurt=doler; brush teeth=cepillarse los dientes; hospital=el hospital; nap=la siesta; yawn=bostezar; blink=parpadear; clap=aplaudir; runny nose=los mocos;
+ toothache=el dolor de muelas; tickle=hacer cosquillas; wake up=despertarse; feel=sentirse; smell=oler; haircut=el corte de pelo; baby tooth=el diente de leche; right hand=la mano derecha;
+ left hand=la mano izquierda; sleepy=somnoliento; grow=crecer; shiver=temblar; sore throat=el dolor de garganta; pinky=el meñique; fist=el puño; vaccine=la vacuna;
+ hiccups=el hipo; snore=roncar; scratch=el rasguño; eyelid=el párpado; armpit=la axila; bald=calvo; blond=rubio; curly=rizado;
+ wrinkles=las arrugas; dizzy=el mareo; vomit=vomitar; germs=los gérmenes; first aid=los primeros auxilios; crutches=las muletas; cast=la escayola; itch=picar;
+ intestines=los intestinos; cell=la célula; immune system=el sistema inmunitario; blood pressure=la presión arterial; artery=la arteria; eardrum=el tímpano; collarbone=la clavícula; diagnosis=el diagnóstico;
+ symptom=el síntoma; infection=la infección; virus=el virus; surgery=la operación; recovery=la recuperación; disability=la discapacidad; hygiene=la higiene; nutrition=la nutrición;
+ fracture=la fractura; bleed=sangrar; stethoscope=el estetoscopio; X-ray=la radiografía`,
 home: `house=la casa; door=la puerta; window=la ventana; table=la mesa; chair=la silla; bed=la cama; room=la habitación; kitchen=la cocina;
  TV=la televisión; phone=el teléfono; cup=la taza; clock=el reloj; lamp=la lámpara; bathroom=el baño; bedroom=el dormitorio;
  living room=el salón; sofa=el sofá; plate=el plato; spoon=la cuchara; fork=el tenedor; knife=el cuchillo; shower=la ducha;
@@ -108,7 +158,15 @@ home: `house=la casa; door=la puerta; window=la ventana; table=la mesa; chair=la
  basement=el sótano; attic=el desván; hallway=el pasillo; doorbell=el timbre; chimney=la chimenea; apartment=el piso;
  furniture=los muebles; cupboard=el armario de cocina; heater=la estufa; air conditioner=el aire acondicionado; tablecloth=el mantel;
  napkin=la servilleta; mattress=el colchón; bed sheet=la sábana; lock=la cerradura; handle=la manija; decorate=decorar;
- tidy=ordenado; messy=desordenado; dust=el polvo; mop=la fregona; cutting board=la tabla de cortar; blender=la batidora`,
+ tidy=ordenado; messy=desordenado; dust=el polvo; mop=la fregona; cutting board=la tabla de cortar; blender=la batidora;
+ radio=la radio; remote control=el mando a distancia; bunk bed=la litera; teddy bear=el osito de peluche; doll=la muñeca; puzzle=el puzle; toilet paper=el papel higiénico; tissue=el pañuelo de papel;
+ bottle=la botella; jar=el tarro; box=la caja; sponge=la esponja; elevator=el ascensor; gate=la verja; mailbox=el buzón; plant pot=la maceta;
+ vase=el jarrón; laptop=el portátil; shampoo=el champú; hairdryer=el secador de pelo; ladder=la escalera de mano; ironing board=la tabla de planchar; toaster=la tostadora; lid=la tapa;
+ tray=la bandeja; pantry=la despensa; garden hose=la manguera; lawn=el césped; smoke detector=el detector de humo; battery=la pila; flashlight=la linterna; matches=las cerillas;
+ recycling bin=el contenedor de reciclaje; dishes=la vajilla; ladle=el cucharón; cleaning=la limpieza; laundry basket=el cesto de la ropa sucia; freezer=el congelador; corner=el rincón; upstairs=arriba;
+ renovation=la reforma; landlord=el casero; rent=el alquiler; plumbing=la fontanería; electricity=la electricidad; furnished=amueblado; spacious=espacioso; storage room=el trastero;
+ household appliances=los electrodomésticos; doorstep=el umbral; windowsill=el alféizar; chandelier=la araña de luces; wallpaper=el papel pintado; tiles=los azulejos; pipe=la tubería; leak=la fuga;
+ address=la dirección; interior design=el interiorismo; maintenance=el mantenimiento; intercom=el portero automático`,
 school: `school=la escuela; teacher=el profesor; student=el alumno; book=el libro; pen=el bolígrafo; pencil=el lápiz; eraser=la goma;
  ruler=la regla; notebook=el cuaderno; backpack=la mochila; class=la clase; paper=el papel; lesson=la lección; homework=los deberes;
  test=el examen; board=la pizarra; scissors=las tijeras; glue=el pegamento; computer=el ordenador; break=el recreo;
@@ -125,7 +183,15 @@ school: `school=la escuela; teacher=el profesor; student=el alumno; book=el libr
  laboratory=el laboratorio; experiment=el experimento; research=la investigación; knowledge=el conocimiento;
  concentrate=concentrarse; memorize=memorizar; discuss=debatir; graduate=graduarse; university=la universidad;
  high school=el instituto; kindergarten=el jardín de infancia; absent=ausente; counselor=el orientador; semester=el semestre;
- lecture=la conferencia`,
+ lecture=la conferencia;
+ bell=el timbre; alphabet=el abecedario; colored pencils=los lápices de colores; drawing=el dibujo; sticker=la pegatina; tape=la cinta adhesiva; worksheet=la ficha; raise your hand=levantar la mano;
+ school bus=el autobús escolar; globe=el globo terráqueo; spell=deletrear; school year=el curso escolar; teachers' room=la sala de profesores; copy=copiar; color in=colorear; cut out=recortar;
+ line=la línea; exercise=el ejercicio; Arabic=el árabe; French=el francés; Spanish=el español; computer science=la informática; projector=el proyector; printer=la impresora;
+ handwriting=la caligrafía; punctuation=la puntuación; comma=la coma; question mark=el signo de interrogación; capital letter=la mayúscula; translate=traducir; pronounce=pronunciar; underline=subrayar;
+ homeroom teacher=el tutor; attendance=la asistencia; excellent=excelente; atlas=el atlas; poem=el poema; riddle=la adivinanza; reading=la lectura; group work=el trabajo en grupo;
+ curriculum=el plan de estudios; scholarship=la beca; campus=el campus; tuition=la matrícula; evaluate=evaluar; analyze=analizar; hypothesis=la hipótesis; conclusion=la conclusión;
+ theory=la teoría; philosophy=la filosofía; economics=la economía; civics=la educación cívica; matriculation exams=la selectividad; educational=educativo; academic=académico; diligent=aplicado;
+ boarding school=el internado; instructions=las instrucciones; astronomy=la astronomía; psychology=la psicología`,
 weather: `sun=el sol; rain=la lluvia; cloud=la nube; wind=el viento; snow=la nieve; hot=caliente; cold=frío; sky=el cielo; rainbow=el arcoíris;
  umbrella=el paraguas; summer=el verano; winter=el invierno; spring=la primavera; autumn=el otoño; weather=el tiempo; warm=templado;
  cool=fresco; wet=mojado; dry=seco; storm=la tormenta; ice=el hielo; sunny=soleado; rainy=lluvioso; cloudy=nublado;
@@ -141,7 +207,15 @@ weather: `sun=el sol; rain=la lluvia; cloud=la nube; wind=el viento; snow=la nie
  sandstorm=la tormenta de arena; earthquake=el terremoto; avalanche=la avalancha; global warming=el calentamiento global;
  pollution=la contaminación; meteorologist=el meteorólogo; seasonal=estacional; unpredictable=impredecible; extreme=extremo;
  shelter=el refugio; warning=la alerta; visibility=la visibilidad; icicle=el carámbano; rainy season=la estación de lluvias;
- heatstroke=el golpe de calor; frostbite=la congelación; monsoon=el monzón`,
+ heatstroke=el golpe de calor; frostbite=la congelación; monsoon=el monzón;
+ sunscreen=el protector solar; raindrop=la gota de lluvia; kite=la cometa; snowball=la bola de nieve; sled=el trineo; freeze=congelarse; shade=la sombra; sunburn=la quemadura solar;
+ warm clothes=la ropa de abrigo; ice cube=el cubito de hielo; rainy day=el día de lluvia; hot day=el día caluroso; slippery=resbaladizo; muddy=embarrado; splash=salpicar; summer vacation=las vacaciones de verano;
+ beach umbrella=la sombrilla; cold drink=la bebida fría; hot drink=la bebida caliente; sandcastle=el castillo de arena; lightning rod=el pararrayos; downpour=el aguacero; mild=suave; Celsius=Celsius;
+ soaked=empapado; cold wave=la ola de frío; snowplow=la quitanieves; igloo=el iglú; wind direction=la dirección del viento; rainwater=el agua de lluvia; weather vane=la veleta; windmill=el molino de viento;
+ solar energy=la energía solar; wildfire=el incendio forestal; thaw=el deshielo; sun rays=los rayos de sol; heating=la calefacción; weather conditions=las condiciones meteorológicas; dry heat=el calor seco; first rain=la primera lluvia;
+ barometer=el barómetro; air pressure=la presión atmosférica; cold front=el frente frío; climate change=el cambio climático; greenhouse effect=el efecto invernadero; ozone layer=la capa de ozono; UV rays=los rayos UV; tropical=tropical;
+ arctic=ártico; arid=árido; satellite image=la imagen por satélite; meteorology=la meteorología; flash flood=la riada; dehydration=la deshidratación; carbon dioxide=el dióxido de carbono; natural disaster=el desastre natural;
+ evacuation=la evacuación; water cycle=el ciclo del agua; mirage=el espejismo; aurora=la aurora boreal`,
 transport: `car=el coche; bus=el autobús; train=el tren; airplane=el avión; bicycle=la bicicleta; boat=la barca; ship=el barco; truck=el camión;
  taxi=el taxi; motorcycle=la moto; road=la carretera; helicopter=el helicóptero; street=la calle; traffic light=el semáforo;
  ticket=el billete; driver=el conductor; wheel=la rueda; station=la estación; airport=el aeropuerto; scooter=el patinete;
@@ -158,7 +232,15 @@ transport: `car=el coche; bus=el autobús; train=el tren; airplane=el avión; bi
  arrival=la llegada; delay=el retraso; platform=el andén; terminal=la terminal; runway=la pista; takeoff=el despegue;
  landing=el aterrizaje; cargo=la carga; ferry=el ferri; yacht=el yate; canoe=la canoa; anchor=el ancla;
  speed limit=el límite de velocidad; navigation=la navegación; electric car=el coche eléctrico; carriage=el carruaje;
- cable car=el teleférico; overtake=adelantar; one-way street=la calle de sentido único`,
+ cable car=el teleférico; overtake=adelantar; one-way street=la calle de sentido único;
+ van=la furgoneta; jeep=el todoterreno; car seat=la silla de coche; bus driver=el conductor de autobús; traffic=el tráfico; tow truck=la grúa; garbage truck=el camión de la basura; minibus=el microbús;
+ stop=parar; turn left=girar a la izquierda; turn right=girar a la derecha; back seat=el asiento trasero; bike path=el carril bici; pedal=el pedal; car wash=el lavado de coches; train tracks=las vías del tren;
+ speed bump=el badén; double-decker bus=el autobús de dos pisos; headlights=las luces delanteras; go by foot=ir a pie; boarding pass=la tarjeta de embarque; flight=el vuelo; crew=la tripulación; customs=la aduana;
+ security check=el control de seguridad; rowboat=la barca de remos; life jacket=el chaleco salvavidas; pier=el muelle; lighthouse=el faro; windshield=el parabrisas; license plate=la matrícula; flat tire=el pinchazo;
+ commute=el trayecto diario; rush hour=la hora punta; electric scooter=el patinete eléctrico; route=la ruta; timetable=el horario; conductor=el revisor; wagon=el vagón; locomotive=la locomotora;
+ infrastructure=la infraestructura; public transportation=el transporte público; toll road=la autopista de peaje; lane=el carril; detour=el desvío; collision=la colisión; turbulence=las turbulencias; altitude=la altitud;
+ jet lag=el desfase horario; layover=la escala; itinerary=el itinerario; freight train=el tren de mercancías; high-speed train=el tren de alta velocidad; aviation=la aviación; acceleration=la aceleración; pothole=el bache;
+ traffic ticket=la multa; insurance=el seguro; driving lesson=la clase de conducir; autopilot=el piloto automático`,
 jobs: `doctor=el médico; nurse=la enfermera; police officer=el policía; firefighter=el bombero; farmer=el agricultor; cook=el cocinero;
  baker=el panadero; pilot=el piloto; singer=el cantante; dancer=el bailarín; dentist=el dentista; vet=el veterinario;
  teacher=el profesor; artist=el artista; actor=el actor; writer=el escritor; builder=el albañil; waiter=el camarero;
@@ -175,7 +257,15 @@ jobs: `doctor=el médico; nurse=la enfermera; police officer=el policía; firefi
  economist=el economista; translator=el traductor; volunteer=el voluntario; employer=el empleador; career=la carrera;
  profession=la profesión; unemployed=desempleado; retired=jubilado; colleague=el compañero de trabajo; experience=la experiencia;
  skill=la habilidad; factory=la fábrica; business=el negocio; customer=el cliente; meeting=la reunión; shift=el turno;
- promotion=el ascenso; entrepreneur=el emprendedor; paramedic=el paramédico; editor=el editor; producer=el productor`,
+ promotion=el ascenso; entrepreneur=el emprendedor; paramedic=el paramédico; editor=el editor; producer=el productor;
+ chef=el chef; zookeeper=el cuidador del zoo; magician=el mago; ice cream seller=el heladero; work=trabajar; cleaner=el limpiador; police station=la comisaría; fire station=el parque de bomberos;
+ tools=las herramientas; hammer=el martillo; screwdriver=el destornillador; butcher=el carnicero; grocer=el verdulero; cowboy=el vaquero; shepherd=el pastor; robot=el robot;
+ sailor=el marinero; taxi driver=el taxista; clinic=la clínica; bank=el banco; receptionist=el recepcionista; model=el modelo; poet=el poeta; composer=el compositor;
+ illustrator=el ilustrador; social worker=el trabajador social; kindergarten teacher=la maestra de infantil; miner=el minero; beekeeper=el apicultor; delivery person=el repartidor; news anchor=el presentador; chemist=el químico;
+ biologist=el biólogo; archaeologist=el arqueólogo; work hours=el horario laboral; earn=ganar; hire=contratar; workshop=el taller; travel agent=el agente de viajes; florist=el florista;
+ real estate agent=el agente inmobiliario; diplomat=el diplomático; minister=el ministro; consultant=el consultor; investor=el inversor; startup=la empresa emergente; pediatrician=el pediatra; physiotherapist=el fisioterapeuta;
+ freelancer=el autónomo; strike=la huelga; resign=dimitir; pension=la pensión; qualifications=la cualificación; resume=el currículum; contract=el contrato; negotiate=negociar;
+ workplace=el lugar de trabajo; industry=la industria; headquarters=la sede; overtime=las horas extra`,
 nature: `tree=el árbol; flower=la flor; sea=el mar; river=el río; mountain=la montaña; moon=la luna; star=la estrella; grass=la hierba;
  leaf=la hoja; forest=el bosque; beach=la playa; sand=la arena; stone=la piedra; lake=el lago; island=la isla; fire=el fuego;
  air=el aire; plant=la planta; wave=la ola; mud=el barro; hill=la colina; desert=el desierto; cave=la cueva; seed=la semilla;
@@ -189,7 +279,15 @@ nature: `tree=el árbol; flower=la flor; sea=el mar; river=el río; mountain=la 
  ecosystem=el ecosistema; habitat=el hábitat; erosion=la erosión; fossil=el fósil; mineral=el mineral; crystal=el cristal;
  lava=la lava; crater=el cráter; dune=la duna; tide=la marea; conservation=la conservación de la naturaleza;
  endangered=en peligro de extinción; extinct=extinto; oxygen=el oxígeno; gravity=la gravedad; orbit=la órbita; meteor=el meteoro;
- moss=el musgo; harvest=la cosecha; landscape=el paisaje; summit=la cima`,
+ moss=el musgo; harvest=la cosecha; landscape=el paisaje; summit=la cima;
+ rose=la rosa; sunflower=el girasol; tulip=el tulipán; palm tree=la palmera; pine tree=el pino; pond=el estanque; rock=la roca; stick=el palo;
+ full moon=la luna llena; shooting star=la estrella fugaz; campfire=la hoguera; tent=la tienda de campaña; camping=la acampada; pinecone=la piña; daisy=la margarita; plant a tree=plantar un árbol;
+ water the plants=regar las plantas; pick flowers=recoger flores; anthill=el hormiguero; pebble=el guijarro; north=el norte; south=el sur; east=el este; west=el oeste;
+ oak tree=el roble; canyon=el cañón; swamp=el pantano; coast=la costa; bay=la bahía; riverbank=la orilla; North Pole=el Polo Norte; vine=la vid;
+ olive tree=el olivo; wheat=el trigo; weed=la mala hierba; natural=natural; solar system=el sistema solar; Mars=Marte; telescope=el telescopio; satellite=el satélite;
+ constellation=la constelación; photosynthesis=la fotosíntesis; pollen=el polen; nectar=el néctar; biodiversity=la biodiversidad; renewable energy=la energía renovable; deforestation=la deforestación; nature reserve=la reserva natural;
+ species=las especies; fertile=fértil; irrigation=el riego; evolution=la evolución; hemisphere=el hemisferio; latitude=la latitud; archipelago=el archipiélago; black hole=el agujero negro;
+ asteroid=el asteroide; food chain=la cadena alimentaria; sustainable=sostenible; wildlife=la fauna`,
 sports: `ball=la pelota; soccer=el fútbol; basketball=el baloncesto; tennis=el tenis; swimming=la natación; running=correr; game=el juego;
  team=el equipo; player=el jugador; goal=el gol; sport=el deporte; pool=la piscina; win=ganar; lose=perder; race=la carrera;
  prize=el premio; medal=la medalla; coach=el entrenador; volleyball=el voleibol; baseball=el béisbol; kick=dar una patada;
@@ -205,7 +303,15 @@ sports: `ball=la pelota; soccer=el fútbol; basketball=el baloncesto; tennis=el 
  fitness=la forma física; endurance=la resistencia; sprint=el esprint; javelin=la jabalina; high jump=el salto de altura;
  long jump=el salto de longitud; hurdles=las vallas; weightlifting=la halterofilia; rowing=el remo; horse riding=la equitación;
  badminton=el bádminton; rugby=el rugby; snowboarding=el snowboard; trampoline=la cama elástica; scoreboard=el marcador;
- substitute=el suplente`,
+ substitute=el suplente;
+ jump rope=la comba; hide and seek=el escondite; tag=el pillapilla; swing=el columpio; slide=el tobogán; sandbox=el arenero; bowling=los bolos; dodgeball=el balón prisionero;
+ marbles=las canicas; frisbee=el disco volador; fans=los hinchas; ballet=el ballet; yoga=el yoga; push-ups=las flexiones; sit-ups=los abdominales; sports day=el día del deporte;
+ first place=el primer puesto; second place=el segundo puesto; jogging=el footing; bounce=botar; fencing=la esgrima; archery=el tiro con arco; pole vault=el salto con pértiga; handball=el balonmano;
+ kayak=el kayak; relay race=la carrera de relevos; warm-up=el calentamiento; offside=el fuera de juego; free kick=el tiro libre; dribble=regatear; pass=pasar el balón; score a goal=marcar un gol;
+ tie game=el empate; final=la final; semifinal=la semifinal; lap=la vuelta; finish line=la línea de meta; bench=el banquillo; martial arts=las artes marciales; sportswear=la ropa deportiva;
+ sportsmanship=la deportividad; doping=el dopaje; disqualify=descalificar; qualify=clasificarse; agility=la agilidad; flexibility=la flexibilidad; coordination=la coordinación; tactics=la táctica;
+ amateur=aficionado; professional=profesional; sponsor=el patrocinador; transfer=el traspaso; ranking=la clasificación; personal record=la marca personal; extra time=la prórroga; Paralympics=los Juegos Paralímpicos;
+ arena=el pabellón; fitness trainer=el entrenador personal; dumbbell=la mancuerna; treadmill=la cinta de correr`,
 time: `day=el día; night=la noche; morning=la mañana; today=hoy; tomorrow=mañana; yesterday=ayer; week=la semana; month=el mes; year=el año;
  Sunday=domingo; Monday=lunes; Tuesday=martes; Wednesday=miércoles; Thursday=jueves; Friday=viernes; Saturday=sábado;
  evening=el anochecer; hour=la hora; minute=el minuto; weekend=el fin de semana; now=ahora; later=más tarde; time=el tiempo;
@@ -220,7 +326,15 @@ time: `day=el día; night=la noche; morning=la mañana; today=hoy; tomorrow=mañ
  recently=recientemente; immediately=inmediatamente; rarely=rara vez; previous=anterior; leap year=el año bisiesto;
  time zone=el huso horario; stopwatch=el cronómetro; alarm clock=el despertador; dawn=el alba; dusk=el crepúsculo;
  postpone=aplazar; in advance=con antelación; on time=a tiempo; duration=la duración; ancient=antiguo; modern=moderno;
- monthly=mensual`,
+ monthly=mensual;
+ this week=esta semana; next year=el año que viene; last week=la semana pasada; tonight=esta noche; this morning=esta mañana; every day=todos los días; all day=todo el día; quarter of an hour=un cuarto de hora;
+ lunchtime=la hora de comer; bedtime=la hora de dormir; one o'clock=la una; what time is it=qué hora es; last day=el último día; New Year=el Año Nuevo; until=hasta; again=otra vez;
+ then=luego; hurry=darse prisa; day off=el día libre; school day=el día de colegio; half past=y media; quarter past=y cuarto; quarter to=menos cuarto; since=desde;
+ during=durante; already=ya; a long time=mucho tiempo; hourglass=el reloj de arena; sundial=el reloj de sol; nowadays=hoy en día; the next day=al día siguiente; weekday=el día laborable;
+ date of birth=la fecha de nacimiento; how long=cuánto tiempo; forever=para siempre; at first=al principio; tomorrow morning=mañana por la mañana; early morning=de madrugada; late at night=a altas horas de la noche; in a while=dentro de un rato;
+ chronological=cronológico; simultaneously=simultáneamente; occasionally=de vez en cuando; timeline=la línea de tiempo; eternity=la eternidad; sooner or later=tarde o temprano; outdated=anticuado; up to date=actualizado;
+ prehistoric=prehistórico; Middle Ages=la Edad Media; contemporary=contemporáneo; routine=la rutina; procrastinate=procrastinar; overdue=atrasado; expire=caducar; time management=la gestión del tiempo;
+ daylight saving time=el horario de verano; lifetime=toda la vida; interval=el intervalo; countdown=la cuenta atrás`,
 verbs: `eat=comer; drink=beber; sleep=dormir; run=correr; walk=caminar; jump=saltar; swim=nadar; play=jugar; read=leer; write=escribir;
  sing=cantar; see=ver; open=abrir; close=cerrar; dance=bailar; hear=oír; speak=hablar; sit=sentarse; stand=estar de pie;
  come=venir; give=dar; take=tomar; buy=comprar; cook=cocinar; wash=lavar; help=ayudar; love=amar; draw=dibujar; laugh=reír;
@@ -232,7 +346,15 @@ verbs: `eat=comer; drink=beber; sleep=dormir; run=correr; walk=caminar; jump=sal
  improve=mejorar; imagine=imaginar; believe=creer; understand=entender; allow=permitir; refuse=negarse;
  agree=estar de acuerdo; complain=quejarse; lend=prestar; protect=proteger; prepare=preparar; invite=invitar; notice=notar;
  suggest=sugerir; solve=resolver; receive=recibir; succeed=tener éxito; fail=fracasar; continue=continuar; change=cambiar;
- collect=recoger; breathe=respirar; promise=prometer; guess=adivinar; discover=descubrir`,
+ collect=recoger; breathe=respirar; promise=prometer; guess=adivinar; discover=descubrir;
+ look=mirar; say=decir; do=hacer; cut=cortar; clean up=limpiar; hit=golpear; look for=buscar; come back=volver;
+ go out=salir; enter=entrar; turn on=encender; turn off=apagar; call=llamar; smile=sonreír; whisper=susurrar; fix=arreglar;
+ lie down=tumbarse; get up=levantarse; travel=viajar; move=moverse; pour=verter; borrow=tomar prestado; spend=gastar; save=ahorrar;
+ pay=pagar; check=comprobar; follow=seguir; lead=guiar; arrive=llegar; leave=irse; happen=suceder; become=convertirse;
+ worry=preocuparse; obey=obedecer; rest=descansar; shake=sacudir; bake=hornear; join=unirse; explore=explorar; recognize=reconocer;
+ achieve=lograr; require=requerir; influence=influir; persuade=convencer; encourage=animar; criticize=criticar; admit=admitir; deny=negar;
+ reveal=revelar; predict=predecir; establish=fundar; manage=gestionar; develop=desarrollar; respond=responder; hesitate=dudar; struggle=luchar;
+ adapt=adaptarse; insist=insistir; avoid=evitar; pretend=fingir`,
 adjectives: `big=grande; small=pequeño; happy=feliz; sad=triste; good=bueno; bad=malo; new=nuevo; old=viejo; tall=alto; long=largo;
  fast=rápido; slow=lento; beautiful=bonito; short=bajo, corto; clean=limpio; dirty=sucio; easy=fácil; difficult=difícil;
  strong=fuerte; weak=débil; full=lleno; empty=vacío; heavy=pesado; soft=blando; hungry=hambriento; tired=cansado; nice=simpático;
@@ -244,7 +366,15 @@ adjectives: `big=grande; small=pequeño; happy=feliz; sad=triste; good=bueno; ba
  smooth=liso; rough=áspero; honest=honrado; generous=generoso; selfish=egoísta; patient=paciente; curious=curioso;
  jealous=celoso; embarrassed=avergonzado; nervous=nervioso; confident=seguro de sí mismo; calm=tranquilo; serious=serio;
  huge=enorme; tiny=diminuto; useful=útil; possible=posible; impossible=imposible; necessary=necesario; important=importante;
- delicious=delicioso; awful=horrible; wonderful=maravilloso; fresh=fresco; crowded=abarrotado`
+ delicious=delicioso; awful=horrible; wonderful=maravilloso; fresh=fresco; crowded=abarrotado;
+ ugly=feo; round=redondo; closed=cerrado; broken=roto; lucky=afortunado; silly=tonto; best=el mejor; real=real;
+ ready=preparado; alive=vivo; naughty=travieso; favorite=favorito; awake=despierto; lost=perdido; fun=divertido; sticky=pegajoso;
+ scary=aterrador; spicy=picante; salty=salado; crazy=loco; bitter=amargo; exciting=emocionante; simple=sencillo; complicated=complicado;
+ popular=popular; friendly=amistoso; shy=tímido; worried=preocupado; disappointed=decepcionado; grateful=agradecido; fair=justo; unfair=injusto;
+ rude=maleducado; cheap=barato; expensive=caro; flat=plano; hidden=escondido; rare=poco común; common=común; clumsy=torpe;
+ ambitious=ambicioso; responsible=responsable; reliable=fiable; creative=creativo; flexible=flexible; stubborn=terco; modest=modesto; arrogant=arrogante;
+ sensitive=sensible; mature=maduro; obvious=evidente; efficient=eficiente; essential=esencial; enormous=inmenso; fragile=frágil; valuable=valioso;
+ optimistic=optimista; pessimistic=pesimista; mysterious=misterioso; unique=único`
 };
 BANK.near.es = [
  ["el cubo","el cubo de basura"],["el armario","el armario de cocina"],["el libro","el libro de texto"],["el niño","los niños","el niño pequeño"],
@@ -254,5 +384,6 @@ BANK.near.es = [
  ["el dedo","el dedo del pie"],["el coche","el coche eléctrico","el coche de policía"],["sumar","la suma"],["mil","mil millones"],
  ["el par","número par"],["número par","número impar"],["la sudadera","la sudadera con capucha","la capucha"],["la naturaleza","la conservación de la naturaleza"],
  ["las gafas","las gafas de sol"],["el reloj","el reloj de pulsera"],
- ["más","el signo más"],["tomar","beber"],["rico","delicioso"],["la tarde","el anochecer"],["el piso","el suelo"]
+ ["más","el signo más"],["tomar","beber"],["rico","delicioso"],["la tarde","el anochecer"],["el piso","el suelo"],
+ ["la escalera","la escalera de mano"]
 ];
