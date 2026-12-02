@@ -1,4 +1,5 @@
-// English Words Quiz – ready-made word bank for children.
+// Words Quiz – ready-made word bank for children: the concepts with their English and Hebrew words.
+// The other languages are in words-<code>.js (ar, fr, es), loaded only when chosen; they translate each concept, keyed by its English word.
 // Each category lists its words by level: 1 easy (grades 3–4), 2 medium (grades 5–6), 3 hard (middle school).
 // A level is one text of "english=עברית" pairs separated by ";". American spelling, one simple Hebrew translation, no niqqud.
 // Within a category every English word and every Hebrew translation is unique (checked by a test script).
@@ -7,6 +8,7 @@ const BANK = (() => {
 const cat = (id, he, emoji, ...levels) => ({id, he, emoji, words: levels.flatMap((txt, i) =>
   txt.split(";").map(p => p.trim()).filter(Boolean).map(p => { const [en, h] = p.split("=").map(x => x.trim()); return [en, h, i + 1]; }))});
 return {
+tr: {}, near: {}, // filled by words-ar.js, words-fr.js, words-es.js
 cats: [
 cat("food", "אוכל", "🍎",
 `apple=תפוח; banana=בננה; bread=לחם; milk=חלב; egg=ביצה; water=מים; cake=עוגה; cheese=גבינה; pizza=פיצה; orange=תפוז;

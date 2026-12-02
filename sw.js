@@ -1,6 +1,6 @@
-// English Words Quiz – offline support. Bump V when you upload a new version.
-const V = "words-v4";
-const CORE = ["./", "./index.html", "./words-bank.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+// Words Quiz – offline support. Bump V when you upload a new version.
+const V = "words-v5";
+const CORE = ["./", "./index.html", "./words-bank.js", "./words-ar.js", "./words-fr.js", "./words-es.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const CDN = /^fonts\.(googleapis|gstatic)\.com$/;
 
 self.addEventListener("install", e => {
