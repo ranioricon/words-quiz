@@ -14,7 +14,7 @@ phrases: `hello=مرحبا; hi=أهلا; good morning=صباح الخير; good 
  sweet dreams=أحلاما سعيدة; where are you?=أين أنت؟; I don't understand=لا أفهم;
  can you repeat that?=هل يمكنك أن تعيد ذلك؟; slowly please=ببطء من فضلك; where is the bathroom?=أين الحمام؟;
  how much does it cost?=بكم هذا؟; what time is it?=كم الساعة؟; I agree=أنا موافق; no problem=لا مشكلة; of course=طبعا;
- enjoy your meal=بالهناء والشفاء; have a nice day=نهارك سعيد; happy holiday=عيد سعيد; happy new year=سنة سعيدة;
+ enjoy your meal=بالهناء والشفاء; have a nice day=يومك سعيد; happy holiday=عيد سعيد; happy new year=سنة سعيدة;
  have a nice weekend=عطلة نهاية أسبوع سعيدة; where are you from?=من أين أنت؟; I live in...=أسكن في...;
  I'm from Israel=أنا من إسرائيل; welcome=أهلا وسهلا; congratulations=مبروك; can you help me?=هل يمكنك مساعدتي؟;
  what does it mean?=ماذا يعني هذا؟; how do you say...?=كيف نقول...؟; do you speak English?=هل تتكلم الإنجليزية؟;
