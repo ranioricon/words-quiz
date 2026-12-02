@@ -20,7 +20,19 @@ cat("phrases", "שיחה יומיומית", "💬",
  I love you=אני אוהב אותך; I like it=אני אוהב את זה; OK=בסדר; come here=בוא הנה; let's go=בוא נלך; wait for me=חכה לי;
  good job=כל הכבוד; I don't know=אני לא יודע; I know=אני יודע; me too=גם אני; really?=באמת?;
  do you want to play?=אתה רוצה לשחק?; what is this?=מה זה?; I want water=אני רוצה מים; this is my friend=זה החבר שלי;
- I'm cold=קר לי; I'm hot=חם לי; sweet dreams=חלומות פז; where are you?=איפה אתה?`,
+ I'm cold=קר לי; I'm hot=חם לי; sweet dreams=חלומות פז; where are you?=איפה אתה?;
+ I'm excited=אני מתרגש; I'm scared=אני מפחד; I'm angry=אני כועס; don't worry=אל תדאג; you're right=אתה צודק;
+ it's very beautiful=זה יפה מאוד; you're funny=אתה מצחיק; you can do it=אתה יכול לעשות את זה;
+ what a nice day=איזה יום יפה; it's raining=יורד גשם; I'm late=אני מאחר; I don't feel well=אני מרגיש לא טוב;
+ I have a headache=כואב לי הראש; help!=הצילו!; dinner is ready=הארוחה מוכנה; clean your room=תסדר את החדר;
+ can I watch TV?=אפשר לראות טלוויזיה?; I'm going to sleep=אני הולך לישון; call me=תתקשר אליי; bless you=לבריאות;
+ have a good trip=נסיעה טובה; what do you like to do?=מה אתה אוהב לעשות?; I like to read=אני אוהב לקרוא;
+ I like to play soccer=אני אוהב לשחק כדורגל; what time?=באיזו שעה?; it's cold today=היום קר; it's hot today=היום חם;
+ it's sunny=יש שמש; I'm home=הגעתי הביתה; let's play=בוא נשחק; I'm here=אני כאן; look!=תראה!; listen to me=תקשיב לי;
+ quiet please=שקט בבקשה; where is mom?=איפה אמא?; it's mine=זה שלי; it's yours=זה שלך; I want to go home=אני רוצה הביתה;
+ one more time=עוד פעם; that's not fair=זה לא הוגן; what a surprise=איזו הפתעה; I miss you=אני מתגעגע אליך;
+ be nice=תהיה נחמד; come with me=בוא איתי; sit down please=שב בבקשה; wash your hands=תשטוף ידיים;
+ brush your teeth=תצחצח שיניים; time to go=הגיע הזמן ללכת; are you hungry?=אתה רעב?; it's fun=זה כיף`,
 `I don't understand=אני לא מבין; can you repeat that?=אפשר לחזור על זה?; slowly please=לאט בבקשה;
  where is the bathroom?=איפה השירותים?; how much does it cost?=כמה זה עולה?; what time is it?=מה השעה?; I agree=אני מסכים;
  no problem=אין בעיה; of course=כמובן; enjoy your meal=בתיאבון; have a nice day=יום נעים; happy holiday=חג שמח;
@@ -32,7 +44,22 @@ cat("phrases", "שיחה יומיומית", "💬",
  I don't think so=אני לא חושב; maybe=אולי; it doesn't matter=זה לא משנה; what happened?=מה קרה?; are you OK?=אתה בסדר?;
  I'm lost=הלכתי לאיבוד; I'm sick=אני חולה; it hurts=כואב לי; I'm bored=משעמם לי; I'm ready=אני מוכן; hurry up=מהר;
  be careful=תיזהר; what day is it today?=איזה יום היום?; how was your day?=איך היה היום שלך?; can I come in?=אפשר להיכנס?;
- who is it?=מי זה?; I have a question=יש לי שאלה`,
+ who is it?=מי זה?; I have a question=יש לי שאלה;
+ get well soon=תרגיש טוב; send me a message=שלח לי הודעה; did you see the movie?=ראית את הסרט?;
+ I'm proud of you=אני גאה בך; do you want to come over?=רוצה לבוא אליי?; what are you doing tomorrow?=מה אתה עושה מחר?;
+ let's meet at...=בוא ניפגש ב...; I can't today=אני לא יכול היום; maybe another time=אולי בפעם אחרת;
+ I think that...=אני חושב ש...; I'm not sure=אני לא בטוח; I disagree=אני לא מסכים; you did a great job=עשית עבודה מצוינת;
+ that's a great idea=זה רעיון מצוין; where is the exit?=איפה היציאה?; call the police=תתקשרו למשטרה;
+ I lost my bag=איבדתי את התיק; it's urgent=זה דחוף; I need a doctor=צריך רופא; I'm worried=אני חושש; I'm nervous=אני לחוץ;
+ I'm embarrassed=אני מתבייש; calm down=תירגע; what's your favorite color?=מה הצבע האהוב עליך?;
+ what's your hobby?=מה התחביב שלך?; I play the piano=אני מנגן בפסנתר; let's go to the park=בוא נלך לפארק;
+ the weather is nice=מזג האוויר נעים; it's going to rain=עומד לרדת גשם; what's the weather like?=מה מזג האוויר?;
+ we're going to be late=אנחנו נאחר; what time does it start?=מתי זה מתחיל?; my stomach hurts=כואבת לי הבטן;
+ I have a fever=יש לי חום; fire!=שריפה!; I'm on my way=אני בדרך; I'll be right back=אני תכף חוזר;
+ how is your family?=מה שלום המשפחה?; nice to see you=שמח לראות אותך; say thank you=תגיד תודה;
+ set the table=תערוך את השולחן; turn off the light=תכבה את האור; time for bed=הגיע הזמן לישון;
+ where are my keys?=איפה המפתחות שלי?; I'll text you=אשלח לך הודעה; what's the password?=מה הסיסמה?;
+ merry Christmas=חג מולד שמח; cheers!=לחיים!; welcome back=ברוך שובך; it's my birthday=יש לי יום הולדת`,
 `can I have the bill?=אפשר את החשבון?; a table for two please=שולחן לשניים בבקשה;
  can I see the menu?=אפשר לראות את התפריט?; I would like to order=אני רוצה להזמין;
  I'm allergic to nuts=יש לי אלרגיה לאגוזים; it's delicious=זה טעים מאוד; can I have some water?=אפשר לקבל מים?;
@@ -49,7 +76,30 @@ cat("phrases", "שיחה יומיומית", "💬",
  I forgot my homework=שכחתי את שיעורי הבית; I'm sorry I'm late=אני מצטער שאיחרתי; can you explain again?=אפשר להסביר שוב?;
  what page?=באיזה עמוד?; I finished=סיימתי; can I borrow a pencil?=אפשר לשאול עיפרון?;
  how do you spell it?=איך כותבים את זה?; what's the homework?=מה שיעורי הבית?; thank you for your help=תודה על העזרה;
- I need help=אני צריך עזרה; long time no see=מזמן לא התראינו; what do you recommend?=מה אתה ממליץ?; it's my turn=תורי`),
+ I need help=אני צריך עזרה; long time no see=מזמן לא התראינו; what do you recommend?=מה אתה ממליץ?; it's my turn=תורי;
+ I have a reservation=יש לי הזמנה; can I have a map?=אפשר מפה?; the flight is delayed=הטיסה מתעכבת;
+ I have no signal=אין לי קליטה; my battery is dying=הסוללה נגמרת; where is the check-in counter?=איפה דלפק הצ'ק-אין?;
+ my suitcase is lost=המזוודה שלי אבדה; what time is check-out?=עד מתי צריך לפנות את החדר?;
+ is breakfast included?=ארוחת הבוקר כלולה?; I'd like a room for two nights=אני רוצה חדר לשני לילות;
+ which gate does the flight leave from?=מאיזה שער יוצאת הטיסה?; here is my passport=הנה הדרכון שלי;
+ how much is a ticket?=כמה עולה כרטיס?; can you take a picture of us?=אתה יכול לצלם אותנו?;
+ I need medicine=אני צריך תרופה; where is the nearest pharmacy?=איפה בית המרקחת הקרוב?;
+ I've had a cough for three days=אני משתעל כבר שלושה ימים; call an ambulance=תזמינו אמבולנס;
+ someone stole my phone=גנבו לי את הטלפון; there's been an accident=הייתה תאונה;
+ I can't find my parents=אני לא מוצא את ההורים שלי; where is the emergency exit?=איפה יציאת החירום?;
+ can I charge my phone?=אפשר להטעין את הטלפון?; the message didn't arrive=ההודעה לא הגיעה;
+ I'll send you the photos=אשלח לך את התמונות; the call got cut off=השיחה התנתקה;
+ can you speak louder?=אתה יכול לדבר יותר חזק?; in my opinion...=לדעתי...; I see what you mean=אני מבין למה אתה מתכוון;
+ that's not what I meant=לא לזה התכוונתי; it depends=זה תלוי; I changed my mind=שיניתי את דעתי;
+ that's a good question=זאת שאלה טובה; I'm looking forward to the trip=אני מחכה לטיול בקוצר רוח;
+ you should be proud of yourself=אתה צריך להיות גאה בעצמך; don't give up=אל תוותר;
+ you're getting better every day=אתה משתפר מיום ליום; I'm so glad you came=אני שמח שבאת;
+ would you like to join us?=רוצה להצטרף אלינו?; what do you want to do this weekend?=מה אתה רוצה לעשות בסוף השבוע?;
+ sorry I can't come=מצטער אני לא יכול לבוא; let's go to the movies=בוא נלך לקולנוע;
+ I've played guitar for two years=אני מנגן בגיטרה כבר שנתיים; have you read this book?=קראת את הספר הזה?;
+ what kind of music do you like?=איזו מוזיקה אתה אוהב?; it's going to snow tomorrow=מחר ירד שלג;
+ take an umbrella=קח מטרייה; we missed the bus=פספסנו את האוטובוס; the store closes at eight=החנות נסגרת בשמונה;
+ can you turn down the TV?=אפשר להנמיך את הטלוויזיה?`),
 cat("food", "אוכל", "🍎",
 `apple=תפוח; banana=בננה; bread=לחם; milk=חלב; egg=ביצה; water=מים; cake=עוגה; cheese=גבינה; pizza=פיצה; orange=תפוז;
  juice=מיץ; ice cream=גלידה; chocolate=שוקולד; tomato=עגבנייה; cucumber=מלפפון; carrot=גזר; potato=תפוח אדמה; rice=אורז;
@@ -449,6 +499,24 @@ syn: [
  ["happy holiday","happy new year","holiday","New Year"],["congratulations","good job"],["let's go","hurry up","hurry"],
  ["what is this?","what does it mean?"],["how do you say...?","how do you spell it?","what does it mean?"],
  ["how long","how long does it take?"],["weekend","have a nice weekend"],["yesterday","last night"],
+ ["sorry","I'm sorry","sorry I can't come"],["how are you?","how is your family?"],["let's go","let's go to the park","let's go to the movies","let's play"],
+ ["I like it","I like to read","I like to play soccer"],["I think that...","I don't think so"],["hi","welcome back"],
+ ["I'm scared","I'm worried","I'm nervous"],["don't worry","calm down"],["I'm excited","I'm happy"],["you're right","I agree"],
+ ["I disagree","I don't think so"],["I think that...","I think so","in my opinion..."],["I'm not sure","maybe","I don't know","it depends"],
+ ["that's a great idea","good idea"],["you did a great job","good job"],["you can do it","don't give up"],
+ ["what a nice day","the weather is nice","it's sunny"],["it's raining","it's going to rain"],["it's cold today","I'm cold"],["it's hot today","I'm hot"],
+ ["I'm late","we're going to be late","I'm sorry I'm late"],["what time?","what time does it start?","what time is it?"],
+ ["I don't feel well","I'm sick","it hurts","I have a headache","my stomach hurts","I have a fever"],["I need a doctor","call an ambulance"],
+ ["help!","I need help","can you help me?"],["where is the exit?","where is the emergency exit?"],["I lost my bag","my suitcase is lost","I'm lost"],
+ ["I'm going to sleep","time for bed","good night"],["call me","I'll call you back"],["send me a message","I'll text you","leave a message"],
+ ["I have no signal","the call got cut off"],["can you speak louder?","I can't hear you well"],["bless you","cheers!"],
+ ["what do you like to do?","what's your hobby?"],["let's play","do you want to play?"],["do you want to come over?","would you like to join us?","come with me"],
+ ["come with me","come here"],["I can't today","sorry I can't come","maybe another time"],["maybe another time","maybe"],
+ ["I'm proud of you","you should be proud of yourself"],["time to go","let's go"],["are you hungry?","I'm hungry"],
+ ["nice to see you","nice to meet you","long time no see","welcome back","I'm so glad you came"],["welcome back","welcome"],["say thank you","thank you"],
+ ["merry Christmas","happy holiday","happy birthday"],["it's my birthday","happy birthday"],["how much is a ticket?","how much does it cost?"],
+ ["I'll be right back","just a moment"],["one more time","again"],["fire!","fire"],["quiet please","quiet"],["brush your teeth","brush teeth"],
+ ["turn off the light","turn off"],["clean your room","tidy"],["what a surprise","surprise"],
  // family
  ["brother","little brother"],["sister","big sister"],["sibling","little brother","big sister"],["grandfather","great-grandfather"],
  ["trip","family trip"],["dinner","family dinner","meal"],["story","bedtime story","lullaby"],["cake","birthday cake"],["sleepover","party"],
