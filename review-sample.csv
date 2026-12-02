@@ -1,4 +1,8 @@
 ﻿קטגוריה,רמה,English,עברית,العربية,Français,Español
+שיחה יומיומית,קל,how are you?,מה שלומך?,كيف حالك؟,comment ça va ?,¿cómo estás?
+שיחה יומיומית,קל,thank you very much,תודה רבה,شكرا جزيلا,merci beaucoup,muchas gracias
+שיחה יומיומית,בינוני,I don't understand,אני לא מבין,لا أفهم,je ne comprends pas,no entiendo
+שיחה יומיומית,קשה,can I have the bill?,אפשר את החשבון?,الحساب من فضلك,l'addition s'il te plaît,la cuenta por favor
 אוכל,קל,pizza,פיצה,بيتزا,la pizza,la pizza
 אוכל,בינוני,salt,מלח,ملح,le sel,la sal
 אוכל,קשה,broccoli,ברוקולי,بروكلي,le brocoli,el brócoli
@@ -13,13 +17,13 @@
 בעלי חיים,קל,cat,חתול,قطة,le chat,el gato
 צבעים,קל,black,שחור,أسود,noir,negro
 צבעים,בינוני,shiny,מבריק,لامع,brillant,brillante
-צבעים,קשה,watercolors,צבעי מים,ألوان مائية,l'aquarelle,las acuarelas
+צבעים,קשה,watercolors,צבעי מים,ألوان مائية,les aquarelles,las acuarelas
 צבעים,קל,red,אדום,أحمر,rouge,rojo
 מספרים,קל,sixty-three,שישים ושלוש,ثلاثة وستون,soixante-trois,sesenta y tres
 מספרים,בינוני,first,ראשון,أول,premier,primero
 מספרים,קשה,total,סך הכול,إجمالي,le total,el total
 מספרים,קל,one,אחת,واحد,un,uno
-משפחה,קל,happy birthday,יום הולדת שמח,عيد ميلاد سعيد,joyeux anniversaire,feliz cumpleaños
+משפחה,קל,family photo,תמונה משפחתית,صورة عائلية,la photo de famille,la foto familiar
 משפחה,בינוני,married,נשוי,متزوج,marié,casado
 משפחה,קשה,ancestors,אבות קדמונים,أسلاف,les ancêtres,los antepasados
 משפחה,קל,sister,אחות,أخت,la sœur,la hermana
@@ -64,6 +68,6 @@
 פעלים נפוצים,קשה,notice,לשים לב,يلاحظ,remarquer,notar
 פעלים נפוצים,קל,eat,לאכול,يأكل,manger,comer
 תארים נפוצים,קל,cute,חמוד,ظريف,mignon,adorable
-תארים נפוצים,בינוני,quiet,שקט,صامت,silencieux,silencioso
+תארים נפוצים,בינוני,quiet,שקט,هادئ,tranquille,tranquilo
 תארים נפוצים,קשה,fresh,טרי,طازج,frais,fresco
-תארים נפוצים,קל,ready,מוכן,جاهز,prêt,preparado
+תארים נפוצים,קל,ready,מוכן,جاهز,prêt,listo

@@ -2,6 +2,46 @@
 // Nouns without the article, verbs in the present tense (he form: يأكل), adjectives in the masculine singular.
 // near: Arabic words that are close in meaning or form; they never appear together as answers.
 BANK.tr.ar = {
+phrases: `hello=مرحبا; hi=أهلا; good morning=صباح الخير; good evening=مساء الخير; good night=تصبح على خير; goodbye=مع السلامة;
+ see you tomorrow=أراك غدا; see you later=أراك لاحقا; thank you=شكرا; thank you very much=شكرا جزيلا; please=من فضلك;
+ sorry=آسف; you're welcome=عفوا; how are you?=كيف حالك؟; what's up?=ما الأخبار؟; I'm fine=أنا بخير;
+ everything is OK=كل شيء على ما يرام; what's your name?=ما اسمك؟; my name is...=اسمي...; how old are you?=كم عمرك؟;
+ I'm ten years old=عمري عشر سنوات; yes=نعم; no=لا; I'm hungry=أنا جائع; I'm thirsty=أنا عطشان; I'm tired=أنا متعب;
+ nice to meet you=تشرفنا; happy birthday=عيد ميلاد سعيد; good luck=حظا سعيدا; I'm happy=أنا سعيد; I'm sad=أنا حزين;
+ I love you=أحبك; I like it=يعجبني هذا; OK=حسنا; come here=تعال هنا; let's go=هيا بنا; wait for me=انتظرني; good job=أحسنت;
+ I don't know=لا أعرف; I know=أعرف; me too=وأنا أيضا; really?=حقا؟; do you want to play?=هل تريد أن تلعب؟;
+ what is this?=ما هذا؟; I want water=أريد ماء; this is my friend=هذا صديقي; I'm cold=أشعر بالبرد; I'm hot=أشعر بالحر;
+ sweet dreams=أحلاما سعيدة; where are you?=أين أنت؟; I don't understand=لا أفهم;
+ can you repeat that?=هل يمكنك أن تعيد ذلك؟; slowly please=ببطء من فضلك; where is the bathroom?=أين الحمام؟;
+ how much does it cost?=بكم هذا؟; what time is it?=كم الساعة؟; I agree=أنا موافق; no problem=لا مشكلة; of course=طبعا;
+ enjoy your meal=بالهناء والشفاء; have a nice day=نهارك سعيد; happy holiday=عيد سعيد; happy new year=سنة سعيدة;
+ have a nice weekend=عطلة نهاية أسبوع سعيدة; where are you from?=من أين أنت؟; I live in...=أسكن في...;
+ I'm from Israel=أنا من إسرائيل; welcome=أهلا وسهلا; congratulations=مبروك; can you help me?=هل يمكنك مساعدتي؟;
+ what does it mean?=ماذا يعني هذا؟; how do you say...?=كيف نقول...؟; do you speak English?=هل تتكلم الإنجليزية؟;
+ a little=قليلا; I'm sorry=أنا آسف; never mind=لا بأس; just a moment=لحظة واحدة; see you next week=أراك الأسبوع القادم;
+ see you soon=أراك قريبا; have fun=استمتع; take care=اعتن بنفسك; good idea=فكرة جيدة; I think so=أظن ذلك;
+ I don't think so=لا أظن ذلك; maybe=ربما; it doesn't matter=لا يهم; what happened?=ماذا حدث؟; are you OK?=هل أنت بخير؟;
+ I'm lost=أنا تائه; I'm sick=أنا مريض; it hurts=أشعر بالألم; I'm bored=أشعر بالملل; I'm ready=أنا مستعد; hurry up=أسرع;
+ be careful=انتبه; what day is it today?=أي يوم اليوم؟; how was your day?=كيف كان يومك؟; can I come in?=هل يمكنني الدخول؟;
+ who is it?=من هذا؟; I have a question=عندي سؤال; can I have the bill?=الحساب من فضلك;
+ a table for two please=طاولة لشخصين من فضلك; can I see the menu?=هل يمكنني أن أرى قائمة الطعام؟;
+ I would like to order=أريد أن أطلب; I'm allergic to nuts=عندي حساسية من المكسرات; it's delicious=هذا لذيذ جدا;
+ can I have some water?=هل يمكنني أن أحصل على ماء؟; I'm full=لقد شبعت; is it vegetarian?=هل هذا نباتي؟;
+ I'm looking for...=أبحث عن...; can I try it on?=هل يمكنني أن أجربه؟; do you have a bigger size?=هل يوجد مقاس أكبر؟;
+ it's too expensive=هذا غال جدا; I'm just looking=أنا أتفرج فقط; can I pay by card?=هل يمكنني الدفع بالبطاقة؟;
+ I'll take it=سآخذه; where can I buy...?=أين يمكنني أن أشتري...؟; a receipt please=الإيصال من فضلك;
+ can I speak with...?=هل يمكنني أن أتكلم مع...؟; who is speaking?=من المتكلم؟; I'll call you back=سأعاود الاتصال بك;
+ can you hear me?=هل تسمعني؟; I can't hear you well=لا أسمعك جيدا; wrong number=رقم خاطئ;
+ what's your phone number?=ما رقم هاتفك؟; leave a message=اترك رسالة; how do I get to...?=كيف أصل إلى...؟;
+ is it far?=هل هو بعيد؟; it's close by=إنه قريب; go straight=امش إلى الأمام; it's on the right=إنه على اليمين;
+ where is the station?=أين المحطة؟; I'm looking for this address=أبحث عن هذا العنوان;
+ can you show me on the map?=هل يمكنك أن تريني على الخريطة؟; how long does it take?=كم من الوقت يستغرق؟;
+ which bus goes to...?=أي حافلة تذهب إلى...؟; can I go to the bathroom?=هل يمكنني الذهاب إلى الحمام؟;
+ I forgot my homework=نسيت واجبي; I'm sorry I'm late=آسف على التأخير; can you explain again?=هل يمكنك أن تشرح مرة أخرى؟;
+ what page?=أي صفحة؟; I finished=انتهيت; can I borrow a pencil?=هل يمكنني أن أستعير قلما؟;
+ how do you spell it?=كيف يكتب هذا؟; what's the homework?=ما الواجب؟; thank you for your help=شكرا على مساعدتك;
+ I need help=أحتاج إلى مساعدة; long time no see=لم أرك منذ زمن طويل; what do you recommend?=بماذا تنصحني؟;
+ it's my turn=جاء دوري`,
 food: `apple=تفاحة; banana=موزة; bread=خبز; milk=حليب; egg=بيضة; water=ماء; cake=كعكة; cheese=جبن; pizza=بيتزا; orange=برتقالة; juice=عصير;
  ice cream=آيس كريم; chocolate=شوكولاتة; tomato=طماطم; cucumber=خيار; carrot=جزر; potato=بطاطا; rice=أرز; soup=حساء; chicken=دجاج;
  salad=سلطة; sandwich=شطيرة; cookie=بسكويت; grapes=عنب; strawberry=فراولة; lemon=ليمون; candy=حلوى; tea=شاي; fruit=فاكهة;
@@ -44,10 +84,10 @@ animals: `dog=كلب; cat=قطة; fish=سمكة; bird=طائر; horse=حصان; 
  mouse=فأر; bear=دب; tiger=نمر; giraffe=زرافة; zebra=حمار وحشي; snake=أفعى; frog=ضفدع; pig=خنزير; goat=ماعز; donkey=حمار;
  turtle=سلحفاة; butterfly=فراشة; bee=نحلة; ant=نملة; hen=دجاجة; puppy=جرو; kitten=هريرة; spider=عنكبوت; dolphin=دلفين; whale=حوت;
  shark=قرش; crocodile=تمساح; camel=جمل; kangaroo=كنغر; owl=بومة; parrot=ببغاء; wolf=ذئب; fox=ثعلب; squirrel=سنجاب; penguin=بطريق;
- rooster=ديك; deer=غزال; hippo=فرس النهر; rhino=وحيد القرن; gorilla=غوريلا; panda=باندا; koala=كوالا; cheetah=فهد;
+ rooster=ديك; deer=أيل; hippo=فرس النهر; rhino=وحيد القرن; gorilla=غوريلا; panda=باندا; koala=كوالا; cheetah=فهد;
  leopard=نمر مرقط; hedgehog=قنفذ; snail=حلزون; worm=دودة; ladybug=دعسوقة; mosquito=بعوضة; octopus=أخطبوط; seal=فقمة; lamb=حمل;
  goose=إوزة; swan=بجعة; pigeon=حمامة; crab=سلطعون; jellyfish=قنديل البحر; flamingo=فلامنغو; peacock=طاووس; ostrich=نعامة;
- hawk=صقر; woodpecker=نقار الخشب; bull=ثور; pony=مهر; beaver=قندس; raccoon=راكون; skunk=ظربان; otter=ثعلب الماء; lizard=سحلية;
+ hawk=باز; woodpecker=نقار الخشب; bull=ثور; pony=مهر; beaver=قندس; raccoon=راكون; skunk=ظربان; otter=ثعلب الماء; lizard=سحلية;
  chameleon=حرباء; scorpion=عقرب; beetle=خنفساء; grasshopper=جرادة; caterpillar=يرقة; seahorse=حصان البحر; shrimp=روبيان;
  polar bear=دب قطبي; reindeer=رنة; hyena=ضبع; porcupine=نيص; feather=ريشة; tail=ذيل; beak=منقار; lobster=كركند; tadpole=شرغوف;
  mole=خلد; llama=لاما;
@@ -95,19 +135,21 @@ family: `mother=أم; father=أب; brother=أخ; sister=أخت; baby=رضيع; g
  bride=عروس; groom=عريس; wedding=عرس; guest=ضيف; teenager=مراهق; adult=بالغ; babysitter=جليسة أطفال; best friend=أعز صديق;
  relatives=أقارب; generation=جيل; married=متزوج; family tree=شجرة العائلة; last name=اسم العائلة; nickname=لقب; visit=زيارة;
  gift=هدية; celebrate=يحتفل; share=يشارك; grow up=يكبر; lady=سيدة; pet=حيوان أليف; born=مولود; only child=ابن وحيد;
- ancestors=أسلاف; descendant=سليل; sibling=أخ أو أخت; adopt=يتبنى; heritage=تراث; tradition=تقليد; household=أهل البيت;
+ ancestors=أسلاف; descendant=سليل; sibling=أخ أو أخت; adopt=يتبنى; heritage=تراث; tradition=تقليد; household=أفراد الأسرة;
  responsibility=مسؤولية; relationship=علاقة; trust=ثقة; respect=احترام; argue=يتجادل; apologize=يعتذر; forgive=يسامح;
  support=دعم; independent=مستقل; toddler=طفل صغير; grandparents=جد وجدة; great-grandmother=جدة كبرى; anniversary=ذكرى الزواج;
  honeymoon=شهر العسل; engaged=مخطوب; similar=مشابه; childhood=طفولة; memories=ذكريات; reunion=لقاء عائلي; chores=أعمال المنزل;
  proud=فخور; elderly=مسنون; caring=حنون;
- king=ملك; queen=ملكة; prince=أمير; princess=أميرة; good morning=صباح الخير; good night=تصبح على خير; hello=مرحبا; goodbye=مع السلامة;
- thank you=شكرا; please=من فضلك; sorry=آسف; candles=شموع; balloon=بالون; picnic=نزهة; surprise=مفاجأة; happy birthday=عيد ميلاد سعيد;
+ king=ملك; queen=ملكة; prince=أمير; princess=أميرة; 
+ candles=شموع; balloon=بالون; picnic=نزهة; surprise=مفاجأة; 
  photo=صورة; everyone=الجميع; alone=وحيدا; invitation=دعوة; friendship=صداقة; fight=شجار; hobby=هواية; manners=آداب;
  secret=سر; joke=نكتة; advice=نصيحة; permission=إذن; pocket money=مصروف الجيب; stranger=شخص غريب; classmate=زميل الدراسة; wish=أمنية;
- congratulations=مبروك; welcome=أهلا وسهلا; good luck=حظا سعيدا; pregnant=حامل; baby carriage=عربة أطفال; crib=مهد; pacifier=لهاية; lullaby=تهويدة;
+ pregnant=حامل; baby carriage=عربة أطفال; crib=مهد; pacifier=لهاية; lullaby=تهويدة;
  stepmother=زوجة الأب; stepfather=زوج الأم; brother-in-law=صهر; orphan=يتيم; widow=أرملة; loyalty=وفاء; empathy=تعاطف; jealousy=غيرة;
  upbringing=تربية; community=مجتمع; neighborhood=حي; conflict=نزاع; compromise=حل وسط; gratitude=امتنان; privacy=خصوصية; patience=صبر;
- adolescence=مراهقة; old age=شيخوخة; personality=شخصية; ceremony=مراسم`,
+ adolescence=مراهقة; old age=شيخوخة; personality=شخصية; ceremony=مراسم;
+ little brother=أخ صغير; big sister=أخت كبيرة; family trip=رحلة عائلية; birthday cake=كعكة عيد الميلاد; family dinner=عشاء عائلي; bedtime story=قصة قبل النوم; family photo=صورة عائلية; sleepover=سهرة مبيت;
+ great-grandfather=جد أكبر; middle child=طفل أوسط; firstborn=بكر`,
 body: `head=رأس; eye=عين; ear=أذن; nose=أنف; mouth=فم; hand=يد; leg=ساق; hair=شعر; face=وجه; tooth=سن; finger=إصبع; foot=قدم; arm=ذراع;
  back=ظهر; neck=رقبة; knee=ركبة; shoulder=كتف; tongue=لسان; lips=شفتان; stomach=بطن; heart=قلب; body=جسم; toe=إصبع القدم; cheek=خد;
  chin=ذقن; sick=مريض; pain=ألم; smile=ابتسامة; skin=جلد; bone=عظم; elbow=كوع; eyebrow=حاجب; blood=دم; brain=دماغ; thumb=إبهام;
@@ -115,13 +157,13 @@ body: `head=رأس; eye=عين; ear=أذن; nose=أنف; mouth=فم; hand=يد; 
  thigh=فخذ; beard=لحية; mustache=شارب; healthy=بصحة جيدة; fever=حمى; cough=سعال; headache=صداع; stomachache=ألم في البطن;
  medicine=دواء; bandage=ضمادة; breath=نفس; voice=صوت; sweat=عرق; tears=دموع; belly button=سرة; skeleton=هيكل عظمي; skull=جمجمة;
  spine=عمود فقري; rib=ضلع; liver=كبد; kidney=كلية; vein=وريد; nerve=عصب; joint=مفصل; pulse=نبض; digestion=هضم; senses=حواس;
- sight=بصر; hearing=سمع; taste=طعم; touch=لمس; organ=عضو; allergy=حساسية; injury=إصابة; wound=جرح; bruise=كدمة; scar=ندبة;
+ sight=بصر; hearing=سمع; taste=ذوق; touch=لمس; organ=عضو; allergy=حساسية; injury=إصابة; wound=جرح; bruise=كدمة; scar=ندبة;
  freckles=نمش; dimple=غمازة; nostril=فتحة الأنف; gums=لثة; jaw=فك; waist=خصر; posture=وضعية الجسم; sneeze=عطسة;
  hurt=يؤلم; brush teeth=يفرش أسنانه; hospital=مستشفى; nap=قيلولة; yawn=يتثاءب; blink=يرمش; clap=يصفق; runny nose=سيلان الأنف;
  toothache=ألم الأسنان; tickle=يدغدغ; wake up=يستيقظ; feel=يشعر; smell=يشم; haircut=قصة شعر; baby tooth=سن لبنية; right hand=اليد اليمنى;
  left hand=اليد اليسرى; sleepy=نعسان; grow=ينمو; shiver=يرتجف; sore throat=التهاب الحلق; pinky=خنصر; fist=قبضة اليد; vaccine=لقاح;
  hiccups=حازوقة; snore=يشخر; scratch=خدش; eyelid=جفن; armpit=إبط; bald=أصلع; blond=أشقر; curly=أجعد;
- wrinkles=تجاعيد; dizzy=دوار; vomit=يتقيأ; germs=جراثيم; first aid=إسعافات أولية; crutches=عكازات; cast=جبيرة; itch=يحك;
+ wrinkles=تجاعيد; dizzy=دائخ; vomit=يتقيأ; germs=جراثيم; first aid=إسعافات أولية; crutches=عكازات; cast=جبيرة; itch=يحك;
  intestines=أمعاء; cell=خلية; immune system=جهاز المناعة; blood pressure=ضغط الدم; artery=شريان; eardrum=طبلة الأذن; collarbone=عظمة الترقوة; diagnosis=تشخيص;
  symptom=عرض مرضي; infection=عدوى; virus=فيروس; surgery=عملية جراحية; recovery=شفاء; disability=إعاقة; hygiene=نظافة شخصية; nutrition=تغذية;
  fracture=كسر; bleed=ينزف; stethoscope=سماعة الطبيب; X-ray=صورة أشعة`,
@@ -282,13 +324,14 @@ time: `day=يوم; night=ليل; morning=صباح; today=اليوم; tomorrow=غ
  leap year=سنة كبيسة; time zone=منطقة زمنية; stopwatch=ساعة توقيت; alarm clock=منبه; dawn=فجر; dusk=غسق; postpone=يؤجل;
  in advance=مسبقا; on time=في الوقت المحدد; duration=مدة; ancient=قديم; modern=حديث; monthly=شهري;
  this week=هذا الأسبوع; next year=السنة القادمة; last week=الأسبوع الماضي; tonight=الليلة; this morning=هذا الصباح; every day=كل يوم; all day=طوال اليوم; quarter of an hour=ربع ساعة;
- lunchtime=وقت الغداء; bedtime=وقت النوم; one o'clock=الساعة الواحدة; what time is it=كم الساعة; last day=اليوم الأخير; New Year=رأس السنة; until=حتى; again=مرة أخرى;
+ lunchtime=وقت الغداء; bedtime=وقت النوم; one o'clock=الساعة الواحدة; last day=اليوم الأخير; New Year=رأس السنة; until=حتى; again=مرة أخرى;
  then=ثم; hurry=يستعجل; day off=يوم عطلة; school day=يوم دراسي; half past=والنصف; quarter past=والربع; quarter to=إلا ربعا; since=منذ;
  during=خلال; already=بالفعل; a long time=وقت طويل; hourglass=ساعة رملية; sundial=ساعة شمسية; nowadays=في أيامنا; the next day=في اليوم التالي; weekday=يوم عمل;
  date of birth=تاريخ الميلاد; how long=كم من الوقت; forever=إلى الأبد; at first=في البداية; tomorrow morning=صباح الغد; early morning=الصباح الباكر; late at night=في وقت متأخر من الليل; in a while=بعد قليل;
  chronological=زمني; simultaneously=في نفس الوقت; occasionally=من حين لآخر; timeline=خط زمني; eternity=الأبدية; sooner or later=عاجلا أم آجلا; outdated=قديم الطراز; up to date=محدث;
  prehistoric=ما قبل التاريخ; Middle Ages=العصور الوسطى; contemporary=معاصر; routine=روتين; procrastinate=يماطل; overdue=متأخر عن موعده; expire=تنتهي صلاحيته; time management=إدارة الوقت;
- daylight saving time=التوقيت الصيفي; lifetime=مدى الحياة; interval=فاصل زمني; countdown=العد التنازلي`,
+ daylight saving time=التوقيت الصيفي; lifetime=مدى الحياة; interval=فاصل زمني; countdown=العد التنازلي;
+ last night=الليلة الماضية`,
 verbs: `eat=يأكل; drink=يشرب; sleep=ينام; run=يركض; walk=يمشي; jump=يقفز; swim=يسبح; play=يلعب; read=يقرأ; write=يكتب; sing=يغني;
  see=يرى; open=يفتح; close=يغلق; dance=يرقص; hear=يسمع; speak=يتكلم; sit=يجلس; stand=يقف; come=يأتي; give=يعطي; take=يأخذ;
  buy=يشتري; cook=يطبخ; wash=يغسل; help=يساعد; love=يحب; draw=يرسم; laugh=يضحك; cry=يبكي; want=يريد; know=يعرف; think=يفكر;
@@ -310,12 +353,12 @@ verbs: `eat=يأكل; drink=يشرب; sleep=ينام; run=يركض; walk=يمش�
 adjectives: `big=كبير; small=صغير; happy=سعيد; sad=حزين; good=جيد; bad=سيئ; new=جديد; old=قديم, عجوز; tall=طويل القامة; long=طويل;
  fast=سريع; slow=بطيء; beautiful=جميل; short=قصير; clean=نظيف; dirty=متسخ; easy=سهل; difficult=صعب; strong=قوي; weak=ضعيف;
  full=ممتلئ; empty=فارغ; heavy=ثقيل; soft=ناعم; hungry=جائع; tired=متعب; nice=لطيف; funny=مضحك; young=صغير السن; cute=ظريف;
- rich=غني; poor=فقير; loud=صاخب; quiet=صامت; angry=غاضب; afraid=خائف; brave=شجاع; smart=ذكي; wide=عريض; narrow=ضيق;
+ rich=غني; poor=فقير; loud=صاخب; quiet=هادئ; angry=غاضب; afraid=خائف; brave=شجاع; smart=ذكي; wide=عريض; narrow=ضيق;
  early=مبكر; late=متأخر; sweet=حلو; sour=حامض; thirsty=عطشان; busy=مشغول; bored=ضجران; lazy=كسول; kind=طيب; polite=مهذب;
  careful=حذر; dangerous=خطير; safe=آمن; famous=مشهور; special=مميز; strange=غريب; different=مختلف; same=متطابق;
  excited=متحمس; surprised=مندهش; deep=عميق; thick=سميك; thin=رفيع; sharp=حاد; shallow=ضحل; smooth=أملس; rough=خشن;
  honest=صادق; generous=كريم; selfish=أناني; patient=صبور; curious=فضولي; jealous=غيور; embarrassed=محرج; nervous=متوتر;
- confident=واثق من نفسه; calm=هادئ; serious=جاد; huge=ضخم; tiny=ضئيل; useful=مفيد; possible=ممكن; impossible=مستحيل;
+ confident=واثق من نفسه; calm=هادئ الأعصاب; serious=جاد; huge=ضخم; tiny=ضئيل; useful=مفيد; possible=ممكن; impossible=مستحيل;
  necessary=ضروري; important=مهم; delicious=لذيذ; awful=فظيع; wonderful=رائع; fresh=طازج; crowded=مزدحم;
  ugly=قبيح; round=مستدير; closed=مغلق; broken=مكسور; lucky=محظوظ; silly=سخيف; best=الأفضل; real=حقيقي;
  ready=جاهز; alive=حي; naughty=شقي; favorite=مفضل; awake=مستيقظ; lost=ضائع; fun=ممتع; sticky=لزج;

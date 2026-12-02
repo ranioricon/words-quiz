@@ -73,20 +73,22 @@ h1{font:400 clamp(38px,8vw,64px)/1.05 "Secular One",Rubik,sans-serif;margin:0;te
 /* the pole and the word sign hanging on it */
 :root{--fw:min(64vw,420px);--hh:clamp(46px,8vw,86px)}
 body[data-s=play]{--hh:clamp(24px,2.8vw,38px);--fw:min(64vw,400px,max(140px,(100vh - 520px)*1.5))}
-.stage{position:relative;height:calc(var(--fw)/1.5 + var(--hh) + 18px)}
-.pole{position:absolute;top:4px;bottom:0;left:calc(50% - var(--fw)/2 - 9px);width:9px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#f4f6ff,#a9b3e6)}
+.stage{--sw:var(--fw);position:relative;height:calc(var(--fw)/1.5 + var(--hh) + 18px)}
+.stage.long{--sw:max(var(--fw),min(var(--fw)*1.8,100vw - 170px,640px))}
+.stage.long .sign{padding:calc(var(--fw)*.05) calc(var(--sw)*.05)}
+.pole{position:absolute;top:4px;bottom:0;left:calc(50% - var(--sw)/2 - 9px);width:9px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#f4f6ff,#a9b3e6)}
 .pole::before{content:"";position:absolute;top:-12px;left:-5px;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d1,var(--sun) 70%)}
-.sign{position:absolute;top:12px;left:50%;translate:-50% 0;width:var(--fw);aspect-ratio:3/2;border-radius:clamp(10px,2vw,18px);background:linear-gradient(180deg,#fffef8,#fff4d8);border:clamp(4px,1.4vw,8px) solid var(--sun);box-shadow:0 20px 40px rgba(0,10,60,.35),inset 0 -6px 0 rgba(227,161,0,.16);display:grid;place-items:center;padding:5% 6%;transform-origin:left center;color:#141936}
+.sign{position:absolute;top:12px;left:50%;translate:-50% 0;width:var(--sw);height:calc(var(--fw)/1.5);border-radius:clamp(10px,2vw,18px);background:linear-gradient(180deg,#fffef8,#fff4d8);border:clamp(4px,1.4vw,8px) solid var(--sun);box-shadow:0 20px 40px rgba(0,10,60,.35),inset 0 -6px 0 rgba(227,161,0,.16);display:grid;place-items:center;padding:5% 6%;transform-origin:left center;color:#141936}
 .sign::before,.sign::after{content:"";position:absolute;left:calc(-1 * clamp(4px,1.4vw,8px) - 14px);width:20px;height:9px;border-radius:5px;background:#c7cdea;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
 .sign::before{top:14%}.sign::after{bottom:14%}
 .word{display:block;max-width:100%;font:800 40px/1.08 Rubik,system-ui,sans-serif;text-align:center;white-space:nowrap}
-.spk{position:absolute;z-index:4;left:calc(50% + var(--fw)/2 + 16px);top:calc(12px + var(--fw)/3 - 30px);width:60px;height:60px;padding:0;border-radius:50%;border:3px solid #fff;background:var(--sun);color:#2a1d00;box-shadow:0 5px 0 var(--sun2),0 10px 24px rgba(0,10,60,.3);display:grid;place-items:center;transition:transform .1s}
+.spk{position:absolute;z-index:4;left:calc(50% + var(--sw)/2 + 16px);top:calc(12px + var(--fw)/3 - 30px);width:60px;height:60px;padding:0;border-radius:50%;border:3px solid #fff;background:var(--sun);color:#2a1d00;box-shadow:0 5px 0 var(--sun2),0 10px 24px rgba(0,10,60,.3);display:grid;place-items:center;transition:transform .1s}
 .spk svg{width:30px;height:30px}
 .spk:hover{transform:translateY(-2px)}.spk:active{transform:translateY(2px)}
 .spk.on{animation:spk 1s ease-in-out infinite}
 @keyframes spk{50%{box-shadow:0 5px 0 var(--sun2),0 0 0 10px rgba(255,197,49,.35)}}
 .spk .us{position:absolute;bottom:-20px;left:50%;translate:-50% 0;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 4px rgba(0,10,60,.5)}
-@media(max-width:600px){.spk{width:46px;height:46px;left:calc(50% + var(--fw)/2 + 8px);top:calc(12px + var(--fw)/3 - 23px)}.spk svg{width:24px;height:24px}.spk .us{display:none}}
+@media(max-width:600px){.spk{width:46px;height:46px;left:calc(50% + var(--sw)/2 + 8px);top:calc(12px + var(--fw)/3 - 23px)}.spk svg{width:24px;height:24px}.spk .us{display:none}}
 .raise{animation:raise .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes raise{from{transform:translateY(55%) scaleY(.85);opacity:0}to{transform:none;opacity:1}}
 
@@ -178,7 +180,7 @@ body.tts .say{display:inline-grid}
 .mnote{margin:6px 0 0;font-size:14px;color:var(--mute)}
 .mnote a,.alink{color:var(--link);font-weight:700}
 /* stopwatch beside the sign: ring fills once every 10 seconds (green, then yellow after 5 s, orange after 10 s); design only, no time limit */
-.swatch{--sws:clamp(80px,(var(--fw)/3 - 2px)*2,124px);position:absolute;z-index:3;width:var(--sws);height:calc(var(--sws) + 14px);left:calc(50% - var(--fw)/2 - 9px - 26px - var(--sws));top:calc(12px + var(--fw)/3 - var(--sws)/2 - 14px);pointer-events:none}
+.swatch{--sws:clamp(80px,(var(--fw)/3 - 2px)*2,124px);position:absolute;z-index:3;width:var(--sws);height:calc(var(--sws) + 14px);left:calc(50% - var(--sw)/2 - 9px - 26px - var(--sws));top:calc(12px + var(--fw)/3 - var(--sws)/2 - 14px);pointer-events:none}
 .sw-crown{position:absolute;top:0;left:50%;translate:-50% 0;width:24%;height:9px;border-radius:5px 5px 2px 2px;background:var(--sun2);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
 .sw-crown::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;width:36%;height:6px;background:light-dark(#9aa3c4,#6a73a8)}
 .sw-btn{position:absolute;top:calc(14px + 4%);right:9%;width:15%;height:8px;border-radius:3px;background:#ff5a47;rotate:45deg;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
@@ -200,7 +202,7 @@ body.tts .say{display:inline-grid}
 .sw-fly.ok{background:var(--ok)}
 @keyframes swfly{0%{transform:translateY(0) scale(.7);opacity:0}15%{transform:translateY(-10px) scale(1);opacity:1}100%{transform:translateY(-64px);opacity:0}}
 body.timed[data-s=play] .cloud{display:none}
-@media(max-width:900px){.swatch{--sws:56px;left:max(-14px,calc(50% - var(--fw)/2 - 9px - 6px - var(--sws)));top:0}.sw-ring circle{stroke-width:11}.sw-txt small .swl{display:none}.sw-txt small{margin-top:2px;font-size:9px}.sw-btn{height:6px}.sw-fly{font-size:12px;padding:2px 8px}}
+@media(max-width:900px){.swatch{--sws:56px;left:max(-14px,calc(50% - var(--sw)/2 - 9px - 6px - var(--sws)));top:0}.sw-ring circle{stroke-width:11}.sw-txt small .swl{display:none}.sw-txt small{margin-top:2px;font-size:9px}.sw-btn{height:6px}.sw-fly{font-size:12px;padding:2px 8px}}
 @media(prefers-reduced-motion:reduce){.swatch.pop .sw-body,.sw-fly{animation:none}.sw-fly{display:none}}
 .rtxt{display:flex;flex-direction:column;align-items:flex-start}
 body[data-s=end] .hill{height:clamp(24px,3vw,40px)}
@@ -269,7 +271,7 @@ body[data-s=home] .hill{height:clamp(24px,3vw,36px)}
 @media(max-width:600px){.gorow{position:sticky;bottom:0;z-index:8;justify-content:center;margin-inline:-16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 22%);flex-direction:column-reverse;gap:4px}
  .gorow .btn{width:100%;max-width:340px}.gorow .lennote{text-align:center}}
 .pair{display:grid;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){body[data-s=home] main.wrap{max-width:1060px}.panel{max-width:1000px}.hero .sub{max-width:none}.pair{grid-template-columns:auto auto auto;justify-content:center;gap:22px}.pair.one{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){body[data-s=home] main.wrap{max-width:1120px}.panel{max-width:1000px}.hero .sub{max-width:none}.pair{grid-template-columns:auto auto auto;justify-content:center;gap:22px}.pair.one{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1100px){#lens{flex-wrap:nowrap}}
 .panel .lennote{margin-top:8px;font-size:14px}
 /* "learned X of Y" as one thin line; the explanation opens from the small ? */
@@ -736,10 +738,10 @@ function groupWords(grp,ql,al){return grp.startsWith("b:")?bankW(ql,al).filter(w
 const saved=store.get("opt")||{};
 const sq=isL(saved.ql)?saved.ql:"en",sa=isL(saved.al)&&saved.al!==sq?saved.al:sq==="he"?"en":"he";
 const opt={src:saved.src==="mine"?"mine":"bank",ql:sq,al:sa,
- cats:Array.isArray(saved.cats)?saved.cats.filter(catById):["animals","colors","food"],
+ cats:Array.isArray(saved.cats)?saved.cats.filter(catById):["phrases"],
  lvl:[1,2,3].includes(saved.lvl)?saved.lvl:1,lists:Array.isArray(saved.lists)?saved.lists:[],
  len:LENS.includes(saved.len)?saved.len:10,sound:saved.sound!==false,tts:saved.tts===true,timer:saved.timer!==false};
-if(!opt.cats.length)opt.cats=["animals"];
+if(!opt.cats.length)opt.cats=["phrases"];
 const save=()=>store.set("opt",opt);
 function fixLists(){opt.lists=opt.lists.filter(id=>listById(id)&&playable(listById(id)));if(!opt.lists.length){const f=LISTS.find(playable);if(f)opt.lists=[f.id]}}
 fixLists();
@@ -903,16 +905,22 @@ function choicesFor(w){
  for(const tier of tiers)for(const x of tier){if(out.length===4)break;if(out.every(y=>!clash(x,y)))out.push(x)}
  return shuffle(out);
 }
-// the sign: the word in its own language and direction, as large as it fits; a phrase may take two lines, a single word never breaks
+// the sign: the word in its own language and direction, as large as it fits; a phrase may take up to three lines, breaking only between words
 const MC=document.createElement("canvas").getContext("2d");
 function setSign(w){
  const s=$("word"),box=$("sign"),cs=getComputedStyle(box);
+ // a long phrase gets a wider sign
+ box.parentElement.classList.toggle("long",/\s/.test(w.q.trim())&&w.q.trim().length>12);
  s.textContent=w.q;setLA(s,w.ql);box.setAttribute("aria-label",w.q);
  const bw=(box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*.96,bh=box.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
  MC.font='800 100px Rubik,system-ui,sans-serif';const m=x=>MC.measureText(x).width/100;
- let size=Math.min(bw/m(w.q),bh/1.15),lines=[w.q];
- const parts=w.q.split(" ");
- for(let i=1;i<parts.length;i++){const a=parts.slice(0,i).join(" "),b=parts.slice(i).join(" "),z=Math.min(bw/Math.max(m(a),m(b)),bh/2.3);if(z>size*1.08){size=z;lines=[a,b]}}
+ const parts=w.q.split(" "),n=parts.length;
+ // every way to cut the phrase into k lines
+ const cuts=(i,k)=>k===1?[[parts.slice(i).join(" ")]]:Array.from({length:n-i-k+1},(_,j)=>cuts(i+j+1,k-1).map(r=>[parts.slice(i,i+j+1).join(" "),...r])).flat();
+ let size=0,lines=[w.q];
+ for(let k=1;k<=Math.min(3,n);k++){let bz=0,bl=null;
+  for(const ls of cuts(0,k)){const z=Math.min(bw/Math.max(...ls.map(m)),bh/(1.15*k));if(z>bz){bz=z;bl=ls}}
+  if(bz>size*1.08){size=bz;lines=bl}}
  size=Math.max(14,Math.min(size,box.clientWidth*.24));
  s.textContent="";lines.forEach((x,i)=>{if(i)s.appendChild(document.createElement("br"));s.appendChild(document.createTextNode(x))});
  s.style.fontSize=size.toFixed(1)+"px";

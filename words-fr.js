@@ -2,6 +2,53 @@
 // Nouns with their article (le/la/l'/les), verbs in the infinitive, adjectives in the masculine singular.
 // near: French words that are close in meaning or form; they never appear together as answers.
 BANK.tr.fr = {
+phrases: `hello=salut; hi=coucou; good morning=bonjour; good evening=bonsoir; good night=bonne nuit; goodbye=au revoir;
+ see you tomorrow=à demain; see you later=à plus tard; thank you=merci; thank you very much=merci beaucoup;
+ please=s'il te plaît; sorry=pardon; you're welcome=de rien; how are you?=comment ça va ?; what's up?=quoi de neuf ?;
+ I'm fine=je vais bien; everything is OK=tout va bien; what's your name?=comment tu t'appelles ?;
+ my name is...=je m'appelle...; how old are you?=quel âge as-tu ?; I'm ten years old=j'ai dix ans; yes=oui; no=non;
+ I'm hungry=j'ai faim; I'm thirsty=j'ai soif; I'm tired=je suis fatigué; nice to meet you=enchanté;
+ happy birthday=joyeux anniversaire; good luck=bonne chance; I'm happy=je suis content; I'm sad=je suis triste;
+ I love you=je t'aime; I like it=ça me plaît; OK=d'accord; come here=viens ici; let's go=on y va; wait for me=attends-moi;
+ good job=bravo; I don't know=je ne sais pas; I know=je sais; me too=moi aussi; really?=c'est vrai ?;
+ do you want to play?=tu veux jouer ?; what is this?=qu'est-ce que c'est ?; I want water=je veux de l'eau;
+ this is my friend=c'est mon ami; I'm cold=j'ai froid; I'm hot=j'ai chaud; sweet dreams=fais de beaux rêves;
+ where are you?=où es-tu ?; I don't understand=je ne comprends pas; can you repeat that?=tu peux répéter ?;
+ slowly please=plus lentement s'il te plaît; where is the bathroom?=où sont les toilettes ?;
+ how much does it cost?=combien ça coûte ?; what time is it?=quelle heure est-il ?; I agree=je suis d'accord;
+ no problem=pas de problème; of course=bien sûr; enjoy your meal=bon appétit; have a nice day=bonne journée;
+ happy holiday=joyeuses fêtes; happy new year=bonne année; have a nice weekend=bon week-end;
+ where are you from?=tu viens d'où ?; I live in...=j'habite à...; I'm from Israel=je viens d'Israël; welcome=bienvenue;
+ congratulations=félicitations; can you help me?=tu peux m'aider ?; what does it mean?=qu'est-ce que ça veut dire ?;
+ how do you say...?=comment on dit... ?; do you speak English?=tu parles anglais ?; a little=un peu;
+ I'm sorry=je suis désolé; never mind=ce n'est pas grave; just a moment=un instant;
+ see you next week=à la semaine prochaine; see you soon=à bientôt; have fun=amuse-toi bien; take care=prends soin de toi;
+ good idea=bonne idée; I think so=je crois que oui; I don't think so=je ne crois pas; maybe=peut-être;
+ it doesn't matter=ça n'a pas d'importance; what happened?=qu'est-ce qui s'est passé ?; are you OK?=tu vas bien ?;
+ I'm lost=je suis perdu; I'm sick=je suis malade; it hurts=j'ai mal; I'm bored=je m'ennuie; I'm ready=je suis prêt;
+ hurry up=dépêche-toi; be careful=fais attention; what day is it today?=on est quel jour ?;
+ how was your day?=comment s'est passée ta journée ?; can I come in?=je peux entrer ?; who is it?=qui est-ce ?;
+ I have a question=j'ai une question; can I have the bill?=l'addition s'il te plaît;
+ a table for two please=une table pour deux s'il te plaît; can I see the menu?=je peux voir le menu ?;
+ I would like to order=je voudrais commander; I'm allergic to nuts=je suis allergique aux noix;
+ it's delicious=c'est délicieux; can I have some water?=je peux avoir de l'eau ?; I'm full=je n'ai plus faim;
+ is it vegetarian?=c'est végétarien ?; I'm looking for...=je cherche...; can I try it on?=je peux l'essayer ?;
+ do you have a bigger size?=tu as une taille plus grande ?; it's too expensive=c'est trop cher;
+ I'm just looking=je regarde seulement; can I pay by card?=je peux payer par carte ?; I'll take it=je le prends;
+ where can I buy...?=où je peux acheter... ?; a receipt please=le reçu s'il te plaît;
+ can I speak with...?=je peux parler à... ?; who is speaking?=qui est à l'appareil ?; I'll call you back=je te rappelle;
+ can you hear me?=tu m'entends ?; I can't hear you well=je ne t'entends pas bien; wrong number=faux numéro;
+ what's your phone number?=quel est ton numéro de téléphone ?; leave a message=laisse un message;
+ how do I get to...?=comment on va à... ?; is it far?=c'est loin ?; it's close by=c'est tout près;
+ go straight=va tout droit; it's on the right=c'est à droite; where is the station?=où est la gare ?;
+ I'm looking for this address=je cherche cette adresse; can you show me on the map?=tu peux me montrer sur la carte ?;
+ how long does it take?=ça prend combien de temps ?; which bus goes to...?=quel bus va à... ?;
+ can I go to the bathroom?=je peux aller aux toilettes ?; I forgot my homework=j'ai oublié mes devoirs;
+ I'm sorry I'm late=désolé d'être en retard; can you explain again?=tu peux expliquer encore ?; what page?=quelle page ?;
+ I finished=j'ai fini; can I borrow a pencil?=je peux emprunter un crayon ?; how do you spell it?=ça s'écrit comment ?;
+ what's the homework?=c'est quoi les devoirs ?; thank you for your help=merci pour ton aide;
+ I need help=j'ai besoin d'aide; long time no see=ça fait longtemps; what do you recommend?=qu'est-ce que tu conseilles ?;
+ it's my turn=c'est mon tour`,
 food: `apple=la pomme; banana=la banane; bread=le pain; milk=le lait; egg=l'œuf; water=l'eau; cake=le gâteau; cheese=le fromage; pizza=la pizza;
  orange=l'orange; juice=le jus; ice cream=la glace; chocolate=le chocolat; tomato=la tomate; cucumber=le concombre; carrot=la carotte;
  potato=la pomme de terre; rice=le riz; soup=la soupe; chicken=le poulet; salad=la salade; sandwich=le sandwich; cookie=le biscuit;
@@ -56,7 +103,7 @@ animals: `dog=le chien; cat=le chat; fish=le poisson; bird=l'oiseau; horse=le ch
  deer=le cerf; hippo=l'hippopotame; rhino=le rhinocéros; gorilla=le gorille; panda=le panda; koala=le koala; cheetah=le guépard;
  leopard=le léopard; hedgehog=le hérisson; snail=l'escargot; worm=le ver de terre; ladybug=la coccinelle; mosquito=le moustique;
  octopus=la pieuvre; seal=le phoque; lamb=l'agneau; goose=l'oie; swan=le cygne; pigeon=le pigeon; crab=le crabe;
- jellyfish=la méduse; flamingo=le flamant rose; peacock=le paon; ostrich=l'autruche; hawk=le faucon; woodpecker=le pivert;
+ jellyfish=la méduse; flamingo=le flamant rose; peacock=le paon; ostrich=l'autruche; hawk=l'épervier; woodpecker=le pivert;
  bull=le taureau; pony=le poney; beaver=le castor; raccoon=le raton laveur; skunk=la mouffette; otter=la loutre; lizard=le lézard;
  chameleon=le caméléon; scorpion=le scorpion; beetle=le scarabée; grasshopper=la sauterelle; caterpillar=la chenille;
  seahorse=l'hippocampe; shrimp=la crevette; polar bear=l'ours blanc; reindeer=le renne; hyena=la hyène; porcupine=le porc-épic;
@@ -76,7 +123,7 @@ colors: `red=rouge; blue=bleu; green=vert; yellow=jaune; black=noir; white=blanc
  brush=le pinceau; crayons=les crayons de cire; marker=le feutre; mix=mélanger; palette=la palette; lavender=lavande;
  scarlet=écarlate; emerald=émeraude; ivory=ivoire; khaki=kaki; mustard=moutarde; magenta=magenta; copper=le cuivre; bronze=le bronze;
  multicolored=multicolore; contrast=le contraste; vivid=éclatant; opaque=opaque; matte=mat; sparkly=scintillant;
- camouflage=le camouflage; ink=l'encre; watercolors=l'aquarelle; spectrum=le spectre;
+ camouflage=le camouflage; ink=l'encre; watercolors=les aquarelles; spectrum=le spectre;
  dark red=rouge foncé; light brown=marron clair; dark brown=marron foncé; light pink=rose clair; dark gray=gris foncé; light gray=gris clair; black and white=noir et blanc; coral=corail;
  mint green=vert menthe; lime green=vert citron; dark purple=violet foncé; light purple=violet clair; sky blue=bleu ciel; colorless=incolore; indigo=indigo; amber=ambré;
  cyan=cyan; metallic=métallisé; pastel=pastel; rust=rouille`,
@@ -117,14 +164,16 @@ family: `mother=la mère; father=le père; brother=le frère; sister=la sœur; b
  anniversary=l'anniversaire de mariage; honeymoon=la lune de miel; engaged=fiancé; similar=semblable; childhood=l'enfance;
  memories=les souvenirs; reunion=la réunion de famille; chores=les tâches ménagères; proud=fier; elderly=les personnes âgées;
  caring=attentionné;
- king=le roi; queen=la reine; prince=le prince; princess=la princesse; good morning=bonjour; good night=bonne nuit; hello=salut; goodbye=au revoir;
- thank you=merci; please=s'il te plaît; sorry=pardon; candles=les bougies; balloon=le ballon; picnic=le pique-nique; surprise=la surprise; happy birthday=joyeux anniversaire;
+ king=le roi; queen=la reine; prince=le prince; princess=la princesse; 
+ candles=les bougies; balloon=le ballon; picnic=le pique-nique; surprise=la surprise; 
  photo=la photo; everyone=tout le monde; alone=tout seul; invitation=l'invitation; friendship=l'amitié; fight=la dispute; hobby=le passe-temps; manners=les bonnes manières;
  secret=le secret; joke=la blague; advice=le conseil; permission=la permission; pocket money=l'argent de poche; stranger=l'inconnu; classmate=le camarade de classe; wish=le vœu;
- congratulations=félicitations; welcome=bienvenue; good luck=bonne chance; pregnant=enceinte; baby carriage=la poussette; crib=le berceau; pacifier=la tétine; lullaby=la berceuse;
+ pregnant=enceinte; baby carriage=la poussette; crib=le berceau; pacifier=la tétine; lullaby=la berceuse;
  stepmother=la belle-mère; stepfather=le beau-père; brother-in-law=le beau-frère; orphan=l'orphelin; widow=la veuve; loyalty=la loyauté; empathy=l'empathie; jealousy=la jalousie;
  upbringing=l'éducation; community=la communauté; neighborhood=le quartier; conflict=le conflit; compromise=le compromis; gratitude=la gratitude; privacy=l'intimité; patience=la patience;
- adolescence=l'adolescence; old age=la vieillesse; personality=la personnalité; ceremony=la cérémonie`,
+ adolescence=l'adolescence; old age=la vieillesse; personality=la personnalité; ceremony=la cérémonie;
+ little brother=le petit frère; big sister=la grande sœur; family trip=la sortie en famille; birthday cake=le gâteau d'anniversaire; family dinner=le dîner en famille; bedtime story=l'histoire du soir; family photo=la photo de famille; sleepover=la soirée pyjama;
+ great-grandfather=l'arrière-grand-père; middle child=l'enfant du milieu; firstborn=l'aîné`,
 body: `head=la tête; eye=l'œil; ear=l'oreille; nose=le nez; mouth=la bouche; hand=la main; leg=la jambe; hair=les cheveux; face=le visage;
  tooth=la dent; finger=le doigt; foot=le pied; arm=le bras; back=le dos; neck=le cou; knee=le genou; shoulder=l'épaule;
  tongue=la langue; lips=les lèvres; stomach=le ventre; heart=le cœur; body=le corps; toe=l'orteil; cheek=la joue; chin=le menton;
@@ -142,7 +191,7 @@ body: `head=la tête; eye=l'œil; ear=l'oreille; nose=le nez; mouth=la bouche; h
  toothache=le mal de dents; tickle=chatouiller; wake up=se réveiller; feel=se sentir; smell=sentir; haircut=la coupe de cheveux; baby tooth=la dent de lait; right hand=la main droite;
  left hand=la main gauche; sleepy=somnolent; grow=grandir; shiver=frissonner; sore throat=le mal de gorge; pinky=l'auriculaire; fist=le poing; vaccine=le vaccin;
  hiccups=le hoquet; snore=ronfler; scratch=l'égratignure; eyelid=la paupière; armpit=l'aisselle; bald=chauve; blond=blond; curly=frisé;
- wrinkles=les rides; dizzy=le vertige; vomit=vomir; germs=les microbes; first aid=les premiers secours; crutches=les béquilles; cast=le plâtre; itch=gratter;
+ wrinkles=les rides; dizzy=étourdi; vomit=vomir; germs=les microbes; first aid=les premiers secours; crutches=les béquilles; cast=le plâtre; itch=gratter;
  intestines=les intestins; cell=la cellule; immune system=le système immunitaire; blood pressure=la tension artérielle; artery=l'artère; eardrum=le tympan; collarbone=la clavicule; diagnosis=le diagnostic;
  symptom=le symptôme; infection=l'infection; virus=le virus; surgery=l'opération; recovery=la guérison; disability=le handicap; hygiene=l'hygiène; nutrition=la nutrition;
  fracture=la fracture; bleed=saigner; stethoscope=le stéthoscope; X-ray=la radiographie`,
@@ -327,13 +376,14 @@ time: `day=le jour; night=la nuit; morning=le matin; today=aujourd'hui; tomorrow
  alarm clock=le réveil; dawn=l'aube; dusk=le crépuscule; postpone=reporter; in advance=à l'avance; on time=à l'heure;
  duration=la durée; ancient=ancien; modern=moderne; monthly=mensuel;
  this week=cette semaine; next year=l'année prochaine; last week=la semaine dernière; tonight=ce soir; this morning=ce matin; every day=tous les jours; all day=toute la journée; quarter of an hour=un quart d'heure;
- lunchtime=l'heure du déjeuner; bedtime=l'heure du coucher; one o'clock=une heure; what time is it=quelle heure est-il; last day=le dernier jour; New Year=le Nouvel An; until=jusqu'à; again=encore;
+ lunchtime=l'heure du déjeuner; bedtime=l'heure du coucher; one o'clock=une heure; last day=le dernier jour; New Year=le Nouvel An; until=jusqu'à; again=encore;
  then=puis; hurry=se dépêcher; day off=le jour de congé; school day=le jour d'école; half past=et demie; quarter past=et quart; quarter to=moins le quart; since=depuis;
  during=pendant; already=déjà; a long time=longtemps; hourglass=le sablier; sundial=le cadran solaire; nowadays=de nos jours; the next day=le lendemain; weekday=le jour de semaine;
  date of birth=la date de naissance; how long=combien de temps; forever=pour toujours; at first=au début; tomorrow morning=demain matin; early morning=tôt le matin; late at night=tard le soir; in a while=dans un moment;
  chronological=chronologique; simultaneously=simultanément; occasionally=de temps en temps; timeline=la frise chronologique; eternity=l'éternité; sooner or later=tôt ou tard; outdated=démodé; up to date=à jour;
  prehistoric=préhistorique; Middle Ages=le Moyen Âge; contemporary=contemporain; routine=la routine; procrastinate=procrastiner; overdue=en retard; expire=expirer; time management=la gestion du temps;
- daylight saving time=l'heure d'été; lifetime=toute la vie; interval=l'intervalle; countdown=le compte à rebours`,
+ daylight saving time=l'heure d'été; lifetime=toute la vie; interval=l'intervalle; countdown=le compte à rebours;
+ last night=hier soir`,
 verbs: `eat=manger; drink=boire; sleep=dormir; run=courir; walk=marcher; jump=sauter; swim=nager; play=jouer; read=lire; write=écrire;
  sing=chanter; see=voir; open=ouvrir; close=fermer; dance=danser; hear=entendre; speak=parler; sit=s'asseoir; stand=être debout;
  come=venir; give=donner; take=prendre; buy=acheter; cook=cuisiner; wash=laver; help=aider; love=aimer; draw=dessiner;
@@ -358,7 +408,7 @@ verbs: `eat=manger; drink=boire; sleep=dormir; run=courir; walk=marcher; jump=sa
 adjectives: `big=grand; small=petit; happy=heureux; sad=triste; good=bon; bad=mauvais; new=nouveau; old=vieux; tall=haut; long=long;
  fast=rapide; slow=lent; beautiful=beau; short=court; clean=propre; dirty=sale; easy=facile; difficult=difficile; strong=fort;
  weak=faible; full=plein; empty=vide; heavy=lourd; soft=doux; hungry=affamé; tired=fatigué; nice=sympa; funny=drôle; young=jeune;
- cute=mignon; rich=riche; poor=pauvre; loud=bruyant; quiet=silencieux; angry=fâché; afraid=effrayé; brave=courageux;
+ cute=mignon; rich=riche; poor=pauvre; loud=bruyant; quiet=tranquille; angry=fâché; afraid=effrayé; brave=courageux;
  smart=intelligent; wide=large; narrow=étroit; early=tôt; late=tard; sweet=sucré; sour=acide; thirsty=assoiffé; busy=occupé;
  bored=ennuyé; lazy=paresseux; kind=gentil; polite=poli; careful=prudent; dangerous=dangereux; safe=en sécurité;
  famous=célèbre; special=spécial; strange=bizarre; different=différent; same=pareil; excited=enthousiaste; surprised=surpris;

@@ -2,6 +2,50 @@
 // Nouns with their article (el/la/los/las), verbs in the infinitive, adjectives in the masculine singular.
 // near: Spanish words that are close in meaning or form; they never appear together as answers.
 BANK.tr.es = {
+phrases: `hello=hola; hi=buenas; good morning=buenos días; good evening=buenas tardes; good night=buenas noches; goodbye=adiós;
+ see you tomorrow=hasta mañana; see you later=hasta luego; thank you=gracias; thank you very much=muchas gracias;
+ please=por favor; sorry=perdón; you're welcome=de nada; how are you?=¿cómo estás?; what's up?=¿qué tal?;
+ I'm fine=estoy bien; everything is OK=todo bien; what's your name?=¿cómo te llamas?; my name is...=me llamo...;
+ how old are you?=¿cuántos años tienes?; I'm ten years old=tengo diez años; yes=sí; no=no; I'm hungry=tengo hambre;
+ I'm thirsty=tengo sed; I'm tired=estoy cansado; nice to meet you=encantado; happy birthday=feliz cumpleaños;
+ good luck=buena suerte; I'm happy=estoy contento; I'm sad=estoy triste; I love you=te quiero; I like it=me gusta;
+ OK=vale; come here=ven aquí; let's go=vamos; wait for me=espérame; good job=bien hecho; I don't know=no lo sé; I know=lo sé;
+ me too=yo también; really?=¿de verdad?; do you want to play?=¿quieres jugar?; what is this?=¿qué es esto?;
+ I want water=quiero agua; this is my friend=es mi amigo; I'm cold=tengo frío; I'm hot=tengo calor;
+ sweet dreams=dulces sueños; where are you?=¿dónde estás?; I don't understand=no entiendo;
+ can you repeat that?=¿puedes repetirlo?; slowly please=más despacio por favor;
+ where is the bathroom?=¿dónde está el baño?; how much does it cost?=¿cuánto cuesta?; what time is it?=¿qué hora es?;
+ I agree=estoy de acuerdo; no problem=no hay problema; of course=claro; enjoy your meal=que aproveche;
+ have a nice day=que tengas un buen día; happy holiday=felices fiestas; happy new year=feliz año nuevo;
+ have a nice weekend=buen fin de semana; where are you from?=¿de dónde eres?; I live in...=vivo en...;
+ I'm from Israel=soy de Israel; welcome=bienvenido; congratulations=enhorabuena; can you help me?=¿me ayudas?;
+ what does it mean?=¿qué significa?; how do you say...?=¿cómo se dice...?; do you speak English?=¿hablas inglés?;
+ a little=un poco; I'm sorry=lo siento; never mind=no pasa nada; just a moment=un momento;
+ see you next week=hasta la semana que viene; see you soon=hasta pronto; have fun=diviértete; take care=cuídate;
+ good idea=buena idea; I think so=creo que sí; I don't think so=creo que no; maybe=quizás; it doesn't matter=no importa;
+ what happened?=¿qué ha pasado?; are you OK?=¿estás bien?; I'm lost=me he perdido; I'm sick=estoy enfermo;
+ it hurts=me duele; I'm bored=estoy aburrido; I'm ready=estoy listo; hurry up=date prisa; be careful=ten cuidado;
+ what day is it today?=¿qué día es hoy?; how was your day?=¿qué tal tu día?; can I come in?=¿puedo pasar?;
+ who is it?=¿quién es?; I have a question=tengo una pregunta; can I have the bill?=la cuenta por favor;
+ a table for two please=una mesa para dos por favor; can I see the menu?=¿puedo ver la carta?;
+ I would like to order=quiero pedir; I'm allergic to nuts=soy alérgico a los frutos secos; it's delicious=está riquísimo;
+ can I have some water?=¿me das agua?; I'm full=estoy lleno; is it vegetarian?=¿es vegetariano?;
+ I'm looking for...=busco...; can I try it on?=¿me lo puedo probar?;
+ do you have a bigger size?=¿tienes una talla más grande?; it's too expensive=es demasiado caro;
+ I'm just looking=solo estoy mirando; can I pay by card?=¿puedo pagar con tarjeta?; I'll take it=me lo llevo;
+ where can I buy...?=¿dónde puedo comprar...?; a receipt please=el recibo por favor;
+ can I speak with...?=¿puedo hablar con...?; who is speaking?=¿quién habla?; I'll call you back=te vuelvo a llamar;
+ can you hear me?=¿me oyes?; I can't hear you well=no te oigo bien; wrong number=número equivocado;
+ what's your phone number?=¿cuál es tu número de teléfono?; leave a message=deja un mensaje;
+ how do I get to...?=¿cómo se llega a...?; is it far?=¿está lejos?; it's close by=está cerca; go straight=sigue recto;
+ it's on the right=está a la derecha; where is the station?=¿dónde está la estación?;
+ I'm looking for this address=busco esta dirección; can you show me on the map?=¿me lo enseñas en el mapa?;
+ how long does it take?=¿cuánto tiempo se tarda?; which bus goes to...?=¿qué autobús va a...?;
+ can I go to the bathroom?=¿puedo ir al baño?; I forgot my homework=he olvidado los deberes;
+ I'm sorry I'm late=siento llegar tarde; can you explain again?=¿puedes explicarlo otra vez?; what page?=¿qué página?;
+ I finished=he terminado; can I borrow a pencil?=¿me prestas un lápiz?; how do you spell it?=¿cómo se escribe?;
+ what's the homework?=¿qué hay de deberes?; thank you for your help=gracias por tu ayuda; I need help=necesito ayuda;
+ long time no see=cuánto tiempo sin verte; what do you recommend?=¿qué me recomiendas?; it's my turn=me toca`,
 food: `apple=la manzana; banana=el plátano; bread=el pan; milk=la leche; egg=el huevo; water=el agua; cake=el pastel; cheese=el queso;
  pizza=la pizza; orange=la naranja; juice=el zumo; ice cream=el helado; chocolate=el chocolate; tomato=el tomate; cucumber=el pepino;
  carrot=la zanahoria; potato=la patata; rice=el arroz; soup=la sopa; chicken=el pollo; salad=la ensalada; sandwich=el sándwich;
@@ -56,7 +100,7 @@ animals: `dog=el perro; cat=el gato; fish=el pez; bird=el pájaro; horse=el caba
  gorilla=el gorila; panda=el panda; koala=el koala; cheetah=el guepardo; leopard=el leopardo; hedgehog=el erizo; snail=el caracol;
  worm=el gusano; ladybug=la mariquita; mosquito=el mosquito; octopus=el pulpo; seal=la foca; lamb=el cordero; goose=el ganso;
  swan=el cisne; pigeon=la paloma; crab=el cangrejo; jellyfish=la medusa; flamingo=el flamenco; peacock=el pavo real;
- ostrich=el avestruz; hawk=el halcón; woodpecker=el pájaro carpintero; bull=el toro; pony=el poni; beaver=el castor;
+ ostrich=el avestruz; hawk=el gavilán; woodpecker=el pájaro carpintero; bull=el toro; pony=el poni; beaver=el castor;
  raccoon=el mapache; skunk=la mofeta; otter=la nutria; lizard=el lagarto; chameleon=el camaleón; scorpion=el escorpión;
  beetle=el escarabajo; grasshopper=el saltamontes; caterpillar=la oruga; seahorse=el caballito de mar; shrimp=la gamba;
  polar bear=el oso polar; reindeer=el reno; hyena=la hiena; porcupine=el puercoespín; feather=la pluma; tail=la cola; beak=el pico;
@@ -116,14 +160,16 @@ family: `mother=la madre; father=el padre; brother=el hermano; sister=la hermana
  toddler=el niño pequeño; grandparents=los abuelos; great-grandmother=la bisabuela; anniversary=el aniversario;
  honeymoon=la luna de miel; engaged=prometido; similar=parecido; childhood=la infancia; memories=los recuerdos;
  reunion=la reunión familiar; chores=las tareas domésticas; proud=orgulloso; elderly=los ancianos; caring=cariñoso;
- king=el rey; queen=la reina; prince=el príncipe; princess=la princesa; good morning=buenos días; good night=buenas noches; hello=hola; goodbye=adiós;
- thank you=gracias; please=por favor; sorry=perdón; candles=las velas; balloon=el globo; picnic=el picnic; surprise=la sorpresa; happy birthday=feliz cumpleaños;
+ king=el rey; queen=la reina; prince=el príncipe; princess=la princesa; 
+ candles=las velas; balloon=el globo; picnic=el picnic; surprise=la sorpresa; 
  photo=la foto; everyone=todo el mundo; alone=solo; invitation=la invitación; friendship=la amistad; fight=la pelea; hobby=el pasatiempo; manners=los modales;
  secret=el secreto; joke=el chiste; advice=el consejo; permission=el permiso; pocket money=la paga; stranger=el desconocido; classmate=el compañero de clase; wish=el deseo;
- congratulations=enhorabuena; welcome=bienvenido; good luck=buena suerte; pregnant=embarazada; baby carriage=el carrito de bebé; crib=la cuna; pacifier=el chupete; lullaby=la nana;
+ pregnant=embarazada; baby carriage=el carrito de bebé; crib=la cuna; pacifier=el chupete; lullaby=la nana;
  stepmother=la madrastra; stepfather=el padrastro; brother-in-law=el cuñado; orphan=el huérfano; widow=la viuda; loyalty=la lealtad; empathy=la empatía; jealousy=los celos;
  upbringing=la crianza; community=la comunidad; neighborhood=el barrio; conflict=el conflicto; compromise=el acuerdo; gratitude=la gratitud; privacy=la privacidad; patience=la paciencia;
- adolescence=la adolescencia; old age=la vejez; personality=la personalidad; ceremony=la ceremonia`,
+ adolescence=la adolescencia; old age=la vejez; personality=la personalidad; ceremony=la ceremonia;
+ little brother=el hermano pequeño; big sister=la hermana mayor; family trip=la excursión familiar; birthday cake=la tarta de cumpleaños; family dinner=la cena familiar; bedtime story=el cuento antes de dormir; family photo=la foto familiar; sleepover=la fiesta de pijamas;
+ great-grandfather=el bisabuelo; middle child=el hijo mediano; firstborn=el primogénito`,
 body: `head=la cabeza; eye=el ojo; ear=la oreja; nose=la nariz; mouth=la boca; hand=la mano; leg=la pierna; hair=el pelo; face=la cara;
  tooth=el diente; finger=el dedo; foot=el pie; arm=el brazo; back=la espalda; neck=el cuello; knee=la rodilla; shoulder=el hombro;
  tongue=la lengua; lips=los labios; stomach=la barriga; heart=el corazón; body=el cuerpo; toe=el dedo del pie; cheek=la mejilla;
@@ -141,7 +187,7 @@ body: `head=la cabeza; eye=el ojo; ear=la oreja; nose=la nariz; mouth=la boca; h
  toothache=el dolor de muelas; tickle=hacer cosquillas; wake up=despertarse; feel=sentirse; smell=oler; haircut=el corte de pelo; baby tooth=el diente de leche; right hand=la mano derecha;
  left hand=la mano izquierda; sleepy=somnoliento; grow=crecer; shiver=temblar; sore throat=el dolor de garganta; pinky=el meñique; fist=el puño; vaccine=la vacuna;
  hiccups=el hipo; snore=roncar; scratch=el rasguño; eyelid=el párpado; armpit=la axila; bald=calvo; blond=rubio; curly=rizado;
- wrinkles=las arrugas; dizzy=el mareo; vomit=vomitar; germs=los gérmenes; first aid=los primeros auxilios; crutches=las muletas; cast=la escayola; itch=picar;
+ wrinkles=las arrugas; dizzy=mareado; vomit=vomitar; germs=los gérmenes; first aid=los primeros auxilios; crutches=las muletas; cast=la escayola; itch=picar;
  intestines=los intestinos; cell=la célula; immune system=el sistema inmunitario; blood pressure=la presión arterial; artery=la arteria; eardrum=el tímpano; collarbone=la clavícula; diagnosis=el diagnóstico;
  symptom=el síntoma; infection=la infección; virus=el virus; surgery=la operación; recovery=la recuperación; disability=la discapacidad; hygiene=la higiene; nutrition=la nutrición;
  fracture=la fractura; bleed=sangrar; stethoscope=el estetoscopio; X-ray=la radiografía`,
@@ -328,13 +374,14 @@ time: `day=el día; night=la noche; morning=la mañana; today=hoy; tomorrow=mañ
  postpone=aplazar; in advance=con antelación; on time=a tiempo; duration=la duración; ancient=antiguo; modern=moderno;
  monthly=mensual;
  this week=esta semana; next year=el año que viene; last week=la semana pasada; tonight=esta noche; this morning=esta mañana; every day=todos los días; all day=todo el día; quarter of an hour=un cuarto de hora;
- lunchtime=la hora de comer; bedtime=la hora de dormir; one o'clock=la una; what time is it=qué hora es; last day=el último día; New Year=el Año Nuevo; until=hasta; again=otra vez;
+ lunchtime=la hora de comer; bedtime=la hora de dormir; one o'clock=la una; last day=el último día; New Year=el Año Nuevo; until=hasta; again=otra vez;
  then=luego; hurry=darse prisa; day off=el día libre; school day=el día de colegio; half past=y media; quarter past=y cuarto; quarter to=menos cuarto; since=desde;
  during=durante; already=ya; a long time=mucho tiempo; hourglass=el reloj de arena; sundial=el reloj de sol; nowadays=hoy en día; the next day=al día siguiente; weekday=el día laborable;
  date of birth=la fecha de nacimiento; how long=cuánto tiempo; forever=para siempre; at first=al principio; tomorrow morning=mañana por la mañana; early morning=de madrugada; late at night=a altas horas de la noche; in a while=dentro de un rato;
  chronological=cronológico; simultaneously=simultáneamente; occasionally=de vez en cuando; timeline=la línea de tiempo; eternity=la eternidad; sooner or later=tarde o temprano; outdated=anticuado; up to date=actualizado;
  prehistoric=prehistórico; Middle Ages=la Edad Media; contemporary=contemporáneo; routine=la rutina; procrastinate=procrastinar; overdue=atrasado; expire=caducar; time management=la gestión del tiempo;
- daylight saving time=el horario de verano; lifetime=toda la vida; interval=el intervalo; countdown=la cuenta atrás`,
+ daylight saving time=el horario de verano; lifetime=toda la vida; interval=el intervalo; countdown=la cuenta atrás;
+ last night=anoche`,
 verbs: `eat=comer; drink=beber; sleep=dormir; run=correr; walk=caminar; jump=saltar; swim=nadar; play=jugar; read=leer; write=escribir;
  sing=cantar; see=ver; open=abrir; close=cerrar; dance=bailar; hear=oír; speak=hablar; sit=sentarse; stand=estar de pie;
  come=venir; give=dar; take=tomar; buy=comprar; cook=cocinar; wash=lavar; help=ayudar; love=amar; draw=dibujar; laugh=reír;
@@ -358,17 +405,17 @@ verbs: `eat=comer; drink=beber; sleep=dormir; run=correr; walk=caminar; jump=sal
 adjectives: `big=grande; small=pequeño; happy=feliz; sad=triste; good=bueno; bad=malo; new=nuevo; old=viejo; tall=alto; long=largo;
  fast=rápido; slow=lento; beautiful=bonito; short=bajo, corto; clean=limpio; dirty=sucio; easy=fácil; difficult=difícil;
  strong=fuerte; weak=débil; full=lleno; empty=vacío; heavy=pesado; soft=blando; hungry=hambriento; tired=cansado; nice=simpático;
- funny=gracioso; young=joven; cute=adorable; rich=rico; poor=pobre; loud=ruidoso; quiet=silencioso; angry=enfadado;
- afraid=asustado; brave=valiente; smart=listo; wide=ancho; narrow=estrecho; early=temprano; late=tarde; sweet=dulce; sour=ácido;
+ funny=gracioso; young=joven; cute=adorable; rich=rico; poor=pobre; loud=ruidoso; quiet=tranquilo; angry=enfadado;
+ afraid=asustado; brave=valiente; smart=inteligente; wide=ancho; narrow=estrecho; early=temprano; late=tarde; sweet=dulce; sour=ácido;
  thirsty=sediento; busy=ocupado; bored=aburrido; lazy=perezoso; kind=amable; polite=educado; careful=cuidadoso;
  dangerous=peligroso; safe=seguro; famous=famoso; special=especial; strange=raro; different=diferente; same=igual;
  excited=emocionado; surprised=sorprendido; deep=profundo; thick=grueso; thin=delgado; sharp=afilado; shallow=poco profundo;
  smooth=liso; rough=áspero; honest=honrado; generous=generoso; selfish=egoísta; patient=paciente; curious=curioso;
- jealous=celoso; embarrassed=avergonzado; nervous=nervioso; confident=seguro de sí mismo; calm=tranquilo; serious=serio;
+ jealous=celoso; embarrassed=avergonzado; nervous=nervioso; confident=seguro de sí mismo; calm=calmado; serious=serio;
  huge=enorme; tiny=diminuto; useful=útil; possible=posible; impossible=imposible; necessary=necesario; important=importante;
  delicious=delicioso; awful=horrible; wonderful=maravilloso; fresh=fresco; crowded=abarrotado;
  ugly=feo; round=redondo; closed=cerrado; broken=roto; lucky=afortunado; silly=tonto; best=el mejor; real=real;
- ready=preparado; alive=vivo; naughty=travieso; favorite=favorito; awake=despierto; lost=perdido; fun=divertido; sticky=pegajoso;
+ ready=listo; alive=vivo; naughty=travieso; favorite=favorito; awake=despierto; lost=perdido; fun=divertido; sticky=pegajoso;
  scary=aterrador; spicy=picante; salty=salado; crazy=loco; bitter=amargo; exciting=emocionante; simple=sencillo; complicated=complicado;
  popular=popular; friendly=amistoso; shy=tímido; worried=preocupado; disappointed=decepcionado; grateful=agradecido; fair=justo; unfair=injusto;
  rude=maleducado; cheap=barato; expensive=caro; flat=plano; hidden=escondido; rare=poco común; common=común; clumsy=torpe;
@@ -377,7 +424,7 @@ adjectives: `big=grande; small=pequeño; happy=feliz; sad=triste; good=bueno; ba
  optimistic=optimista; pessimistic=pesimista; mysterious=misterioso; unique=único`
 };
 BANK.near.es = [
- ["el cubo","el cubo de basura"],["el armario","el armario de cocina"],["el libro","el libro de texto"],["el niño","los niños","el niño pequeño"],
+ ["buenas","buenas noches","buenas tardes"],["el cubo","el cubo de basura"],["el armario","el armario de cocina"],["el libro","el libro de texto"],["el niño","los niños","el niño pequeño"],
  ["el pájaro","el pájaro carpintero"],["la tormenta","la tormenta eléctrica","la tormenta de arena"],["la estación","la estación de lluvias"],
  ["el pasado","el año pasado","pasado mañana"],["mañana","pasado mañana"],["el trabajo","el compañero de trabajo","el trabajador"],
  ["el profesor","el profesor universitario"],["seguro","seguro de sí mismo"],["profundo","poco profundo"],["el dolor","el dolor de cabeza","el dolor de barriga"],
