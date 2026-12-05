@@ -1,5 +1,5 @@
 // Words Quiz – offline support. Bump V when you upload a new version.
-const V = "words-v10";
+const V = "words-v11";
 const CORE = ["./", "./index.html", "./words-bank.js", "./words-ar.js", "./words-fr.js", "./words-es.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const CDN = /^fonts\.(googleapis|gstatic)\.com$/;
 // the worksheet scanner (Tesseract.js and its language files, from jsDelivr): kept in its own cache, which a new version does not
@@ -20,11 +20,13 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  const keep = res => { if (res && (res.ok || res.type === "opaque")) { const copy = res.clone(); caches.open(V).then(c => c.put(req, copy)); } return res; };
+  const keep = (res, key) => { if (res && (res.ok || res.type === "opaque")) { const copy = res.clone(); caches.open(V).then(c => c.put(key || req, copy)); } return res; };
   if (url.origin === location.origin) {
     // the game itself (index.html, words, manifest, icons): always checked with the server when online
     // (cache: "no-cache" revalidates instead of trusting the browser's HTTP cache); the saved copy only when offline
-    e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(keep).catch(() =>
+    // Challenge links (?c=, ?r=) load the same page: it is saved once, without the query, so links never pile up in the cache.
+    const key = url.search ? url.origin + url.pathname : req;
+    e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(r => keep(r, key)).catch(() =>
       caches.match(req, { ignoreSearch: true }).then(m => m || caches.match("./index.html"))));
   } else if (OCRU.test(req.url)) {
     e.respondWith(caches.open(OCR).then(c => c.match(req.url).then(m => m || fetch(req.url, { mode: "cors", credentials: "omit" }).then(res => {
