@@ -414,6 +414,10 @@ body.wide .strip-wrap{display:none}
 .chp label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
 .chp input{width:100%;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--tile);color:var(--ink);font:inherit;font-size:17px}
 .chp .btn{width:100%;margin-top:12px}
+.chp .btn.busy{cursor:progress;opacity:.85}
+.chp .btn.busy::after{content:"";width:18px;height:18px;border-radius:50%;border:3px solid currentColor;border-inline-end-color:transparent;animation:chspin .8s linear infinite}
+@keyframes chspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.chp .btn.busy::after{animation:none}}
 .chp .rules{margin:14px 0 0;font-size:13px;color:var(--mute)}
 body[data-s=chal] .hill,body[data-s=cmp] .hill{height:clamp(24px,3vw,36px)}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;max-width:620px;margin:6px auto 14px}
@@ -1571,7 +1575,11 @@ async function makeChallenge(){
  shareLink(t.chShareT,CHG.chMsg(ch.a.s,ch.qs.length,tmOf(ch.a),ch)+t.chBackLine,chUrl(S.chMade.code,"c"));
 }
 $("chalBtn").onclick=makeChallenge;
-$("chForm").addEventListener("submit",e=>{e.preventDefault();const v=$("chName").value.trim().slice(0,20);if(v)store.set("name",v);CH.me=v||t.anon;start(null,CH)});
+// accepting: the button waits (disabled, "טוען..." with a spinner) until the game starts; the words of the challenge may need a language file
+$("chForm").addEventListener("submit",e=>{e.preventDefault();const bt=$("chForm").querySelector("button");if(bt.disabled)return;
+ const v=$("chName").value.trim().slice(0,20);if(v)store.set("name",v);CH.me=v||t.anon;
+ bt.disabled=true;bt.classList.add("busy");bt.textContent="טוען...";
+ Promise.resolve().then(()=>start(null,CH)).finally(()=>{bt.disabled=false;bt.classList.remove("busy");bt.textContent="קבל את האתגר"})});
 $("cmpBtns").addEventListener("click",async e=>{const k=e.target.closest("[data-ch]");if(!k)return;const n=CH.qs.length;
  if(k.dataset.ch==="send")sendResult(false);
  else if(k.dataset.ch==="resend")shareLink(t.chShareT,CHG.chMsg(CH.a.s,n,tmOf(CH.a),CH)+t.chBackLine,chUrl(await chEncode({...CH,b:null}),"c"));

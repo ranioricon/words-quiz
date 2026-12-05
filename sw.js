@@ -1,5 +1,5 @@
 // Words Quiz – offline support. Bump V when you upload a new version.
-const V = "words-v11";
+const V = "words-v12";
 const CORE = ["./", "./index.html", "./words-bank.js", "./words-ar.js", "./words-fr.js", "./words-es.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const CDN = /^fonts\.(googleapis|gstatic)\.com$/;
 // the worksheet scanner (Tesseract.js and its language files, from jsDelivr): kept in its own cache, which a new version does not
