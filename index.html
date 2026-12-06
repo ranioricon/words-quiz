@@ -930,14 +930,25 @@ function voiceFor(l){
  const good=l==="en"?/Google|Natural|Online|Samantha|Aria|Jenny/i:/Google|Natural|Online/i,best=list=>list.find(v=>good.test(v.name))||list[0];
  return best(ex)||best(any);
 }
-const talking=()=>!!SS&&(SS.speaking||SS.pending);
+// "is something being spoken": tracked by the game itself, not by speechSynthesis.speaking, which on some devices
+// (Android especially) stays true after the speech ends, so the stopwatch stayed paused and the next question waited.
+// It ends when the last part ends, and at the latest after an estimate of the time left: about a second per part
+// plus 90ms per letter (measured with real voices), re-estimated whenever a part starts or ends, 45 seconds at most.
+let talkUntil=0,talkId=0,talkT=0;
+const talking=()=>performance.now()<talkUntil;
+const talkEst=parts=>Math.min(45000,parts.reduce((n,[x])=>n+1200+String(x).length*90,0));
+function talkFor(ms){const id=talkId;talkUntil=performance.now()+ms;clearTimeout(talkT);talkT=setTimeout(()=>{if(id===talkId)syncClock()},ms+20)}
+function hush(){if(SS)SS.cancel();talkUntil=0;talkId++;clearTimeout(talkT);$("spk").classList.remove("on");setTimeout(syncClock,0)}
 // parts: [[text,language,isTheWord],...], spoken one after another; the yellow speaker glows while the word is said
 function speak(parts){
  if(!SS){if(!warned.none){warned.none=1;toast(t.noTts)}return}
- SS.cancel();clearTimeout(speak.t);
- parts=parts.filter(p=>p&&p[0]);
- parts.forEach(([text,l,word])=>{const u=new SpeechSynthesisUtterance(text);u.lang=LANGS[l].loc;const v=voiceFor(l);if(v)u.voice=v;u.rate=LANGS[l].rate;
-  u.onstart=()=>{$("spk").classList.toggle("on",!!word)};u.onend=u.onerror=()=>{$("spk").classList.remove("on");setTimeout(syncClock,0)};SS.speak(u)});
+ hush();
+ parts=parts.filter(p=>p&&p[0]);if(!parts.length)return;
+ const id=talkId;talkFor(talkEst(parts));
+ parts.forEach(([text,l,word],k)=>{const u=new SpeechSynthesisUtterance(text);u.lang=LANGS[l].loc;const v=voiceFor(l);if(v)u.voice=v;u.rate=LANGS[l].rate;
+  u.onstart=()=>{if(id!==talkId)return;$("spk").classList.toggle("on",!!word);talkFor(talkEst(parts.slice(k)))};
+  u.onend=u.onerror=()=>{if(id!==talkId)return;$("spk").classList.remove("on");
+   if(k===parts.length-1){talkUntil=0;clearTimeout(talkT)}else talkFor(talkEst(parts.slice(k+1)));setTimeout(syncClock,0)};SS.speak(u)});
  setTimeout(syncClock,0);
  if(VO.length){const miss=[...new Set(parts.map(p=>p[1]))].filter(l=>!warned[l]&&!voiceFor(l));
   if(miss.length){miss.forEach(l=>warned[l]=1);toast(t.noVoice(miss)+t.voiceHow(miss))}}
@@ -955,13 +966,13 @@ function sayQuestion(){
 }
 // after an answer: the word, then its meaning (silenced by the sound button)
 function sayResult(w){if(opt.sound||opt.tts)speak([[w.q,w.ql,true],...meaning(w)])}
-function setTts(on){opt.tts=on;save();chips();if(!on){if(SS)SS.cancel();return}speak([[t.ttsIsOn,"he"]])}
+function setTts(on){opt.tts=on;save();chips();if(!on){hush();return}speak([[t.ttsIsOn,"he"]])}
 function toast(msg){$("toastT").textContent=msg;$("toast").classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.add("hide"),15000)}
 let S=null;
 const screen=()=>document.body.dataset.s;
 function show(s){
  if(S)clearTimeout(S.t);
- if(SS)SS.cancel();
+ hush();
  document.querySelectorAll(".flyer").forEach(e=>e.remove());
  document.body.dataset.s=s;window.scrollTo({top:0});if(swNew)setTimeout(swReload,0);
  if(s==="manage"){if(location.hash!=="#manage")history.pushState(null,"","#manage")}
@@ -1318,8 +1329,8 @@ function finish(){
  if(opt.tts)speak([[t.sayEnd(S.score,n)+(S.stats?" "+t.sayTime(spokenTime(S.stats.total)):""),"he"]]);
 }
 // ---- stopwatch: counts thinking time only: the live question is on screen, unanswered, nothing is being spoken
-// and it is not a friend's turn. No time limit, it only measures.
-function clockOn(){return !!(S&&S.timed&&screen()==="play"&&S.v===S.i&&!S.friend&&S.hist[S.i]&&S.hist[S.i].pick==null&&!talking())}
+// and it is not a friend's turn, and the tab is visible (time in another tab or app is not counted). No time limit, it only measures.
+function clockOn(){return !!(S&&S.timed&&screen()==="play"&&S.v===S.i&&!S.friend&&S.hist[S.i]&&S.hist[S.i].pick==null&&!talking()&&!document.hidden)}
 function syncClock(){
  if(!S||!S.timed)return;const now=performance.now(),on=clockOn();
  if(S.run!=null&&!on){S.acc[S.i]=(S.acc[S.i]||0)+now-S.run;S.run=null}
@@ -1348,6 +1359,7 @@ const totalMs=()=>S.acc.reduce((a,b)=>a+(b||0),0)+(S.run!=null?performance.now()
 const fmtClock=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const fmtSec=ms=>(ms/1000).toLocaleString("he-IL",{minimumFractionDigits:1,maximumFractionDigits:1})+" "+t.sec;
 setInterval(()=>{if(S&&S.timed&&screen()==="play")syncClock()},250);
+document.addEventListener("visibilitychange",()=>syncClock());
 function timeStats(){
  const done=S.hist.map((h,i)=>({h,i})).filter(x=>x.h&&x.h.pick!=null),total=done.reduce((a,x)=>a+(S.acc[x.i]||0),0);
  const right=done.filter(x=>x.h.choices[x.h.pick].key===S.qs[x.i].key),pl=right.length?right:done;
@@ -2090,7 +2102,7 @@ document.addEventListener("click",e=>{
  else if(q("#hsHome"))openBoard();
  else if(q("#sayQ"))sayQuestion();
  else if(q("#spk")){if(S&&screen()==="play")sayWord(S.qs[S.v])}
- else if(q("#snd")){opt.sound=!opt.sound;save();chips();if(opt.sound)play("ok");else if(SS)SS.cancel()}
+ else if(q("#snd")){opt.sound=!opt.sound;save();chips();if(opt.sound)play("ok");else hush()}
  else if(x=q("#ans .opt"))answer(+x.dataset.i);
  else if(q("[data-help]"))useHelp();
  else if(x=q(".rc")){if(S&&screen()==="play"){const v=+x.dataset.v;view(v);sayWord(S.qs[v])}}
